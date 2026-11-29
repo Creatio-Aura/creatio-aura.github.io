@@ -154,6 +154,8 @@ a.card:hover { border-color: #5b4d78; color: var(--text); }
 .project-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 64px; }
 .project-hero h1 { font-size: clamp(72px, 10vw, 120px); line-height: 0.9; color: var(--amber); }
 .project-hero p { font-size: 19px; color: var(--text-soft); }
+/* The one-line promise under a project page's name. */
+.project-hero p.tagline { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 34px); line-height: 1.2; font-weight: 600; color: var(--text); }
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
 .features h3 { font-size: 20px; margin-bottom: 6px; }
 .features p { color: var(--text-soft); font-size: 16px; }
@@ -441,8 +443,8 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
 <div class="guide-body">
   <h2>The main screen</h2>
   <ul>
-    <li><strong>The top bar</strong>: your soundscape's name, the 3D or Speaker switch, ☰ and Play. Below it, the volume, and Flat or Gravity, with ✦ Visualize beside them.</li>
-    <li><strong>The circle</strong>: the space around you, with you in the middle.</li>
+    <li><strong>The top bar</strong>: your soundscape's name, the 3D or Speaker switch, ☰ and Play. Below it, the volume, and Flat or Gravity.</li>
+    <li><strong>The circle</strong>: the space around you, with you in the middle. Under it, <strong>✦ Visualizers</strong>, then Show, Current sounds and +.</li>
     <li><strong>Below it</strong>: your sounds in folders, with Record, Import and ⋯ (Folders, Manage), and the Sleep timer.</li>
     <li><strong>☰</strong>: the menu.</li>
   </ul>
@@ -451,30 +453,30 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
 <div class="topic-groups">
 <section class="topic-group"><h2>The basics</h2><ul class="guide-list"><li><a href="#flat"><strong>Flat</strong><span>Place each sound around you.</span></a></li><li><a href="#gravity"><strong>Gravity</strong><span>Turn your mix into a sphere.</span></a></li><li><a href="#orbits"><strong>Orbits and turning</strong><span>Set sounds circling you, and turn the view.</span></a></li><li><a href="#global"><strong>The Global sound</strong><span>One sound all around you.</span></a></li></ul></section><section class="topic-group"><h2>Your sounds</h2><ul class="guide-list"><li><a href="#sounds"><strong>Sounds</strong><span>The built-in library, and bringing your own.</span></a></li><li><a href="#folders"><strong>Folders</strong><span>Sort your sounds your way.</span></a></li><li><a href="#recorder"><strong>Field recorder</strong><span>Record a sound, trim it, loop it.</span></a></li><li><a href="#loops"><strong>Loop Studio</strong><span>Help make any sound more seamlessly loop.</span></a></li><li><a href="#share"><strong>Sharing</strong><span>Send your sounds and soundscapes, and open what's sent to you.</span></a></li></ul></section><section class="topic-group"><h2>Extras</h2><ul class="guide-list"><li><a href="#stars"><strong>Shooting stars</strong><span>Sounds that pass by now and then.</span></a></li><li><a href="#kicker"><strong>Kicker</strong><span>A sound or a vibration on a timer.</span></a></li><li><a href="#visualize"><strong>Visualize</strong><span>Watch your mix full screen.</span></a></li><li><a href="#beats"><strong>Binaural beats</strong><span>Two tones, one in each ear.</span></a></li></ul></section><section class="topic-group"><h2>At night</h2><ul class="guide-list"><li><a href="#sleep"><strong>Sleep timer</strong><span>Fade the mix out when you choose.</span></a></li><li><a href="#lock"><strong>Lock screen</strong><span>Control it without unlocking.</span></a></li><li><a href="#watch"><strong>Apple Watch</strong><span>Play, pause and volume on your wrist.</span></a></li></ul></section><section class="topic-group"><h2>More</h2><ul class="guide-list"><li><a href="#scapes"><strong>Soundscapes</strong><span>Keep your mixes, and your favourites.</span></a></li><li><a href="#menu"><strong>Menu and settings</strong><span>Everything in the ☰ menu.</span></a></li><li><a href="#pro"><strong>Free and Pro</strong><span>What each one includes.</span></a></li></ul></section></div><nav class="pager" aria-label="Previous and next topic"><span></span><a class="next" href="#flat"><span>Next</span>Flat</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-flat" data-view="flat" aria-label="Flat"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">The basics</p><h1>Flat</h1></header>
 <p class="lede">Flat is where you build a mix. The circle is the space around you, with you in the middle, and each sound sits in its own place on it.</p>
-<aside class="quick-answer"><h2>In short</h2><p>Tap + at the end of the names under the circle, open a folder, then drag a sound onto a place, or tap the sound and then the place. Press Play.</p></aside>
+<aside class="quick-answer"><h2>In short</h2><p>Tap + under the circle, open a folder, then drag a sound onto a place, or tap the sound and then the place. Press Play.</p></aside>
 <div class="guide-body">
   <h2>Place a sound</h2>
   <ol>
-    <li>Tap <strong>+</strong> at the end of the names under the circle, then a folder to show its sounds.</li>
+    <li>Tap <strong>+</strong> under the circle, then a folder to show its sounds.</li>
     <li>Hold a sound and drag it onto a place. Or tap the sound, then tap a place.</li>
     <li>Press <strong>Play</strong>. Each place holds one sound.</li>
   </ol>
   <p>Once it's placed, the sound's own controls take the place of the sounds you can add.</p>
   <h2>The places around you</h2>
   <p>Twelve places ring the circle: <strong>Front</strong>, Front right, Right ahead, <strong>Right</strong>, Right behind, Back right, <strong>Behind</strong>, Back left, Left behind, <strong>Left</strong>, Left ahead and Front left. Two more sit <strong>Above</strong> and <strong>Below</strong> you, and <strong>Low tones</strong> is for deep sounds, like a rumble or brown noise.</p>
-  <p>The names of the places show while you're placing a sound, and always with <strong>Labels</strong>, the tag beside Names under the circle. Beside them, <strong>Current sounds</strong> lists every sound in your mix, in order round you: tap one to choose it and its controls open below. The bar under the circle changes its size: slide it up to make the circle smaller or close it, down to make it bigger, or tap it to close it and open it again. On the circle, only the sound you chose shows its name; the eye and <strong>Names</strong> show them all.</p>
+  <p>The names of the places show while you're placing a sound, and always with <strong>Labels</strong>: tap <strong>Show</strong> under the circle for its switches, <strong>Names</strong>, <strong>Letters</strong> and <strong>Labels</strong>. Beside it, <strong>Current sounds</strong> lists every sound in your mix, in order round you: tap one to choose it and its controls open below. The bar under the circle changes its size: slide it up to make the circle smaller or close it, down to make it bigger, or tap it to close it and open it again. On the circle, only the sound you chose shows its name; <strong>Names</strong> shows them all, and <strong>Letters</strong> puts each sound's first letter on it.</p>
   <p>Free uses Front, Behind, Left, Right and Low tones. <span class="pro">Pro</span> adds the eight in between, Above and Below.</p>
   <h2>The shelf under the names</h2>
   <p>Right under the names is one shelf for your sounds. It shows the sound you chose: its volume, Mute, Loop and Remove, and in Gravity its orbit too. Tap <strong>+</strong> and it shows the sounds you can add instead, with Record and Import. Place one and the shelf switches to it; tap <strong>×</strong> to go back.</p>
   <h2>The top of the mixer</h2>
-  <p>The top bar, the volume, Flat and Gravity, the circle and the row under it (Names, Labels, Current sounds and +) stay at the top while the rest scrolls under them. The bar under the circle sizes it: slide it up to make the circle smaller or close it, down to make it bigger, or tap it to close it and open it again. Below, the shelf, the Sleep timer, and with <span class="pro">Pro</span> Shooting stars and the Kicker, fold to one line each that says what it's set to. Tap a line to open it; the one that was open folds away.</p>
+  <p>The top bar, the volume, Flat and Gravity, the circle, <strong>✦ Visualizers</strong> and the row under it (Show, Current sounds and +) stay at the top while the rest scrolls under them. The bar under the circle sizes it: slide it up to make the circle smaller or close it, down to make it bigger, or tap it to close it and open it again. Below, the shelf, the Sleep timer, Shooting stars and the Kicker (<span class="pro">Pro</span>) fold to one line each that says what it's set to. In Free, Shooting stars and the Kicker wear a gold dot: tap either to see what Pro adds. Tap a line to open it; the one that was open folds away.</p>
   <h2>Random</h2>
   <p>Tap <strong>Random</strong>, in Flat or Gravity, to shuffle your mix your way. Choose what changes (sounds, places, volumes; in Gravity the movement too; with <span class="pro">Pro</span> shooting stars and the Kicker), how many sounds and which folders new ones come from, whether the sound you chose stays as it is, and how much changes, from a sound or two to a whole new mix. Then tap <strong>Shuffle</strong>. Tap Random again to <strong>Undo</strong> or <strong>Shuffle again</strong>. Your choices are kept for next time.</p>
   <h2>Change a sound</h2>
   <ul>
     <li><strong>Tap a placed sound</strong>, on the circle or in the names, for its volume, Mute, Loop and Remove. Removed one by mistake? Tap <strong>Undo</strong> in the bar at the foot.</li>
     <li><strong>Drag it</strong> to another place, or onto Remove.</li>
-    <li><strong>Hold a sound in the list</strong> for its options: rename, colour, folders and more (see <a href="#sounds">Sounds</a>).</li>
+    <li><strong>Hold a sound in the list</strong> for its options: rename, color, folders and more (see <a href="#sounds">Sounds</a>).</li>
   </ul>
   <h2>Headphones or speakers</h2>
   <p>In the top bar, beside ☰, the switch says <strong>3D</strong> for headphones or <strong>Speaker</strong>: tap it to change. With headphones, each sound seems to come from its own place around you. On the speaker, everything plays in front of you, and Above and Below need headphones to be heard as height.</p>
@@ -491,7 +493,7 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
   </ol>
   <h2>Add a sound in Gravity</h2>
   <ol>
-    <li>Tap <strong>+</strong> at the end of the names under the picture.</li>
+    <li>Tap <strong>+</strong> under the picture.</li>
     <li>Tap an empty place on the little map. Its ring and spot light up in the picture.</li>
     <li>Pick a sound, by folder. It floats up into its place.</li>
     <li>Drag it along its ring, or switch on <strong>Orbit</strong> and pick a speed. Then tap <strong>Add to mix</strong>. <strong>Back</strong> lets you pick another sound.</li>
@@ -542,7 +544,7 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
     <li>Tap the handle. Its card opens in the shelf.</li>
     <li>Choose a sound under <strong>Recorded all around</strong>, or one of your own stereo sounds under <strong>Stereo, spread wide</strong>.</li>
   </ol>
-  <p>The ring takes the sound's colour, and the Global sound is first in the names under the circle.</p>
+  <p>The ring takes the sound's color, and the Global sound is first in <strong>Current sounds</strong>.</p>
   <h2>Its card</h2>
   <ul>
     <li><strong>Volume</strong> and <strong>Mute</strong>, as for any sound.</li>
@@ -576,18 +578,18 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
   <p>They're all in Free. The main idea, though, is your own sounds, below.</p>
   <h2>Bring your own</h2>
   <ol>
-    <li>Tap <strong>+</strong> at the end of the names, then <strong>Import</strong>. Or tap <strong>Import audio from Files</strong> in Your sounds.</li>
+    <li>Tap <strong>+</strong> under the circle, then <strong>Import</strong>. Or tap <strong>Import audio from Files</strong> in Your sounds.</li>
     <li>Pick one or more recordings from your phone's files.</li>
     <li>Effugium offers to make them loop seamlessly. Tap <strong>Make seamless</strong>, or <strong>Not now</strong> and do it later in <a href="#loops">Loop Studio</a>.</li>
   </ol>
   <p>Your originals are never changed. Free holds 6 of your own sounds, up to 3 minutes each. <span class="pro">Pro</span> has no limit, up to 10 minutes each.</p>
   <h2>Look after your sounds</h2>
-  <p>Open <strong>Your sounds</strong> from the ☰ menu, or tap <strong>+</strong> at the end of the names, then <strong>⋯</strong> and <strong>Manage</strong>. It shows how much room your sounds take on your phone, and when and where each was recorded if you noted it. Tap <strong>Play</strong> beside a sound to hear it there, with your mix turned down under it; tap it again to stop. <strong>Make all seamless</strong> <span class="pro">Pro</span> asks first, and once they're done, <strong>Undo</strong> puts them back as they were for 10 seconds. Tap a sound's name, or hold one still in the mixer, for its options:</p>
+  <p>Open <strong>Your sounds</strong> from the ☰ menu, or tap <strong>+</strong> under the circle, then <strong>⋯</strong> and <strong>Manage</strong>. It shows how much room your sounds take on your phone, and when and where each was recorded if you noted it. Tap <strong>Play</strong> beside a sound to hear it there, with your mix turned down under it; tap it again to stop. <strong>Make all seamless</strong> <span class="pro">Pro</span> asks first, and once they're done, <strong>Undo</strong> puts them back as they were for 10 seconds. Tap a sound's name, or hold one still in the mixer, for its options:</p>
   <ul>
     <li><strong>Make it seamless</strong> <span class="pro">Pro</span> (Undo follows), or <strong>Fine-tune in Loop Studio</strong> <span class="pro">Pro</span></li>
     <li><strong>Folders</strong>: which folders it's in</li>
     <li><strong>Name, when and where</strong>: a name up to 80 characters, and if you like, when it was recorded and where: <strong>Use where I am</strong>, or <strong>Pick on the map</strong> (search for a town, or drag the map under the pin). They stay on your phone.</li>
-    <li><strong>Colour</strong></li>
+    <li><strong>Color</strong></li>
     <li><strong>Share</strong>: send it to someone (see <a href="#share">Sharing</a>)</li>
     <li><strong>Remove from library</strong>: it's taken out of your library and every soundscape, with any loop you made for it. The file you imported from stays where it was.</li>
   </ul>
@@ -600,11 +602,11 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
   <p>Water, Weather, Nature, Fire, Home, Civilization, Technology, Noise and Kickers, plus Binaural for the binaural beats. The built-in sounds start filed in them (see <a href="#sounds">Sounds</a>). You can change them like your own.</p>
   <h2>Make your own folders</h2>
   <ol>
-    <li>Below the circle, tap <strong>⋯</strong>, then <strong>Folders</strong>. Each folder stays closed until you tap it; inside are its sounds, and Rename, Colour and Delete.</li>
+    <li>Below the circle, tap <strong>⋯</strong>, then <strong>Folders</strong>. Each folder stays closed until you tap it; inside are its sounds, and Rename, Color and Delete.</li>
     <li>Tap <strong>+ New</strong> and name it.</li>
     <li>Tap a sound to choose its folders. <strong>×</strong> takes it out of one.</li>
   </ol>
-  <p>You can rename folders and change their colours too.</p>
+  <p>You can rename folders and change their colors too.</p>
   <h2>Delete a folder</h2>
   <p>Its sounds stay in your library, and in any other folders they're in. Effugium asks first.</p>
   <h2>New recordings</h2>
@@ -693,7 +695,7 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
     <li>Tap <strong>Share</strong> on its shelf. It's in <strong>Your sounds</strong> too, and right after you keep a recording, <strong>Share it</strong> does the same.</li>
     <li>Pick how to send it.</li>
   </ol>
-  <p>It goes as an ordinary audio file anyone can play. A recording keeps its name, colour and loop inside the file, so a seamless loop stays seamless when it's opened in Effugium. If it has when or where it was recorded, Effugium asks first whether to send them too; they never go unless you say so, and soundscapes never carry them. The sounds that come with the app aren't shared this way: everyone with Effugium has them already.</p>
+  <p>It goes as an ordinary audio file anyone can play. A recording keeps its name, color and loop inside the file, so a seamless loop stays seamless when it's opened in Effugium. If it has when or where it was recorded, Effugium asks first whether to send them too; they never go unless you say so, and soundscapes never carry them. The sounds that come with the app aren't shared this way: everyone with Effugium has them already.</p>
   <h2>Send a soundscape</h2>
   <ol>
     <li>Open ☰ &gt; <strong>Soundscapes</strong>.</li>
@@ -762,39 +764,36 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
   </ul>
 </div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#stars"><span>Back</span>Shooting stars</a><a class="next" href="#visualize"><span>Next</span>Visualize</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-visualize" data-view="visualize" aria-label="Visualize"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Extras</p><h1>Visualize</h1></header>
 <p class="lede">Visualize shows your mix full screen: visualizers that follow your sounds, and animated scenes to add your sounds to. <span class="pro">Pro</span></p>
-<aside class="quick-answer"><h2>In short</h2><p>Tap ✦ beside Flat and Gravity, read the short note, and pick a visualizer or a scene. Tap the screen for its controls, and ✕ to come back to the mixer.</p></aside>
+<aside class="quick-answer"><h2>In short</h2><p>Tap ✦ Visualizers, under the picture, read the short note, and pick a visualizer or a scene. Tap the screen for its controls, and ✕ to come back to the mixer.</p></aside>
 <div class="guide-body">
   <h2>Open it</h2>
   <ol>
     <li>Tap <strong>Play</strong>, so there is something to watch.</li>
-    <li>Tap <strong>✦</strong>, beside Flat and Gravity.</li>
+    <li>Tap <strong>✦ Visualizers</strong>, under the picture.</li>
     <li>Read <strong>Before you watch</strong>, a short note about light sensitivity, and tap <strong>I understand</strong>. Tick <em>Don't show this again</em> to skip it next time. <strong>Gentler motion</strong> is there too.</li>
     <li>Pick a visualizer or a scene from the list.</li>
   </ol>
   <p>Tap the screen for its controls: <strong>✕</strong> closes it, the name beside it changes to another one, <strong>Options</strong> opens its settings, and Play is at the bottom. They fade away again while you watch.</p>
   <h2>Visualizers</h2>
-  <p>Every visualizer follows your sounds: where each one is, how loud it is and its colour. Orbits move it, shooting stars cross it, and the Kicker sends a soft wave through it.</p>
+  <p>Every visualizer follows your sounds: where each one is, how loud it is and its color. Orbits move it, shooting stars cross it, and the Kicker sends a soft wave through it.</p>
   <ul>
     <li><strong>Fractal flight</strong>: a slow flight through 3D shapes.</li>
     <li><strong>Levels</strong>: classic bars that follow the sound.</li>
-    <li><strong>Night sky</strong>: your sounds as stars around you.</li>
-    <li><strong>Ripples</strong>: rings on dark water from each sound.</li>
-    <li><strong>Ridgelines</strong>: glowing ridges rolling toward you.</li>
-    <li><strong>Aurora</strong>: curtains of light in your sounds' colours.</li>
+    <li><strong>Aurora</strong>: curtains of light in your sounds' colors.</li>
     <li><strong>Scope</strong>: a glowing trace of the sound.</li>
     <li><strong>Murmuration</strong>: specks flocking round your sounds.</li>
-    <li><strong>Kaleidoscope</strong>: mirrored patterns in your colours.</li>
+    <li><strong>Kaleidoscope</strong>: mirrored patterns in your colors.</li>
   </ul>
   <h2>Scenes</h2>
   <ul>
-    <li><strong>Your system</strong>: you are the sun, and your sounds are planets around you.</li>
+    <li><strong>Your system</strong>: your sounds as planets around the sun. It opens from outside; tap the sun, or <strong>Be the sun</strong>, to stand in the middle and look round at them.</li>
     <li><strong>Through space</strong>: a flight through the stars; orbiting sounds pass as planets.</li>
     <li><strong>Campfire</strong>: a fire at night by a river, under the stars.</li>
   </ul>
   <h2>Options</h2>
   <ul>
-    <li><strong>Colours</strong>: <em>From the mix</em> (your sounds' own colours), <em>Random</em>, <em>Drifting</em> into new ones, or <em>Every colour</em> in turn.</li>
-    <li><strong>Motion</strong>: Gentle or Gentler.</li>
+    <li><strong>Colors</strong>: <em>From the mix</em> (your sounds' own colors), <em>Random</em>, <em>Drifting</em> into new ones, or <em>Every color</em> in turn.</li>
+    <li><strong>Motion</strong>: how fast it moves: <em>Fast</em>, <em>Quick</em>, <em>Gentle</em>, <em>Gentler</em> or <em>Slow</em>, or <em>Chaotic</em>, which changes speed by itself every few seconds.</li>
     <li><strong>Fade to black</strong>: Never, 15 min, 30 min or 1 hour. The picture fades and stops drawing, to save battery. Your sounds keep playing; tap to bring it back.</li>
     <li><strong>Detail</strong>: the sharpest picture that stays smooth, the sharpest, or a battery saver. Some visualizers ask a lot of your phone and may stutter on older models: lower Detail if one does, and if it still isn't smooth, tell us with <strong>Send feedback</strong> (it includes your phone's model).</li>
     <li><strong>About light sensitivity</strong> shows the note again.</li>
@@ -803,7 +802,7 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
   <h2>Sideways and looking around</h2>
   <ul>
     <li><strong>Turn your phone sideways</strong> and Visualize fills the screen. The rest of the app stays upright.</li>
-    <li><strong>Look around</strong> <span class="tag">iPhone</span>: with AirPods that follow your head, turn your head in Fractal flight, Night sky or a scene to look around.</li>
+    <li><strong>Look around</strong> <span class="tag">iPhone</span>: with AirPods Pro, or other headphones that follow your head, turn your head in Fractal flight, Your system, Through space or Campfire to look around. Options lists them too.</li>
   </ul>
   <h2>In the tours</h2>
   <p>☰ &gt; <strong>Guided tour</strong> has a Visualize chapter that walks you through opening it, and the welcome tour (☰ &gt; <strong>Take the tour again</strong>) has a page about it.</p>
@@ -815,7 +814,7 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
   <p>From the slowest to the fastest: <strong>Delta</strong> (3 beats a second), <strong>Theta</strong> (6), <strong>Alpha</strong> (10), <strong>Beta</strong> (16) and <strong>Gamma</strong> (40). All five, and journeys, are in Free.</p>
   <h2>Add a beat</h2>
   <ol>
-    <li>Tap <strong>+</strong> at the end of the names, then the <strong>Binaural</strong> folder.</li>
+    <li>Tap <strong>+</strong> under the circle, then the <strong>Binaural</strong> folder.</li>
     <li>Drop a beat on <strong>Left</strong> or <strong>Right</strong>, or tap it, then Left or Right. Its pair fills the other side.</li>
     <li>Tap it for its <strong>Volume</strong>, or <strong>Remove</strong> the pair.</li>
   </ol>
@@ -886,7 +885,7 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
   <ul>
     <li>Tap one to open it.</li>
     <li><strong>New soundscape</strong> starts another, with a name of your own.</li>
-    <li><strong>Clear all sounds</strong> takes every sound off the open one at once, the binaural beat too. A bar at the foot of the screen offers <strong>Undo</strong> for 10 seconds. Shooting stars and the Kicker stay.</li>
+    <li><strong>Clear all sounds</strong> takes every sound off the open one at once, the binaural beat and the Global sound too; shooting stars and the Kicker stay. It's also the clear button beside <strong>+</strong> under the picture, in Flat and Gravity, which asks first. A bar at the foot of the screen offers <strong>Undo</strong> for 10 seconds. Shooting stars and the Kicker stay.</li>
     <li><strong>Rename</strong>, <strong>Duplicate</strong> or <strong>Delete</strong> one. Deleting can't be undone, but your sounds stay in your library.</li>
     <li><strong>Send</strong> one to someone, with the sounds of your own it uses (see <a href="#share">Sharing</a>).</li>
   </ul>
@@ -906,19 +905,19 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
   </ul>
   <h2>Rings around you</h2>
   <p>How the rings look in Gravity: <strong>Lying flat</strong> (faint rings lie flat around you and are drawn in), <strong>Dotted</strong> (rings of dots crowd together as they're drawn in) or <strong>Off</strong> (a still pool: just you and your sounds).</p>
-  <h2>Colour vision</h2>
+  <h2>Color vision</h2>
   <ul>
-    <li><strong>Colour-blind safe colours</strong> draws your sounds in colours that stay apart with colour blindness, and the recorder's meter in blue, yellow and orange.</li>
-    <li><strong>Letters on sounds</strong> puts each sound's first letter on it, so you can tell sounds apart without colour.</li>
+    <li><strong>Color-blind safe colors</strong> draws your sounds in colors that stay apart with color blindness, and the recorder's meter in blue, yellow and orange.</li>
+    <li><strong>Letters on sounds</strong> puts each sound's first letter on it, so you can tell sounds apart without color.</li>
   </ul>
-  <p>They change only how sounds look on your phone. Names and Labels, under the circle, help too.</p>
+  <p>They change only how sounds look on your phone. <strong>Show</strong>, under the circle, has Names, Letters and Labels too: Letters there is the same switch.</p>
   <h2>Head tracking <span class="tag">iPhone</span></h2>
   <p>With AirPods that support it, your sounds can stay in place in the room as you turn your head. Turn it on or off in ☰ › <strong>Head tracking</strong>. The first time, iPhone asks to use Motion &amp; Fitness; allow it for head tracking.</p>
   <p>While it's following your AirPods, <strong>Recenter audio</strong> shows at the top: tap it to make the way you're facing now the front.</p>
   <p><strong>Works with:</strong> AirPods (3rd generation) and newer, every AirPods Pro, and AirPods Max.</p>
   <p><strong>You don't need it.</strong> Your sounds are placed around you in 3D on any headphones. Head tracking just adds another fun layer of immersion. It's in Free and Pro.</p>
-  <h2>Sharing</h2>
-  <p>Off unless you turn it on. When it's on, Effugium sends anonymous counts about once a day, and only these: how long you played and at what time of day, Flat or Gravity and headphones or speakers, how many sounds are in your mixes, the sleep timer and the lock screen buttons, recordings you've made, how many nights you used it this week, Free or Pro, and the app's version.</p>
+  <h2>Privacy</h2>
+  <p>On unless you turn it off (☰ › Privacy). While it's on, Effugium sends anonymous analytics about once a day, and only these: how long you played and at what time of day, Flat or Gravity and headphones or speakers, how many sounds are in your mixes, the sleep timer and the lock screen buttons, recordings you've made, how many nights you used it this week, Free or Pro, and the app's version.</p>
   <p>Never your sounds or recordings, their names, or your mixes' names. No account, no ID that links one day to the next, no ads, nothing sold. <strong>Show the last one sent</strong> shows exactly what went.</p>
   <h2>Send feedback</h2>
   <p>A note to the people who make the app. It goes with the app's version and your phone's model, and nothing else, so add your name if you'd like a reply.</p>

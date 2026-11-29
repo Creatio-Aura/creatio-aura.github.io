@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://creatio-aura.com/images/share-effugium-aura.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Effugium Aura: an audio player for your own sounds, placed all around you. Beta sign-ups open.">
+<meta property="og:image:alt" content="Effugium Aura: the sound machine for your own sounds, placed all around you. Beta sign-ups open.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -154,6 +154,8 @@ a.card:hover { border-color: #5b4d78; color: var(--text); }
 .project-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 64px; }
 .project-hero h1 { font-size: clamp(72px, 10vw, 120px); line-height: 0.9; color: var(--amber); }
 .project-hero p { font-size: 19px; color: var(--text-soft); }
+/* The one-line promise under a project page's name. */
+.project-hero p.tagline { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 34px); line-height: 1.2; font-weight: 600; color: var(--text); }
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
 .features h3 { font-size: 20px; margin-bottom: 6px; }
 .features p { color: var(--text-soft); font-size: 16px; }
@@ -272,6 +274,17 @@ fieldset legend { margin-bottom: 10px; }
 .post-figure { margin: 8px 0 0; }
 .post-figure img { display: block; width: min(240px, 60%); border-radius: 26px; border: 8px solid #0b0910; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
 .post-body { display: flex; flex-direction: column; gap: 14px; }
+/* A row of app screens inside a post: short looping clips (or stills), in the same phone frame as .post-figure,
+   recorded on the phone with the status bar cropped off (540 x 1096). With reduced motion, each clip's still shows instead. */
+.post-shots { display: flex; flex-wrap: wrap; gap: 20px; margin: 6px 0; }
+.post-shots figure { margin: 0; flex: 0 1 200px; min-width: 140px; }
+.post-shots video, .post-shots img { display: block; width: 100%; height: auto; aspect-ratio: 540 / 1096; object-fit: cover; border-radius: 26px; border: 8px solid #0b0910; background: #15121f; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+.post-shots figcaption { margin-top: 10px; font-size: 14px; color: var(--text-muted); text-align: center; }
+.post-shots .still { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .post-shots video { display: none; }
+  .post-shots .still { display: block; }
+}
 .post-body h2 { font-size: 30px; margin-top: 26px; text-wrap: balance; }
 .post-body h3 { font-size: 21px; margin-top: 14px; }
 .post-body p, .post-body li { color: var(--text-soft); }
@@ -439,7 +452,7 @@ fieldset legend { margin-bottom: 10px; }
   <!-- Recorded from the app (2026-11-07; again 2026-11-27, tools/video/record-feedback.sh). The steps follow the video (the site's video-steps.js); the times are
        where each step starts in feedback.mp4, and data-done is when Thank you shows. -->
   <div class="tour">
-    <div class="phone"><video id="feedback-video" data-steps="feedback-steps" data-done="15.4" src="/effugium/media/feedback.mp4" poster="/effugium/media/feedback-poster.jpg" muted loop playsinline preload="metadata" aria-label="Sending feedback in Effugium Aura, recorded from the app: the menu, Send feedback, a note, Send, Thank you"></video></div>
+    <div class="phone"><video id="feedback-video" data-steps="feedback-steps" data-done="17.2" src="/effugium/media/feedback.mp4" poster="/effugium/media/feedback-poster.jpg" muted loop playsinline preload="metadata" aria-label="Sending feedback in Effugium Aura, recorded from the app: the menu, Send feedback, a note, Send, Thank you"></video></div>
     <div class="tour-side">
       <ol id="feedback-steps" class="video-steps">
         <li><button type="button" data-at="0"><span class="n">1</span><span>Tap <strong>☰</strong> to open the menu.</span></button></li>
@@ -475,7 +488,7 @@ fieldset legend { margin-bottom: 10px; }
   <p>Want every feature, one at a time? The <a href="https://creatio-aura.com/effugium/guide/">Effugium Aura user guide</a> goes through them all.</p>
 
   <h2>Your privacy</h2>
-  <p>There's no account, and your sounds, recordings and mixes stay on your phone. The app sends nothing unless you choose to share anonymous counts, or send a note. The full privacy page is at <a href="https://creatio-aura.com/privacy/effugium/">creatio-aura.com/privacy/effugium</a>.</p>
+  <p>There's no account, and your sounds, recordings and mixes stay on your phone. The app shares anonymous analytics and crash reports, which you can turn off under Privacy in the menu, and sends a note only when you write one. The full privacy page is at <a href="https://creatio-aura.com/privacy/effugium/">creatio-aura.com/privacy/effugium</a>.</p>
 </div>
 <aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can try and set up in a test version of Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and Beats are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-fan" data-view="fan"><div class="wrap guide">
 <header class="guide-head">
@@ -513,15 +526,15 @@ fieldset legend { margin-bottom: 10px; }
   <h2>Place your sounds</h2>
   <ol>
     <li>Put on headphones. On speakers, sounds play in plain stereo.</li>
-    <li>Tap <strong>+</strong> at the end of the names under the circle, open a folder, then drag sounds onto the places around it.</li>
-    <li>Drag a sound to move it, and tap it for its volume, Loop and Remove, right under the names. The strip under the circle lists your sounds by name; the eye and <strong>Names</strong> at its start show every name on the circle.</li>
+    <li>Tap <strong>+</strong> under the circle, open a folder, then drag sounds onto the places around it.</li>
+    <li>Drag a sound to move it, and tap it for its volume, Loop and Remove, right under the names. <strong>Current sounds</strong> under the circle lists your sounds by name: tap one to choose it. The eye and <strong>Names</strong> beside it show every name on the circle.</li>
     <li>Tap <strong>Random</strong> to shuffle your mix your way: choose what changes and how much, then <strong>Shuffle</strong>. Tap it again to undo.</li>
   </ol>
   <h2>Set some moving</h2>
   <ol>
     <li>Switch from <strong>Flat</strong> to <strong>Gravity</strong> at the top.</li>
     <li>Tap a sound and choose <strong>Orbit</strong> to send it slowly around you. <strong>Reset</strong> puts everything back.</li>
-    <li>Tap <strong>+</strong> at the end of the names to add one without leaving Gravity: pick a place, then a sound, and watch it float in.</li>
+    <li>Tap <strong>+</strong> under the picture to add one without leaving Gravity: pick a place, then a sound, and watch it float in.</li>
     <li>Under <strong>Shooting stars</strong>, tap <strong>Add</strong> for a sound that passes by now and then.</li>
   </ol>
   <h2>On iPhone with AirPods</h2>
@@ -633,13 +646,12 @@ fieldset legend { margin-bottom: 10px; }
 <div class="guide-body">
   <h2>Try it</h2>
   <ol>
-    <li>Press Play, then tap <strong>✦</strong> beside Flat and Gravity.</li>
+    <li>Press Play, then tap <strong>✦ Visualizers</strong>, under the picture.</li>
     <li>Read the short note about light sensitivity, then pick a visualizer or a scene from the list.</li>
-    <li>Tap the screen for its controls. Try another one from the name at the top, and change <strong>Colours</strong> in <strong>Options</strong>.</li>
+    <li>Tap the screen for its controls. Try another one from the name at the top, and change <strong>Colors</strong> in <strong>Options</strong>.</li>
     <li>Turn your phone sideways. Set <strong>Fade to black</strong> and leave it to fade; tap to bring it back.</li>
     <li>☰ &gt; <strong>Guided tour</strong> has a Visualize chapter if you'd like to be walked through it.</li>
   </ol>
-  <p>If you have USB-C glasses or a screen, plug it in and Visualize shows there, with your phone as the remote.</p>
   <div class="tell"><h3>Tell us</h3><ul><li>Was it smooth on your phone? If not, which one, and what phone do you have?</li><li>Which visualizer or scene did you keep going back to?</li><li>Did anything look wrong, or feel like too much?</li></ul><p>In the app: ☰ menu &gt; <strong>Send feedback</strong>. It's anonymous, so add your name if you'd like a reply, or just message Andrew.</p></div>
 </div>
 <aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can try and set up in a test version of Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and Beats are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-share" data-view="share"><div class="wrap guide">

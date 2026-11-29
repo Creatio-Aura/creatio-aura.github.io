@@ -29,7 +29,7 @@ There are two kinds of things to watch while sounds play, and both have their pl
 
 | | A visualizer | An animated scene |
 | --- | --- | --- |
-| What it shows | The sound itself, as shapes, light and color | A place, like a fire or a night sky |
+| What it shows | The sound itself, as shapes, light and color | A place, like a campfire |
 | Follows your sounds? | Yes: some closely, some only in color and gentle motion | It plays on its own; your sounds play over it |
 | Good for | Seeing your mix move | Something to look at while you listen |
 

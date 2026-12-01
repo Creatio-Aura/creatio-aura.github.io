@@ -51,7 +51,7 @@ A bright screen in a dark room is a lot. A few settings help:
 
 ## Try it in the Effugium Aura beta
 
-Effugium Aura, is in testing on iPhone and Android, and Visualize is one of the things we're testing: your own mix, full screen, as visualizers that follow your sounds, some closely and some gently, or an animated scene to add your sounds to. Visualize will be part of Pro after launch; everything is unlocked in the beta. Here's how to try it:
+Effugium Aura, is in testing on iPhone and Android, and Visualize is one of the things we're testing: your own mix, full screen, as visualizers that follow your sounds, some closely and some gently, or an animated scene to add your sounds to. Levels is free; the other visualizers and the scene are part of Pro, which is free for testers. Here's how to try it:
 
 1. **Make or pick a soundscape, and press Play**, so there's something to watch.
 2. **Tap ✦, beside Flat and Gravity.** Read the short note about light sensitivity and tap I understand. Gentler motion is there too.

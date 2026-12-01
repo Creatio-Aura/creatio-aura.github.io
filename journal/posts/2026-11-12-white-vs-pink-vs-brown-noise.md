@@ -8,7 +8,7 @@ kind: guide
 project: effugium
 quick_answer: White noise sounds like a hiss, pink noise like steady rain, and brown noise like a low rumble. All three hold every pitch at once; pink and brown have less of the high pitches, so they sound softer. None of them is the right one. Play each at about the same volume and keep the one you like, or mix them.
 cta_title: Brown, pink and white, side by side
-cta_text: In the Effugium Aura beta, where everything is unlocked, play all three, put brown noise under your own sounds, and tell us what you kept.
+cta_text: In the Effugium Aura beta, where Pro is free for testers, play all three, put brown noise under your own sounds, and tell us what you kept.
 ---
 
 White vs pink vs brown noise: all three are a steady hiss made of every pitch at once. What changes is how much of the sound sits in the high pitches and how much in the low ones. Here's how each one sounds, what each covers, and a simple way to pick yours, on any white noise machine or app.

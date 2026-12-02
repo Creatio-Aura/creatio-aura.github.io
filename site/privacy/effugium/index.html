@@ -35,8 +35,8 @@
 
   <main id="main" class="wrap page">
     <h1>Effugium Aura privacy</h1>
-    <p class="lede">Effugium Aura works on iPhone and Android. There's no account to make, and your sounds, recordings and mixes stay on your phone. The app shares anonymous analytics to help us make it better, which you can turn off any time, and sends a note only when you write one.</p>
-    <p class="small">Last updated: 30 November 2026.</p>
+    <p class="lede">Effugium Aura works on iPhone and Android. There's no account to make, and your sounds, recordings and mixes stay on your phone. The app shares anonymous analytics to help us make it better, and in some countries anonymous usage counts through PostHog. You can turn either off any time. It sends a note only when you write one.</p>
+    <p class="small">Last updated: 2 December 2026.</p>
 
     <h2>What stays on your phone</h2>
     <ul>
@@ -69,6 +69,26 @@
     <p>It <strong>never</strong> sends your sounds or recordings, their names, your mixes' names, or anything you type. There's no account and no ID that links one day's numbers to the next, and we don't store your IP address. The counts are kept by Cloudflare in a private database only Creatio Aura can access, used only to improve the app, and deleted after two years.</p>
     <p>To stop, turn it off under Privacy in the app's menu: from then on, nothing more is sent. Because the counts are anonymous, we can't tell which are yours, so we can't find them to delete them sooner.</p>
 
+    <h2>Usage counts through PostHog, in some countries</h2>
+    <p>In the countries listed below, the app also sends anonymous usage counts to <strong>PostHog</strong>, a product analytics service, so we can see which features get used. The first time you open the app there, after the welcome pages, a card says so and lets you turn it off. Nothing is sent before you answer. <strong>Privacy</strong> in the app's menu turns it off or back on at any time (<strong>Usage counts to PostHog</strong>). In every other country it's off, and the app doesn't ask.</p>
+    <p>While it's on, the app sends a short event when you:</p>
+    <ul>
+      <li>open the app;</li>
+      <li>add a sound to your mix (built in or your own, and its position) or remove one;</li>
+      <li>press Play, switch between Flat and Gravity, or shuffle;</li>
+      <li>turn on the Kicker or shooting stars;</li>
+      <li>set the timer that fades your mix out (its length);</li>
+      <li>open a visualizer (which one);</li>
+      <li>save a recording, import a sound, or make a seamless loop (and whether you kept it);</li>
+      <li>share a sound or a soundscape;</li>
+      <li>see the Pro screen (which feature led there) or buy Pro (which plan, never the price);</li>
+      <li>finish the welcome pages or a chapter of the guided tour;</li>
+      <li>send feedback (only that you sent it, never what you wrote).</li>
+    </ul>
+    <p>Each event also carries the app's version, your phone's model (for example iPhone18,2), iOS and its main version number (for example 27), and a random number your phone makes up. That number lives only in your phone's memory and is never saved. The app makes a new one each time it opens and at midnight, so events can't be linked from one day to the next, or to you. It <strong>never</strong> sends your sounds or recordings, any names, your location, your language or time zone, or anything you type.</p>
+    <p>PostHog, Inc. is a US company. It keeps the counts on its servers in the EU (Frankfurt, Germany), and its staff may reach them from the US, under its data processing agreement with us, which includes the EU's standard contractual clauses and the EU-US Data Privacy Framework. It doesn't keep your IP address, and its location lookup and AI features are off for us. We use the counts only to improve the app, and they're deleted after one year. Because nothing in them points to you, we can't find yours to delete them sooner.</p>
+    <p><strong>The countries:</strong> Afghanistan, Anguilla, Australia, the Bahamas, Bahrain, Barbados, Belize, Bermuda, Bhutan, Bolivia, Brunei, Cambodia, the Cayman Islands, Chile, Dominica, Fiji, the Gambia, Grenada, Guatemala, Guinea-Bissau, Guyana, Honduras, Hong Kong, India, Indonesia, Iraq, Israel, Jamaica, Kuwait, Lebanon, Liberia, Libya, Madagascar, Malawi, Malaysia, the Maldives, Micronesia, Montserrat, Myanmar, Namibia, Nauru, Nepal, New Zealand, Pakistan, Palau, Panama, Papua New Guinea, Paraguay, the Philippines, Qatar, Saint Lucia, Saint Vincent and the Grenadines, Saudi Arabia, Seychelles, Sierra Leone, Singapore, the Solomon Islands, South Africa, Sri Lanka, Suriname, Switzerland, Taiwan, Tonga, Trinidad and Tobago, the Turks and Caicos Islands, Ukraine, the United States, Uzbekistan, Venezuela and Yemen. The app works it out on your phone each time it opens, from your App Store country and, where it can read them, your phone's region and time zone. If any of them is outside the list, it's off. None of these is kept or sent. Usage counts are off on Android for now.</p>
+
     <h2>Notes you send us</h2>
     <p>Send feedback, in the app's menu, sends what you write (up to 1,000 characters, without links) and, so we can find a problem, the app's version and build and your phone's model. It's anonymous: there's no email field, so we can't reply. It reaches our inbox through our feedback service on Cloudflare, and we delete notes two years after they're sent. Because notes are anonymous, we can't find yours to delete it sooner. If you're offline, the note waits on your phone and goes when it can.</p>
 
@@ -76,7 +96,7 @@
     <p>If you try a test version through Apple's TestFlight or Google Play's testing, you join with your Apple ID or Google account, and Apple or Google may show us the name or email address you joined with, so we can invite you and send updates. TestFlight also lets you send us screenshots and comments, and Apple may share crash reports from test versions with us. We use these only to run the test.</p>
 
     <h2>No ads, no tracking</h2>
-    <p>The app has no ads and no advertising or analytics companies' code, and it doesn't track you across other apps or websites.</p>
+    <p>The app has no ads and no advertising code, and it doesn't track you across other apps or websites. The only outside analytics code in it is PostHog's, used only as described above, and only in the countries listed there.</p>
 
     <h2>Children</h2>
     <p>The app collects nothing that identifies anyone, children included.</p>

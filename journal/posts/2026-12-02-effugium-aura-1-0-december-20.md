@@ -23,9 +23,9 @@ Effugium Aura 1.0 is planned for the App Store on **Sunday, December 20**, on iP
 
 Testers have been sending notes since the first builds in November. Here are the last three test versions, newest first.
 
-### 0.9.0: Easier all round (coming soon to testers)
+### 0.9.0: Easier all round (out now for testers)
 
-We've sent 0.9.0 to Apple and Google, and testers get it once their reviews are done. On iPhone, TestFlight lists it as 1.0.0. It brings 0.8.0's changes to iPhone too.
+0.9.0 is out now for iPhone testers, where TestFlight lists it as 1.0.0, and rolling out to Android testers. It brings 0.8.0's changes to iPhone too.
 
 - **Pause means pause.** A sleep timer chosen while paused waits for Play, Hear it pass and Try it now play just that sound, and after a call or an alarm the mix waits for you to press Play.
 - **Easier to read and reach.** Bigger touch areas, clearer contrast, and screens that hold up with larger text. Screen readers can read and move every slider.
@@ -61,7 +61,7 @@ We're working through testers' notes, fixing what they find and finishing the de
 
 ## Try it before launch
 
-- **Testing already?** Update to the newest build in TestFlight on iPhone, or Google Play on Android, when it reaches you. Then, in the app, open the ☰ menu and tap **Send feedback** to tell us how it went.
+- **Testing already?** Update to the newest build in TestFlight on iPhone, or Google Play on Android once it reaches you. Then, in the app, open the ☰ menu and tap **Send feedback** to tell us how it went.
 - **Not testing yet?** [Join the beta](/effugium/#beta): sign up with your email and whether you'd use it on an iPhone or an Android phone, then confirm it from your inbox. We'll email you as soon as there's a build for you.
 
 You can also message us on [Facebook](https://www.facebook.com/creatioaura) or email [contact@creatio-aura.com](mailto:contact@creatio-aura.com).

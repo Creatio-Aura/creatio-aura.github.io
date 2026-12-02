@@ -1,0 +1,67 @@
+---
+title: Effugium Aura 1.0 is planned for December 20 on iPhone
+description: Effugium Aura 1.0 is planned for the App Store on Sunday, December 20, on iPhone, with Android to follow. Here's what's new in test versions 0.7.0 to 0.9.0.
+summary: 1.0 is planned for December 20 on iPhone, with Android later. Here's what's new in the test versions, and how to try it first.
+date: 2026-12-02
+kind: update
+project: effugium
+featured: true
+image: /effugium/media/mixer-poster.jpg
+image_alt: Effugium Aura's mixer on an iPhone, with sounds placed around you
+image_link: /effugium/
+---
+
+Effugium Aura 1.0 is planned for the App Store on **Sunday, December 20**, on iPhone, with its Apple Watch app. Android comes later. Here's where testing has got to, what's new in the last three test versions, and how to try it before then.
+
+## When it's coming
+
+- **iPhone and Apple Watch: planned for Sunday, December 20.** Apple reviews every app before it goes on the App Store, so the date depends on that review. If it moves, we'll say so here.
+- **Android: later.** Testing on Android goes on, and we'll share a date when there is one.
+- **Free to download**, with Pro as an upgrade inside the app.
+
+## What's new in the test versions
+
+Testers have been sending notes since the first builds in November. Here are the last three test versions, newest first.
+
+### 0.9.0: Easier all round (coming soon to testers)
+
+We've sent 0.9.0 to Apple and Google, and testers get it once their reviews are done. On iPhone, TestFlight lists it as 1.0.0. It brings 0.8.0's changes to iPhone too.
+
+- **Pause means pause.** A sleep timer chosen while paused waits for Play, Hear it pass and Try it now play just that sound, and after a call or an alarm the mix waits for you to press Play.
+- **Easier to read and reach.** Bigger touch areas, clearer contrast, and screens that hold up with larger text. Screen readers can read and move every slider.
+- **The guided tour.** Clearer steps, your first sound heard on its own, and Keep it or Take it out at the end of a chapter.
+- **Visualize.** It opens with a soft glow instead of a bright flash, has its own Brightness, and hides the clock while you watch.
+- **Smaller changes.** Soundscape names show in full, Send feedback's buttons stay above the keyboard, a new shooting star passes every 2 minutes, and the sleep timer is in view when a mix opens.
+- **On Android:** dark alerts and launch screen, Back steps back where you'd expect, and opening the app no longer stops another app's podcast or music.
+
+### 0.8.0: 3D sounds right again
+
+Android testers have 0.8.0 already. On iPhone, its changes come with 0.9.0.
+
+- **Nothing plays until you press Play.** Shuffling, undoing, or adding and moving sounds while the mix is paused no longer starts it.
+- **Asked first.** If a sound is too long or won't fit, Effugium Aura says so before adding it, and you choose: add the rest, or cancel.
+- **Safer saving.** Each save keeps the one before, so a soundscape or your list of sounds isn't lost to a failed save.
+- **Shooting stars and the Kicker.** Tap one in the shelf under the picture to set its volume and how often it plays.
+- **Positions.** The places around you where sounds sit are now called positions.
+- **On Android:** sounds in 3D are clean again, on the speaker and on headphones, and importing a sound from Files works again.
+
+### 0.7.0: New ways to watch
+
+Testers have had 0.7.0 since late November.
+
+- **Deep orbit.** A new visualizer: your sounds orbit you in rings of light under a sky of stars, and you choose the sky. It's part of Pro, which is free for testers.
+- **Visualizers.** Tap ✦ Visualizers under the picture to choose one, set how fast it moves, and have it fade to black after a time you choose.
+- **Your sounds.** Play each one from its row, note when and where you recorded it, and give it a longer name.
+- **A timer for the field recorder.** Timer beside Record stops a recording by itself, then chimes. It's part of Pro, which is free for testers.
+- **On Apple Watch:** play, pause, volume, your soundscapes and the sleep timer, from your wrist.
+
+## Between now and December 20
+
+We're working through testers' notes, fixing what they find and finishing the details. The more people try it on their own phones and headphones before launch, the better 1.0 will be.
+
+## Try it before launch
+
+- **Testing already?** Update to the newest build in TestFlight on iPhone, or Google Play on Android, when it reaches you. Then, in the app, open the ☰ menu and tap **Send feedback** to tell us how it went.
+- **Not testing yet?** [Join the beta](/effugium/#beta): sign up with your email and whether you'd use it on an iPhone or an Android phone, then confirm it from your inbox. We'll email you as soon as there's a build for you.
+
+You can also message us on [Facebook](https://www.facebook.com/creatioaura) or email [contact@creatio-aura.com](mailto:contact@creatio-aura.com).

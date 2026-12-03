@@ -234,6 +234,8 @@ test("signing up: a confirmation email; confirming asks Andrew; he lets them in 
   assert.equal(welcome.subject, "You're in the Ignis Aura beta");
   // Android's way in is the closed test's group and opt-in link, there from the start.
   assert.match(welcome.body, /ANDROID: 3 STEPS, IN ORDER\. Use the same Gmail for all of them/);
+  // Google Play's links work only in Chrome (Andrew, 2026-12-02): said in capitals right under the heading.
+  assert.match(welcome.body, /OPEN EVERY LINK BELOW IN CHROME on your Android phone\. Other browsers, like Samsung Internet/);
   assert.match(welcome.body, /STEP 2\. Become a tester: https:\/\/play\.google\.com\/apps\/testing\/com\.creatioaura\.ignisaura/);
   assert.doesNotMatch(welcome.body, /Guides:/);
   const leaveLink = welcome.body.match(/(http\S+\/leave\?t=\S+)/)[1];
@@ -317,7 +319,7 @@ test("an announcement goes only to testers let in who play there, with only thei
   assert.equal((await drain()).done.sent, 1);
   const mails = (await outbox()).slice(0, (await outbox()).length - before);
   assert.deepEqual(mails.map((m) => m.to_addr), ["mira@example.com"]);
-  assert.match(mails[0].body, /Android: https:\/\/play\.google\.com\/apps\/internaltest\/1234\n  Open the link in Chrome on your Android phone \(other browsers can stop partway through\), signed in to the Google account you signed up with/);
+  assert.match(mails[0].body, /Android: https:\/\/play\.google\.com\/apps\/internaltest\/1234\n  OPEN THIS LINK IN CHROME on your Android phone \(other browsers can stop partway through; if it opens anywhere else, copy it into Chrome\), signed in to the Google account you signed up with/);
   assert.match(mails[0].body, /Web: https:\/\/creatio-aura.com\/ignis-aura-web\//);
   // Every download email carries the Beta Tester Terms: at your own risk, and confidential.
   assert.match(mails[0].body, /you agree to the Beta Tester Terms/);

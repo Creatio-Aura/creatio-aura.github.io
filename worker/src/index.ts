@@ -44,10 +44,13 @@ import {
   sendEmail,
   sendEmails,
   waitingEmail,
+  joinedEmail,
   type Email,
 } from "./mail";
 
 export interface Env {
+  /** Betas that let testers in as soon as they confirm, comma-separated (e.g. "effugium"); empty for none. */
+  AUTO_APPROVE?: string;
   DB: D1Database;
   /** The site's address, for links back to it. */
   SITE_URL: string;
@@ -354,12 +357,13 @@ async function confirm(env: Env, url: URL) {
   const token = url.searchParams.get("t") ?? "";
   if (!token) return redirect(env, "/beta/link-expired/");
   const row = await env.DB.prepare(
-    "SELECT id, project, email, platforms, confirm_expires, confirmed_at FROM signups WHERE confirm_hash = ?",
+    "SELECT id, project, name, email, platforms, confirm_expires, confirmed_at FROM signups WHERE confirm_hash = ?",
   )
     .bind(await sha256(token))
     .first<{
       id: number;
       project: string;
+      name: string;
       email: string;
       platforms: string;
       confirm_expires: string;
@@ -371,6 +375,22 @@ async function confirm(env: Env, url: URL) {
   await env.DB.prepare("UPDATE signups SET confirmed_at = ? WHERE id = ?")
     .bind(new Date().toISOString(), row.id)
     .run();
+  // A beta that lets testers in by itself: in now, their "You're in" email goes, and Andrew hears they joined.
+  // Which betas: AUTO_APPROVE in wrangler.toml, a comma list (Andrew, 2026-12-03: Effugium, in the lead-up to launch).
+  if ((env.AUTO_APPROVE ?? "").split(",").map((s) => s.trim()).includes(row.project)) {
+    await env.DB.prepare("UPDATE signups SET approved_at = ? WHERE id = ? AND approved_at IS NULL")
+      .bind(new Date().toISOString(), row.id)
+      .run();
+    const app = BETAS[row.project]!.name;
+    const { emailed, queued } = await sendWelcome(env, row);
+    try {
+      const welcome = emailed ? "Their welcome email with the links has gone." : queued ? "Their welcome email is in the queue and goes shortly." : "Their welcome email couldn't be sent: send it again with npm run welcome.";
+      await sendEmail(env, { to: env.OWNER_EMAIL, ...joinedEmail(app, row.email, row.platforms.split(","), welcome) });
+    } catch (error) {
+      console.error("Telling the studio a tester joined failed:", error);
+    }
+    return redirect(env, "/beta/joined/");
+  }
   // Ask Andrew to let them in. If the email fails, they're confirmed all the same, and the
   // morning report lists them too.
   try {

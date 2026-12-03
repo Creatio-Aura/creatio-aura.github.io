@@ -37,6 +37,8 @@ const vars = {
   MAIL_PER_HOUR: "1000",
   // Links stay on this test service, so the tests can follow them (production sends them via the site).
   LINKS_VIA_SITE: "0",
+  // These tests let each tester in by hand; test/auto-approve.test.mjs covers letting them in by themselves.
+  AUTO_APPROVE: "none",
 };
 
 before(async () => {

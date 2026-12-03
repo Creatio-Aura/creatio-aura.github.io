@@ -20,6 +20,8 @@ SMTP_USER = "support@creatio-aura.com"
 OWNER_EMAIL = "creatio.aura@gmail.com"
 FEEDBACK_EMAIL = "feedback@creatio-aura.com"
 MAIL_MODE = "smtp"
+# Betas that let testers in as soon as they confirm (Andrew, 2026-12-03). Empty: Andrew lets each one in.
+AUTO_APPROVE = "effugium"
 # At most this many emails handed to IONOS in any hour; the rest wait in the queue (mail.ts).
 # IONOS's own limit by mailbox age: 50/h (0–7 days), 100/h (8–14), 400/h (15–30), 500/h after.
 # On 2026-11-09 IONOS refused at about 10 an hour (their fault, fixed the same day), so this was 6 for

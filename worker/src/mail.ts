@@ -602,6 +602,20 @@ ${guides
   return { subject: `You're in the ${app} beta`, text, html };
 }
 
+/** To the studio: someone joined a beta that lets testers in by itself (no OK needed), and whether their links went. */
+export function joinedEmail(app: string, email: string, platforms: string[], welcome: string) {
+  const text = [`${email} joined the ${app} beta, on ${platforms.join(", ")}. They were let in automatically.`, "", welcome].join("\n");
+  const html = `<!doctype html><html><body style="font-family:Helvetica,Arial,sans-serif;color:#1d1a16">
+<h2 style="margin:0 0 12px">Someone joined the ${escape(app)} beta</h2>
+<table cellpadding="4" style="font-size:15px">
+<tr><td><b>Email</b></td><td>${escape(email)}</td></tr>
+<tr><td><b>Plays on</b></td><td>${escape(platforms.join(", "))}</td></tr>
+</table>
+<p style="font-size:15px">They were let in automatically. ${escape(welcome)}</p>
+</body></html>`;
+  return { subject: `${app} beta: ${email} joined (${platforms.join(", ")})`, text, html };
+}
+
 /** To the studio: someone has signed up and confirmed their email, and waits to be let in. */
 export function waitingEmail(app: string, email: string, platforms: string[], approveUrl: string, waiting: number, androidSelfServe = false) {
   const when = new Date().toUTCString();

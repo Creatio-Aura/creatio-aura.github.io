@@ -42,7 +42,7 @@ Meditation audio comes in two kinds, and they want different players.
 
 ## Try it in the Effugium Aura beta
 
-Effugium Aura, is in testing on iPhone and Android: an audio player for your own sounds, which loops them, mixes them with built-in ones like Rain, Babbling brook or Forest, and adds a bell on a timer. Every sound in it plays on repeat, and in the beta each of your own sounds can be up to 10 minutes long, so it suits steady sounds and music for your sit. For a long guided recording you want to hear once, start to finish, a music or podcast app is the better fit. Here's how to try it today:
+Effugium Aura is in testing on iPhone and Android: an audio player for your own sounds, which loops them, mixes them with built-in ones like Rain, Ocean or Temple bell, and adds a bell on a timer. Every sound in it plays on repeat, and in the beta each of your own sounds can be up to 10 minutes long, so it suits steady sounds and music for your sit. For a long guided recording you want to hear once, start to finish, a music or podcast app is the better fit. Here's how to try it today:
 
 1. **Bring in your sound.** Tap **+** at the end of the names under the circle, then **Import**, and pick a recording from your phone. Tap **Make seamless** to help it loop more seamlessly. Or tap **Record** to record one.
 2. **Place it and press Play.** Drag it onto a place around you. Add a quieter sound from Water or Nature underneath, if you like.

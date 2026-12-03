@@ -42,7 +42,7 @@ Two or three layers is plenty. More than that and they start to blur into each o
 
 ## Try it in the Effugium Aura beta
 
-Effugium Aura, is in testing on iPhone and Android: a customized audio player for your own sounds, with a set of built-in sounds to mix them with. Here's how to build a soundscape in it today:
+Effugium Aura is in testing on iPhone and Android: a customized audio player for your own sounds, with a set of built-in sounds to mix them with. Here's how to build a soundscape in it today:
 
 1. **Start a new one.** Open the ☰ menu, then **Soundscapes**, and tap **New soundscape**. Give it a name.
 2. **Place your base.** Tap **+** at the end of the names under the circle, open a folder, and drag a sound onto a place around you, like **Brown** from the Noise folder onto **Low tones**. Press **Play**.

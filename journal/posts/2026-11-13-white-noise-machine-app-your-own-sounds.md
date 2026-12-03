@@ -42,7 +42,7 @@ On an iPhone, Background Sounds in Settings > Accessibility > Audio & Visual is 
 
 ## Try it in the Effugium Aura beta
 
-Effugium Aura, is in testing on iPhone and Android: a white noise machine app made for your own sounds, with white, pink and brown noise and more built in. Here's how to try it today:
+Effugium Aura is in testing on iPhone and Android: a white noise machine app made for your own sounds, with white, pink and brown noise and more built in. Here's how to try it today:
 
 1. **Record your sound.** Tap **Record** below the circle, set the phone down near the fan or the rain, and tap the red button. Record two or three minutes, then **Stop** and keep it.
 2. **Or bring one in.** Tap **+** at the end of the names under the circle, then **Import**, and pick a recording from your phone. Tap **Make seamless** to help it loop more seamlessly.

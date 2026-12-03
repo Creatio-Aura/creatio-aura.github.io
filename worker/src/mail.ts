@@ -411,10 +411,30 @@ export function groupSteps(app: string, group: { join: string; optIn: string }):
   ];
 }
 
+/**
+ * Google Play's test links work only in Chrome on Android (Andrew, 2026-12-02: many testers got stuck opening them
+ * somewhere else; "make that part of the emails very apparent and bold"). Shown above every Google Play link.
+ */
+export const CHROME_TEXT =
+  "OPEN EVERY LINK BELOW IN CHROME on your Android phone. Other browsers, like Samsung Internet, Firefox or the one inside your email app, can stop partway through. If a link opens anywhere else, copy it, open Chrome, and paste it into the address bar.";
+
+/** The same as a bright box in the HTML email: "every link below" over the steps, "this link" over a single button. */
+export function chromeHtml(which: "every" | "this" = "every"): string {
+  const these = which === "every" ? "every link below" : "this link";
+  return `<div style="margin:0 0 16px;padding:14px 16px;border-radius:12px;background:#ffd166;color:#1d0f05">
+<p style="margin:0 0 6px;font-size:18px;font-weight:bold;line-height:1.3;color:#1d0f05">Open ${these} in Chrome</p>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#1d0f05">Other browsers, like <b>Samsung Internet</b>, <b>Firefox</b> or <b>the one inside your email app</b>, can stop partway through. If a link opens anywhere else, <b>copy it, open Chrome, and paste it into the address bar</b>.</p></div>`;
+}
+
+/** A Google Play test link for Android, which needs Chrome. */
+const onPlay = (link: { platform: string; url: string }) => link.platform === "Android" && /^https:\/\/play\.google\.com\//.test(link.url);
+
 /** The steps in a plain-text email: a heading in capitals, then each step numbered with its link and note. */
 export function stepsText(steps: Step[]): string[] {
   return [
     `ANDROID: ${steps.length} STEPS, IN ORDER. Use the same Gmail for all of them (the one your Play Store uses).`,
+    "",
+    CHROME_TEXT,
     "",
     ...steps.flatMap((step, i) => [`STEP ${i + 1}. ${step.title}: ${step.url}`, `   ${step.note}`, ""]),
   ];
@@ -425,6 +445,7 @@ export function stepsHtml(steps: Step[]): string {
   return `<div style="margin:0 0 22px;padding:18px 18px 6px;border:2px solid #ff8a3d;border-radius:14px;background:#2a1d1a">
 <p style="margin:0 0 4px;font-size:14px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#ffb35c">Android: ${steps.length} steps, in order</p>
 <p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#f4eadb">Use <b>the same Gmail for all of them</b>: the one your Play Store uses.</p>
+${chromeHtml("every")}
 ${steps
   .map(
     (step, i) => `<div style="margin:0 0 16px">
@@ -438,14 +459,14 @@ ${steps
 
 /** The same steps as one paragraph, for anything that has only a line under a link. */
 export function groupHowTo(app: string, join: string): string {
-  return `Two steps on your Android phone, signed in to the Google account you use for Google Play. First, join our testers group: ${join} (tap Join group; it sends no emails). After joining, the group's page says you don't have permission to see its content: that's fine, it's private, and you're in. Then open the link above in Chrome, tap Become a tester, and install ${app} from Google Play. If it says you're not a tester yet, wait 10 to 15 minutes and try again. Updates come through Google Play.`;
+  return `Open these links in Chrome. Two steps on your Android phone, signed in to the Google account you use for Google Play. First, join our testers group: ${join} (tap Join group; it sends no emails). After joining, the group's page says you don't have permission to see its content: that's fine, it's private, and you're in. Then open the link above in Chrome, tap Become a tester, and install ${app} from Google Play. If it says you're not a tester yet, wait 10 to 15 minutes and try again. Updates come through Google Play.`;
 }
 
 /** How to get a build on each platform, under its link. Android's depends on the link: Google Play's test, or the app file itself. */
 export function howTo(platform: string, url: string, app = "Ignis Aura"): string {
   if (platform === "Android") {
     return /^https:\/\/play\.google\.com\//.test(url)
-      ? `Open the link in Chrome on your Android phone (other browsers can stop partway through), signed in to the Google account you signed up with, and accept; then install ${app} from Google Play. Updates come through Google Play.${/\/internaltest\//.test(url) ? " If Google Play says you can't join yet, try again a little later: we add each tester by hand." : ""}`
+      ? `OPEN THIS LINK IN CHROME on your Android phone (other browsers can stop partway through; if it opens anywhere else, copy it into Chrome), signed in to the Google account you signed up with, and accept; then install ${app} from Google Play. Updates come through Google Play.${/\/internaltest\//.test(url) ? " If Google Play says you can't join yet, try again a little later: we add each tester by hand." : ""}`
       : "Open the link on your Android phone and download the app. If your phone asks, allow installing apps from your browser, then press Install. A newer build installs over the old one.";
   }
   if (platform === "iPhone") {
@@ -504,7 +525,7 @@ export function welcomeEmail(
       link.steps
         ? stepsHtml(link.steps)
         : `<div style="margin:0 0 18px">
-<a href="${link.url}" style="display:inline-block;background:#ff8a3d;color:#1d0f05;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:99px">Get it for ${escape(link.platform)}</a>
+${onPlay(link) ? chromeHtml("this") : ""}<a href="${link.url}" style="display:inline-block;background:#ff8a3d;color:#1d0f05;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:99px">Get it for ${escape(link.platform)}</a>
 <p style="margin:8px 0 0;font-size:13px;line-height:1.5;color:#d8cbb6">${escape(link.how)}</p></div>`,
     )
     .join("");
@@ -734,7 +755,7 @@ export function announcementEmail(
   const buttons = links
     .map(
       (link) => `<div style="margin:0 0 18px">
-<a href="${link.url}" style="display:inline-block;background:#ff8a3d;color:#1d0f05;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:99px">Get it for ${escape(link.platform)}</a>
+${onPlay(link) ? chromeHtml("this") : ""}<a href="${link.url}" style="display:inline-block;background:#ff8a3d;color:#1d0f05;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:99px">Get it for ${escape(link.platform)}</a>
 <p style="margin:8px 0 0;font-size:13px;line-height:1.5;color:#d8cbb6">${escape(link.how)}</p></div>`,
     )
     .join("");

@@ -822,6 +822,23 @@ test("a flood of sign-ups from one connection is cut off after a few an hour", a
   assert.equal((await last.json()).error, "too-many");
 });
 
+test("an email whose send breaks partway is never lost: it waits in the queue and goes later", async () => {
+  // 2026-12-03: a new tester's "You're in" email vanished when the send broke before the mail server answered.
+  // Let in (their welcome waits in the queue, as every batch does), then sent again as a one-off.
+  const added = await (await admin("/admin/add", { project: "effugium", platforms: ["iPhone"], emails: ["boom+crash@example.com"], send: true })).json();
+  assert.equal(added.queued, 1);
+  const once = await (await admin("/admin/welcome", { project: "effugium", email: "boom+crash@example.com", send: true })).json();
+  assert.deepEqual([once.sent, once.queued], [false, true]);
+  const queue = await (await admin("/admin/queue")).json();
+  const waiting = queue.waiting.find((q) => q.to_addr === "boom+crash@example.com" && q.last_error);
+  assert.equal(waiting.tries, 1);
+  assert.match(waiting.last_error, /the send broke partway/);
+  assert.ok(!queue.failed.some((q) => q.to_addr === "boom+crash@example.com"));
+  // Draining doesn't throw either, and the email stays queued for the next try.
+  await drain();
+  assert.ok((await (await admin("/admin/queue")).json()).waiting.some((q) => q.to_addr === "boom+crash@example.com"));
+});
+
 test("the email queue: a \"not now\" waits and is tried again later, a \"no\" is reported, and the mail server's whole answer is kept", async () => {
   // A batch waits in the queue; when the mail server says "not now", it waits a while and keeps the answer.
   const added = await (await admin("/admin/add", { project: "effugium", platforms: ["Android"], emails: ["slow+busy@example.com"], send: true })).json();
@@ -850,6 +867,6 @@ test("the email queue: a \"not now\" waits and is tried again later, a \"no\" is
   assert.ok(!after.waiting.some((q) => q.to_addr === "gone+bad@example.com"));
   // The morning report shows both.
   const report = await (await admin("/admin/report", {})).json();
-  assert.match(report.preview, /Emails waiting to send: \d+ \(at most 1000 an hour\)\n  … slow\+busy@example\.com: "You're in the Effugium Aura beta", tried 1×/);
+  assert.match(report.preview, /Emails waiting to send: \d+ \(at most 1000 an hour\)\n(?:  … .*\n)*  … slow\+busy@example\.com: "You're in the Effugium Aura beta", tried 1×/);
   assert.match(report.preview, /Emails that will never go \(the mail server said no for good\): 1\n  ✗ gone\+bad@example\.com/);
 });

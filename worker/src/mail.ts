@@ -66,14 +66,22 @@ async function logHandOff(env: Env, ok: 1 | 0 | -1) {
   ]);
 }
 
-/** Puts an email in the queue, to go after `minutes`. */
-async function enqueue(env: Env, email: Email, minutes = 0, tries = 0, lastError: string | null = null) {
-  await env.DB.prepare(
+/** Puts an email in the queue, to go after `minutes`. Returns its row's id. */
+async function enqueue(env: Env, email: Email, minutes = 0, tries = 0, lastError: string | null = null): Promise<number> {
+  const done = await env.DB.prepare(
     "INSERT INTO mail_queue (email, to_addr, subject, created_at, next_try_at, tries, last_error) VALUES (?, ?, ?, ?, ?, ?, ?)",
   )
     .bind(JSON.stringify(email), email.to, email.subject, new Date().toISOString(), minutesFromNow(minutes), tries, lastError)
     .run();
+  return Number(done.meta.last_row_id);
 }
+
+/**
+ * How long a one-off waits in the queue while it's being sent now. If the send never finishes (the mail server
+ * stalls, or the request dies partway: 2026-12-03, a new tester's "You're in" email vanished with no trace),
+ * the queue sends it once this has passed, so no email is ever lost.
+ */
+const HOLD_MINUTES = 5;
 
 /** "Not now" from the mail server, or a connection that failed on the way: worth trying again later. */
 const tryLater = (result: true | Error) => result instanceof Error && (!(result instanceof MailError) || result.temporary);
@@ -130,12 +138,27 @@ export async function sendEmails(env: Env, emails: Email[], options: { batch?: b
   const room = Math.max(0, perHour(env) - (await handedOffLastHour(env)));
   const now = emails.slice(0, room);
   const results: Sent[] = [];
-  const delivered = now.length ? await deliver(env, now) : [];
+  // Each one goes in the queue first, held for a few minutes, and leaves it once the mail server has answered.
+  const held: number[] = [];
+  for (const email of now) held.push(await enqueue(env, email, HOLD_MINUTES));
+  let delivered: (true | Error)[] = [];
+  try {
+    if (now.length) delivered = await deliver(env, now);
+  } catch (error) {
+    // Something broke before the mail server answered: worth trying again, like a dropped connection.
+    const failure = error instanceof Error ? error : new Error(String(error));
+    delivered = now.map(() => failure);
+  }
   for (const [i, result] of delivered.entries()) {
     if (tryLater(result)) {
-      await enqueue(env, now[i]!, backoff(1), 1, result instanceof MailError ? result.reply : String(result));
+      await env.DB.prepare("UPDATE mail_queue SET tries = 1, next_try_at = ?, last_error = ? WHERE id = ?")
+        .bind(minutesFromNow(backoff(1)), result instanceof MailError ? result.reply : String(result), held[i]!)
+        .run();
       results.push("queued");
-    } else results.push(result);
+    } else {
+      await env.DB.prepare("DELETE FROM mail_queue WHERE id = ?").bind(held[i]!).run();
+      results.push(result);
+    }
   }
   for (const email of emails.slice(room)) {
     await enqueue(env, email);
@@ -162,11 +185,16 @@ export async function drainQueue(env: Env, max = 1) {
       .all<{ id: number; email: string; tries: number }>()
   ).results;
   for (const row of due) {
-    const [result] = await deliver(env, [JSON.parse(row.email) as Email]);
+    let result: true | Error;
+    try {
+      [result] = (await deliver(env, [JSON.parse(row.email) as Email])) as [true | Error];
+    } catch (error) {
+      result = error instanceof Error ? error : new Error(String(error));
+    }
     if (result === true) {
       await env.DB.prepare("DELETE FROM mail_queue WHERE id = ?").bind(row.id).run();
       sent++;
-    } else if (tryLater(result!)) {
+    } else if (tryLater(result)) {
       await env.DB.prepare("UPDATE mail_queue SET tries = ?, next_try_at = ?, last_error = ? WHERE id = ?")
         .bind(row.tries + 1, minutesFromNow(backoff(row.tries + 1)), result instanceof MailError ? result.reply : String(result), row.id)
         .run();
@@ -198,10 +226,12 @@ export async function queueStatus(env: Env) {
   };
 }
 
-/** Test mode: kept in the outbox table, never sent. An address with "+busy" is turned away for now, "+bad" for good. */
+/** Test mode: kept in the outbox table, never sent. An address with "+busy" is turned away for now, "+bad" for good, and "+crash" breaks the send. */
 async function deliverToOutbox(env: Env, emails: Email[]): Promise<(true | Error)[]> {
   const results: (true | Error)[] = [];
   for (const email of emails) {
+    // "+crash": the send breaks before the mail server answers, as a stalled server or a dying request would.
+    if (email.to.includes("+crash")) throw new Error("test: the send broke partway");
     if (email.to.includes("+busy")) {
       results.push(new MailError("RCPT TO", 450, "450-Mail send limit exceeded. / 450 test"));
       continue;
@@ -259,6 +289,9 @@ function message(from: string, email: Email): string {
   ].join("\r\n");
 }
 
+/** The longest wait for any one reply from the mail server; past it, the send counts as "try again later". */
+const REPLY_WAIT_MS = 20_000;
+
 /** Emails over SMTP (implicit TLS on port 465), signing in once with AUTH LOGIN. */
 async function sendSmtp(
   hostname: string,
@@ -290,7 +323,10 @@ async function sendSmtp(
           return Number(match[1]);
         }
       }
-      const { value, done } = await reader.read();
+      const { value, done } = await Promise.race([
+        reader.read(),
+        new Promise<never>((_, fail) => setTimeout(() => fail(new Error("The mail server stopped answering")), REPLY_WAIT_MS)),
+      ]);
       if (done) throw new Error("The mail server hung up");
       buffer += decoder.decode(value, { stream: true });
     }

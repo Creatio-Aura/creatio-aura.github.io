@@ -72,7 +72,7 @@ On Android, the Clock app's timer sound and vibration are under More > Settings,
 
 ## Try it in the Effugium Aura beta
 
-Effugium Aura, is in testing on iPhone and Android, and its Kicker is one of the things we're testing: a sound, a vibration or both, on a timer you set, above whatever else is playing. Here's how to try it as a meditation bell today:
+Effugium Aura is in testing on iPhone and Android, and its Kicker is one of the things we're testing: a sound, a vibration or both, on a timer you set, above whatever else is playing. Here's how to try it as a meditation bell today:
 
 1. **Pick or make a quiet soundscape, and press Play.** The Kicker works in Flat or Gravity, and its timer waits while the mix is paused.
 2. **Under the picture, tap Kicker, then Add.**

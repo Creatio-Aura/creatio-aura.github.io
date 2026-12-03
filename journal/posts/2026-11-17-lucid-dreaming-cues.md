@@ -64,7 +64,7 @@ It's your choice, and you can change it any night.
 
 ## Try it in the Effugium Aura beta
 
-Effugium Aura, is in testing on iPhone and Android, and the Kicker is one of the things we're testing: a sound, a vibration or both, on a timer you set, above whatever else is playing. The Kicker is part of Pro, which is free for testers. Here's how to try it as a lucid dreaming cue:
+Effugium Aura is in testing on iPhone and Android, and the Kicker is one of the things we're testing: a sound, a vibration or both, on a timer you set, above whatever else is playing. The Kicker is part of Pro, which is free for testers. Here's how to try it as a lucid dreaming cue:
 
 1. **Pick or make a quiet soundscape, and press Play.** The Kicker plays while the mix is playing, in Flat or Gravity.
 2. **Under the picture, tap Kicker, then Add.**

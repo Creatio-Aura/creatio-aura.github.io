@@ -55,7 +55,7 @@ A fade lowers the sound over several minutes until it's silent, so there's no su
 
 ## Try it in the Effugium Aura beta
 
-Effugium Aura, is in testing on iPhone and Android, with a sleep timer that fades your mix slowly to silence. Here's how to try it today:
+Effugium Aura is in testing on iPhone and Android, with a sleep timer that fades your mix slowly to silence. Here's how to try it today:
 
 1. **Pick or make a soundscape** and press **Play**.
 2. **Tap Sleep timer** below your sounds and pick 15 or 30 minutes, an hour or two hours. It shows when it will be silent by.

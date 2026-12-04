@@ -14,7 +14,7 @@ Sleep sound and white noise apps are simple on paper: play a sound, keep playing
 
 ## Built around your own sounds
 
-Most sound apps sell you their sounds. Effugium Aura starts from yours: the fan you sleep with, the rain on your porch, a creek from a walk. Record one in the app or bring in sounds you already have, then place each one around you: in front, behind, to either side. A few free sounds come with it to start you off, but the point is the sound you're used to.
+Many sound apps lock sounds behind paywalls and subscriptions, and don't let you bring your own. Effugium Aura starts from yours: the fan you sleep with, the rain on your porch, a creek from a walk. Record one in the app or bring in sounds you already have, then place each one around you: in front, behind, to either side. A few free sounds come with it to start you off, but the point is the sound you're used to.
 
 ## The complaints that come up most, and how Effugium Aura is different
 

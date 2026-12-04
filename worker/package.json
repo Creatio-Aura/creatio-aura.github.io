@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "wrangler dev --port 8798",
     "deploy": "wrangler d1 migrations apply creatio-aura-beta --remote && wrangler deploy",
-    "test": "node --test test/signup.test.mjs test/auto-approve.test.mjs",
+    "test": "node --test --test-concurrency=1 test/signup.test.mjs test/auto-approve.test.mjs",
     "typecheck": "tsc --noEmit -p .",
     "testers": "node tools/testers.mjs",
     "waitlist": "node tools/waitlist.mjs",

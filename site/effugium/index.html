@@ -49,11 +49,91 @@
   }
 }
   </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "VideoObject",
+   "name": "Effugium Aura: the opening tour",
+   "description": "Effugium Aura's opening tour, recorded from the app: the splash, seven steps, Free and Pro, and the question about sharing anonymous analytics",
+   "thumbnailUrl": "https://creatio-aura.com/effugium/media/tour-poster.jpg",
+   "contentUrl": "https://creatio-aura.com/effugium/media/tour.mp4",
+   "uploadDate": "2026-11-27"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Effugium Aura: inside the mixer",
+   "description": "Effugium Aura's mixer, recorded from the app: the mixer, the Global sound and turning it, names and place labels on the picture, the Current sounds list, the picture made bigger and smaller, Gravity with the Global sound as the sky, Color vision, Your sounds with a sound's name, when and where, and Visualize",
+   "thumbnailUrl": "https://creatio-aura.com/effugium/media/mixer-poster.jpg",
+   "contentUrl": "https://creatio-aura.com/effugium/media/mixer.mp4",
+   "uploadDate": "2026-11-27"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Effugium Aura: recording a sound",
+   "description": "Recording: the timer runs and the sound's shape grows until it's long enough to loop, then Stop opens the recording with peach handles to trim",
+   "thumbnailUrl": "https://creatio-aura.com/effugium/media/recorder-record.jpg",
+   "contentUrl": "https://creatio-aura.com/effugium/media/recorder-record.mp4",
+   "uploadDate": "2026-11-27"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Effugium Aura: choosing a mic",
+   "description": "Choosing a mic: Automatic, the bottom, back or front mic, All around, or a Bluetooth mic",
+   "thumbnailUrl": "https://creatio-aura.com/effugium/media/recorder-mic.jpg",
+   "contentUrl": "https://creatio-aura.com/effugium/media/recorder-mic.mp4",
+   "uploadDate": "2026-11-27"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Effugium Aura: Loop Studio",
+   "description": "Loop Studio: the sound wraps into a ring while Effugium listens through it, then offers the smoothest join, a longer loop or the whole sound",
+   "thumbnailUrl": "https://creatio-aura.com/effugium/media/loop-studio-poster.jpg",
+   "contentUrl": "https://creatio-aura.com/effugium/media/loop-studio.mp4",
+   "uploadDate": "2026-11-27"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Effugium Aura: making a recording seamless",
+   "description": "Make it seamless: a new recording wraps into a ring, Effugium listens for the smoothest join and joins the ends",
+   "thumbnailUrl": "https://creatio-aura.com/effugium/media/recorder-seamless.jpg",
+   "contentUrl": "https://creatio-aura.com/effugium/media/recorder-seamless.mp4",
+   "uploadDate": "2026-11-27"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Effugium Aura: the Your system visualizer",
+   "description": "Your system: a sun in the middle with the sounds as planets around it",
+   "thumbnailUrl": "https://creatio-aura.com/effugium/media/visualize-system.jpg",
+   "contentUrl": "https://creatio-aura.com/effugium/media/visualize-system.mp4",
+   "uploadDate": "2026-11-20"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Effugium Aura: the Levels visualizer",
+   "description": "Levels: bars rising and falling with the sounds",
+   "thumbnailUrl": "https://creatio-aura.com/effugium/media/visualize-levels.jpg",
+   "contentUrl": "https://creatio-aura.com/effugium/media/visualize-levels.mp4",
+   "uploadDate": "2026-11-20"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Effugium Aura: the Campfire scene",
+   "description": "Campfire: a fire at night by a river, under the stars",
+   "thumbnailUrl": "https://creatio-aura.com/effugium/media/visualize-campfire.jpg",
+   "contentUrl": "https://creatio-aura.com/effugium/media/visualize-campfire.mp4",
+   "uploadDate": "2026-11-20"
+  }
+ ]
+}
+  </script>
   <script src="/stars.js" defer></script>
   <!-- Checks email addresses for typos; the sign-up service uses the same file. Before beta.js. -->
   <script type="module" src="/email-check.js"></script>
   <script src="/beta.js" defer></script>
   <script src="/video-steps.js" defer></script>
+  <script src="/lazy-video.js" defer></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body>
@@ -157,8 +237,8 @@
       <h2 id="recorder-title" style="font-size: 36px; margin-bottom: 12px">A field recorder in your pocket</h2>
       <p class="lede">Record a sound right where it is: the rain on your porch, a creek on a walk, the fan you're used to. Then trim it, make it loop and place it in your mix.</p>
       <div class="post-shots">
-          <figure><video src="/effugium/media/recorder-record.mp4" poster="/effugium/media/recorder-record.jpg" autoplay muted loop playsinline aria-label="Recording: the timer runs and the sound's shape grows until it's long enough to loop, then Stop opens the recording with peach handles to trim"></video><img class="still" src="/effugium/media/recorder-record.jpg" alt="Recording: the timer runs and the sound's shape grows until it's long enough to loop, then Stop opens the recording with peach handles to trim" loading="lazy"><figcaption>Record</figcaption></figure>
-          <figure><video src="/effugium/media/recorder-mic.mp4" poster="/effugium/media/recorder-mic.jpg" autoplay muted loop playsinline aria-label="Choosing a mic: Automatic, the bottom, back or front mic, All around, or a Bluetooth mic"></video><img class="still" src="/effugium/media/recorder-mic.jpg" alt="Choosing a mic: Automatic, the bottom, back or front mic, All around, or a Bluetooth mic" loading="lazy"><figcaption>Choose your mic</figcaption></figure>
+          <figure><video src="/effugium/media/recorder-record.mp4" poster="/effugium/media/recorder-record.jpg" muted loop playsinline preload="none" data-lazy aria-label="Recording: the timer runs and the sound's shape grows until it's long enough to loop, then Stop opens the recording with peach handles to trim"></video><img class="still" src="/effugium/media/recorder-record.jpg" alt="Recording: the timer runs and the sound's shape grows until it's long enough to loop, then Stop opens the recording with peach handles to trim" loading="lazy"><figcaption>Record</figcaption></figure>
+          <figure><video src="/effugium/media/recorder-mic.mp4" poster="/effugium/media/recorder-mic.jpg" muted loop playsinline preload="none" data-lazy aria-label="Choosing a mic: Automatic, the bottom, back or front mic, All around, or a Bluetooth mic"></video><img class="still" src="/effugium/media/recorder-mic.jpg" alt="Choosing a mic: Automatic, the bottom, back or front mic, All around, or a Bluetooth mic" loading="lazy"><figcaption>Choose your mic</figcaption></figure>
       </div>
       <div class="features" style="margin-top: 32px">
         <div><h3>Choose your mic</h3><p>Use one of your phone's own mics, a USB-C mic, a wireless mic's receiver or a Bluetooth mic. On iPhones that can, All around records with every mic at once, for a sound that surrounds you.</p></div>
@@ -172,8 +252,8 @@
       <h2 id="seamless-title" style="font-size: 36px; margin-bottom: 12px">Seamless loops</h2>
       <p class="lede">A sound that repeats all night should flow back into itself. Effugium helps find where each sound's end can join its start more seamlessly.</p>
       <div class="post-shots">
-          <figure><video src="/effugium/media/loop-studio.mp4" poster="/effugium/media/loop-studio-poster.jpg" autoplay muted loop playsinline aria-label="Loop Studio: the sound wraps into a ring while Effugium listens through it, then offers the smoothest join, a longer loop or the whole sound"></video><img class="still" src="/effugium/media/loop-studio-poster.jpg" alt="Loop Studio: the sound wraps into a ring while Effugium listens through it, then offers the smoothest join, a longer loop or the whole sound" loading="lazy"><figcaption>Loop Studio</figcaption></figure>
-          <figure><video src="/effugium/media/recorder-seamless.mp4" poster="/effugium/media/recorder-seamless.jpg" autoplay muted loop playsinline aria-label="Make it seamless: a new recording wraps into a ring, Effugium listens for the smoothest join and joins the ends"></video><img class="still" src="/effugium/media/recorder-seamless.jpg" alt="Make it seamless: a new recording wraps into a ring, Effugium listens for the smoothest join and joins the ends" loading="lazy"><figcaption>Make it seamless</figcaption></figure>
+          <figure><video src="/effugium/media/loop-studio.mp4" poster="/effugium/media/loop-studio-poster.jpg" muted loop playsinline preload="none" data-lazy aria-label="Loop Studio: the sound wraps into a ring while Effugium listens through it, then offers the smoothest join, a longer loop or the whole sound"></video><img class="still" src="/effugium/media/loop-studio-poster.jpg" alt="Loop Studio: the sound wraps into a ring while Effugium listens through it, then offers the smoothest join, a longer loop or the whole sound" loading="lazy"><figcaption>Loop Studio</figcaption></figure>
+          <figure><video src="/effugium/media/recorder-seamless.mp4" poster="/effugium/media/recorder-seamless.jpg" muted loop playsinline preload="none" data-lazy aria-label="Make it seamless: a new recording wraps into a ring, Effugium listens for the smoothest join and joins the ends"></video><img class="still" src="/effugium/media/recorder-seamless.jpg" alt="Make it seamless: a new recording wraps into a ring, Effugium listens for the smoothest join and joins the ends" loading="lazy"><figcaption>Make it seamless</figcaption></figure>
       </div>
       <div class="features" style="margin-top: 32px">
         <div><h3>Make seamless</h3><p>When you record or import a sound, Effugium offers to make it loop more seamlessly. Your originals are never changed.</p></div>
@@ -186,9 +266,9 @@
       <h2 id="visualize-title" style="font-size: 36px; margin-bottom: 12px">Watch your mix</h2>
       <p class="lede">Visualize shows your sounds full screen, many ways: visualizers that follow each sound, where it is, how loud and its color, and a campfire to watch while they play.</p>
       <div class="post-shots">
-          <figure><video src="/effugium/media/visualize-system.mp4" poster="/effugium/media/visualize-system.jpg" autoplay muted loop playsinline aria-label="Your system: a sun in the middle with the sounds as planets around it"></video><img class="still" src="/effugium/media/visualize-system.jpg" alt="Your system: a sun in the middle with the sounds as planets around it" loading="lazy"><figcaption>Your system</figcaption></figure>
-          <figure><video src="/effugium/media/visualize-levels.mp4" poster="/effugium/media/visualize-levels.jpg" autoplay muted loop playsinline aria-label="Levels: bars rising and falling with the sounds"></video><img class="still" src="/effugium/media/visualize-levels.jpg" alt="Levels: bars rising and falling with the sounds" loading="lazy"><figcaption>Levels</figcaption></figure>
-          <figure><video src="/effugium/media/visualize-campfire.mp4" poster="/effugium/media/visualize-campfire.jpg" autoplay muted loop playsinline aria-label="Campfire: a fire at night by a river, under the stars"></video><img class="still" src="/effugium/media/visualize-campfire.jpg" alt="Campfire: a fire at night by a river, under the stars" loading="lazy"><figcaption>Campfire</figcaption></figure>
+          <figure><video src="/effugium/media/visualize-system.mp4" poster="/effugium/media/visualize-system.jpg" muted loop playsinline preload="none" data-lazy aria-label="Your system: a sun in the middle with the sounds as planets around it"></video><img class="still" src="/effugium/media/visualize-system.jpg" alt="Your system: a sun in the middle with the sounds as planets around it" loading="lazy"><figcaption>Your system</figcaption></figure>
+          <figure><video src="/effugium/media/visualize-levels.mp4" poster="/effugium/media/visualize-levels.jpg" muted loop playsinline preload="none" data-lazy aria-label="Levels: bars rising and falling with the sounds"></video><img class="still" src="/effugium/media/visualize-levels.jpg" alt="Levels: bars rising and falling with the sounds" loading="lazy"><figcaption>Levels</figcaption></figure>
+          <figure><video src="/effugium/media/visualize-campfire.mp4" poster="/effugium/media/visualize-campfire.jpg" muted loop playsinline preload="none" data-lazy aria-label="Campfire: a fire at night by a river, under the stars"></video><img class="still" src="/effugium/media/visualize-campfire.jpg" alt="Campfire: a fire at night by a river, under the stars" loading="lazy"><figcaption>Campfire</figcaption></figure>
       </div>
       <div class="features" style="margin-top: 32px">
         <div><h3>Sideways, full screen</h3><p>Turn your phone sideways for a bigger picture. The rest of the app stays upright.</p></div>

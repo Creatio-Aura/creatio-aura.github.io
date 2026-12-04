@@ -43,7 +43,9 @@ A common story: someone starts a free trial, forgets, and is charged for a whole
 
 Silence can wake you as surely as noise. Sound stops at night when a phone's battery saving closes the app, when a call or alarm interrupts it, or when a free version runs out of time.
 
-**How Effugium Aura is different:** it keeps playing with the screen locked, Free has no time limit, and the controls sit on your lock screen, so you can start it again without unlocking. A sleep timer fades the mix out instead of stopping it dead. One thing outside any app: newer AirPods can pause what's playing when they sense you've fallen asleep, if that setting is on.
+**How Effugium Aura is different:** it keeps playing with the screen locked, Free has no time limit, and the controls sit on your lock screen, so you can start it again without unlocking. A sleep timer fades the mix out instead of stopping it dead.
+
+**Sleeping in AirPods?** Newer AirPods can pause what's playing when they sense you've fallen asleep. If you want your sounds all night, turn that off in your AirPods settings.
 
 ### Ads that wake you
 

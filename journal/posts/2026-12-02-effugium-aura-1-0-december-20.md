@@ -1,8 +1,9 @@
 ---
 title: Effugium Aura 1.0 is planned for December 20 on iPhone
-description: Effugium Aura 1.0 is planned for the App Store on Sunday, December 20, on iPhone, with Android to follow. Here's what's new in test versions 0.7.0 to 0.9.0.
+description: Effugium Aura 1.0 is planned for the App Store on Sunday, December 20, on iPhone, with Android to follow. Here's what's new in test versions 0.7.0 to 1.0.0.
 summary: 1.0 is planned for December 20 on iPhone, with Android later. Here's what's new in the test versions, and how to try it first.
 date: 2026-12-02
+updated: 2026-12-03
 kind: update
 project: effugium
 featured: true
@@ -11,7 +12,7 @@ image_alt: Effugium Aura's mixer on an iPhone, with sounds placed around you
 image_link: /effugium/
 ---
 
-Effugium Aura 1.0 is planned for the App Store on **Sunday, December 20**, on iPhone, with its Apple Watch app. Android comes later. Here's where testing has got to, what's new in the last three test versions, and how to try it before then.
+Effugium Aura 1.0 is planned for the App Store on **Sunday, December 20**, on iPhone, with its Apple Watch app. Android comes later. Here's where testing has got to, what's new in the last four test versions, and how to try it before then.
 
 ## When it's coming
 
@@ -21,11 +22,22 @@ Effugium Aura 1.0 is planned for the App Store on **Sunday, December 20**, on iP
 
 ## What's new in the test versions
 
-Testers have been sending notes since the first builds in November. Here are the last three test versions, newest first.
+Testers have been sending notes since the first builds in November. Here are the last four test versions, newest first.
+
+### 1.0.0: More for everyone (coming soon to testers)
+
+We've sent 1.0.0 to Apple and Google, and testers get it once their reviews are done.
+
+- **Keep all you like.** Free now keeps as many of your own sounds and soundscapes as you like. Each of your own sounds can be up to 3 minutes, or 10 with Pro.
+- **Cars and headphones.** Effugium Aura no longer starts by itself when CarPlay, your car or headphones connect. When the sleep timer ends, it leaves the lock screen.
+- **On Apple Watch:** a new Now playing, with your mix's name, Playing or Paused, and the volume while you turn the crown. On newer watches, a double tap plays and pauses. Starting and stopping the field recorder from your wrist is part of Pro, which is free for testers.
+- **A lighter download.** 20 sounds come with it to start you off. The point is your own.
+- **Smaller changes.** Play with no sounds in the mix says "Add a sound first". With Pro, the gold marks are gone. Fractal flight no longer blinks black, and some labels are easier to read. On iPhone, a new app icon on iOS 26, and a card the first time explains the anonymous usage counts, with Turn off.
+- **On Android:** in 3D, shooting stars no longer click as they pass.
 
 ### 0.9.0: Easier all round (out now for testers)
 
-0.9.0 is out now for iPhone testers, where TestFlight lists it as 1.0.0, and rolling out to Android testers. It brings 0.8.0's changes to iPhone too.
+Testers have had 0.9.0 since early December. On iPhone, it also brought 0.8.0's changes.
 
 - **Pause means pause.** A sleep timer chosen while paused waits for Play, Hear it pass and Try it now play just that sound, and after a call or an alarm the mix waits for you to press Play.
 - **Easier to read and reach.** Bigger touch areas, clearer contrast, and screens that hold up with larger text. Screen readers can read and move every slider.

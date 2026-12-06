@@ -17,10 +17,10 @@
   <meta property="og:title" content="Effugium Aura: A 3D White Noise Machine for Your Own Sounds">
   <meta property="og:description" content="A 3D white noise machine for sounds you record or import yourself: loop them more seamlessly and place them around you. On the App Store for iPhone; Android is in testing.">
   <meta property="og:url" content="https://creatio-aura.com/effugium/">
-  <meta property="og:image" content="https://creatio-aura.com/images/share-effugium-aura.png">
+  <meta property="og:image" content="https://creatio-aura.com/images/share-effugium-aura-launch.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Effugium Aura: an audio player for your own sounds, placed all around you. Beta sign-ups open.">
+  <meta property="og:image:alt" content="Effugium Aura: an audio player for your own sounds, placed all around you. Out now on iPhone.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -304,22 +304,16 @@
         <p class="small">We only use your email for the Effugium Aura beta, and you can leave any time. See the <a href="/privacy/">privacy policy</a>.</p>
       </div>
 
-      <!-- Where the sign-up service is, and the public Turnstile key (not a secret). -->
-      <div id="beta-signup" data-project="effugium" data-service="https://creatio-aura-beta.creatio-aura.workers.dev" data-sitekey="0x4AAAAAAFf0XajRbISI5mg7">
+      <!-- Where the sign-up service is, and the public Turnstile key (not a secret). From launch day the beta is
+           Android only: data-platforms sends "Android" with every sign-up (beta.js), in place of the boxes. -->
+      <div id="beta-signup" data-project="effugium" data-platforms="Android" data-service="https://creatio-aura-beta.creatio-aura.workers.dev" data-sitekey="0x4AAAAAAFf0XajRbISI5mg7">
         <form class="panel" id="beta-form" novalidate>
-          <h3>Join the beta</h3>
+          <h3>Join the Android beta</h3>
           <div class="field">
             <label for="email">Email</label>
             <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
           </div>
-          <fieldset>
-            <legend>Where would you use it?</legend>
-            <div class="options">
-              <label class="option"><input type="checkbox" name="platforms" value="iPhone"> iPhone</label>
-              <label class="option"><input type="checkbox" name="platforms" value="Android"> Android</label>
-            </div>
-            <span class="hint">iPhone testers use Apple's TestFlight app. On Android, sign up with your Google account's email (usually Gmail): Google Play only lets that one into the test.</span>
-          </fieldset>
+          <p class="hint">Sign up with your Google account's email (usually Gmail): Google Play only lets that one into the test.</p>
           <!-- Hidden from people; bots fill it in. -->
           <div class="decoy" aria-hidden="true">
             <label for="website">Website</label>

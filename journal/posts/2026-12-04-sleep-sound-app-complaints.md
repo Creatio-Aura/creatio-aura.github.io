@@ -3,14 +3,14 @@ title: Sleep sound app complaints, and how Effugium Aura is different (2026)
 description: Sounds locked behind a new paywall, trials that bill a year, sound that stops at 3 a.m.: the top sleep sound app complaints, and how Effugium Aura answers each.
 summary: The complaints that come up most about sleep sound and white noise apps, and how we built Effugium Aura differently.
 date: 2026-12-04
-updated: 2026-12-07
+updated: 2026-12-08
 kind: guide
 project: effugium
-quick_answer: The most common complaints about sleep sound and white noise apps are sounds or saved mixes moved behind a paywall, free trials that turn into a year's charge, sound that stops in the night, ads that wake people, loops you can hear, and accounts nobody needed. Effugium Aura, which we're testing now, is built around your own sounds: the sounds that come with it are free, Free keeps as many of your own sounds as you like and plays as long as you like, and there's no account, no ads and no trial to forget.
+quick_answer: The most common complaints about sleep sound and white noise apps are sounds or saved mixes moved behind a paywall, free trials that turn into a year's charge, sound that stops in the night, ads that wake people, loops you can hear, and accounts nobody needed. Effugium Aura, out now on iPhone and Android, is built around your own sounds: the sounds that come with it are free, Free keeps as many of your own sounds as you like and plays as long as you like, and there's no account, no ads and no trial to forget.
 cta_title: Your sounds, your way
 ---
 
-Sleep sound and white noise apps are simple on paper: play a sound, keep playing it, stop when you want. Yet the reviews people leave tell the same few stories again and again. We read them while building Effugium Aura, which we're testing now, and built it to answer them. Here are the complaints that come up most, and how Effugium Aura is different.
+Sleep sound and white noise apps are simple on paper: play a sound, keep playing it, stop when you want. Yet the reviews people leave tell the same few stories again and again. We read them while building Effugium Aura, and built it to answer them. Here are the complaints that come up most, and how Effugium Aura is different.
 
 ## Built around your own sounds
 
@@ -57,7 +57,7 @@ Free apps with ads can play one at full volume in the middle of the night.
 
 Most sounds in these apps are short recordings played on repeat. If the join is rough, you hear the sound stop and start every few seconds.
 
-**How Effugium Aura is different:** your own sounds can be minutes long, up to 3 minutes each in Free and 10 with Pro, so they repeat far less often. Effugium Aura can also help a sound loop seamlessly, and Loop Studio lets you hear and smooth the join yourself. Both are part of Pro, which is free for testers.
+**How Effugium Aura is different:** your own sounds can be minutes long, up to 3 minutes each in Free and 10 with Pro, so they repeat far less often. Effugium Aura can also help a sound loop seamlessly, and Loop Studio lets you hear and smooth the join yourself. Both are part of Pro.
 
 ### An account just to play rain
 
@@ -88,7 +88,7 @@ Stories, courses, streaks, notifications and, more and more, AI-made voices. Ple
 
 Effugium Aura 1.0 is out now, free to start: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android.
 
-**What Free gives you, and what Pro adds.** Free has as many of your own sounds and soundscapes as you like (each sound up to 3 minutes), 5 positions around you, Gravity with 2 sounds orbiting, the field recorder (up to 3 minutes a clip), the Levels visualizer, binaural beats and the sleep timer. Pro adds all 15 positions, every sound orbiting at any tilt, sounds and recordings up to 10 minutes with a Timer, seamless loops and Loop Studio, shooting stars, the Kicker, a sound all around you, every visualizer, and recording from your Apple Watch. Pro is free for testers.
+**What Free gives you, and what Pro adds.** Free has as many of your own sounds and soundscapes as you like (each sound up to 3 minutes), 5 positions around you, Gravity with 2 sounds orbiting, the field recorder (up to 3 minutes a clip), the Levels visualizer, binaural beats and the sleep timer. Pro adds all 15 positions, every sound orbiting at any tilt, sounds and recordings up to 10 minutes with a Timer, seamless loops and Loop Studio, shooting stars, the Kicker, a sound all around you, every visualizer, and recording from your Apple Watch.
 
 Tell us where it falls short, especially on the complaints above: in the app, open the ☰ menu and tap **Send feedback**.
 

@@ -21,4 +21,24 @@
     if (kind === "sparkle") star.innerHTML = sparkle;
     sky.appendChild(star);
   });
+  // Keep the store badges' clear space (a quarter of the badge's height, Apple's and Google's rule) free of stars:
+  // hide any star, glow included, that comes that close to a badge, and check again whenever the layout moves.
+  const badges = document.querySelectorAll(".store-badge");
+  if (badges.length) {
+    const clear = () => {
+      const zones = [...badges].map((a) => {
+        const r = a.getBoundingClientRect();
+        const m = r.height / 4 + 12; // the clear space, plus a star's glow
+        return [r.left - m, r.top - m, r.right + m, r.bottom + m];
+      });
+      for (const star of sky.children) {
+        star.hidden = false;
+        const r = star.getBoundingClientRect();
+        star.hidden = zones.some(([l, t, rt, b]) => r.right > l && r.left < rt && r.bottom > t && r.top < b);
+      }
+    };
+    clear();
+    if (window.ResizeObserver) new ResizeObserver(clear).observe(document.body);
+    if (document.fonts) document.fonts.ready.then(clear);
+  }
 })();

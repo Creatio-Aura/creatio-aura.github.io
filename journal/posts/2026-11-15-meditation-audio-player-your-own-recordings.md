@@ -7,7 +7,6 @@ kind: guide
 project: effugium
 quick_answer: To play your own meditation audio, put the recording on your phone and play it in an app that keeps going with the screen locked. A guided recording plays once, start to finish, so a music or podcast player is enough; on iPhone, the Clock timer can stop it with Stop Playing. For a sound you want on repeat, like a stream or your own room, use a meditation audio player that loops it smoothly, with a timer that fades out and a bell if you like. We're testing that in Effugium Aura.
 cta_title: Your sounds for your sit
-cta_text: In the Effugium Aura beta, where Pro is free for testers, loop your own recordings, add a bell on a timer, and let a timer fade it all out. Then tell us how it went.
 ---
 
 Meditation apps come with their own recordings. But maybe you have your own: a guided session from a teacher, a piece of music you always sit with, or a sound you recorded, like a creek, the rain or the hum of your own room. A meditation audio player for your own recordings plays those, with a timer for the length of your sit. Here's how to set one up on your phone, and which kind of player fits what you want to play.

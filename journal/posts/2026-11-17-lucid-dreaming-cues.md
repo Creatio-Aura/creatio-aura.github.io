@@ -7,7 +7,6 @@ kind: guide
 project: effugium
 quick_answer: People who practise with a lucid dreaming cue pick one soft sound, play it during a few minutes of awareness practice before bed, then let it play quietly on a timer later in the night. The cue can be a sound, a vibration on your phone or Apple Watch, or both. Nothing here makes a lucid dream happen; it's a cue you practise with. We're testing a cue like this, the Kicker, in Effugium Aura.
 cta_title: A cue that's yours to set
-cta_text: In the Effugium Aura beta, the Kicker plays a soft sound, taps your Apple Watch, or both, on the timing you choose. Try it at night or on your next sit, and tell us how it went.
 ---
 
 A lucid dreaming cue is a signal you practise with: a soft sound, a tap on your wrist, or both, played on a timer while you sleep. A lucid dream is one where you realize you're dreaming, and some people who practise for it pair a cue with an awareness check before bed, then let the same cue play quietly later in the night. Here's how that practice works, how to set up a cue on a timer, and why I use the same cue when I meditate.

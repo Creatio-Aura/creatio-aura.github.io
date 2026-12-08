@@ -100,7 +100,11 @@
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     error.hidden = true;
-    const platforms = [...form.querySelectorAll('input[name="platforms"]:checked')].map((input) => input.value);
+    // A page whose beta is for one platform only says which in data-platforms (Effugium Aura from launch day:
+    // "Android"), and shows no boxes; otherwise the boxes ticked.
+    const platforms = root.dataset.platforms
+      ? root.dataset.platforms.split(",")
+      : [...form.querySelectorAll('input[name="platforms"]:checked')].map((input) => input.value);
     const details = {
       project: root.dataset.project,
       email: form.email.value.trim(),

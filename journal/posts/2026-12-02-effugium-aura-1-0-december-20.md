@@ -1,9 +1,9 @@
 ---
-title: Effugium Aura 1.0 is planned for December 20 on iPhone
-description: Effugium Aura 1.0 is planned for the App Store on Sunday, December 20, on iPhone, with Android to follow. Here's what's new in test versions 0.7.0 to 1.0.0.
-summary: 1.0 is planned for December 20 on iPhone, with Android later. Here's what's new in the test versions, and how to try it first.
+title: Effugium Aura 1.0 is out now on iPhone and Android
+description: Effugium Aura 1.0 came out on December 7, earlier than planned, for iPhone and Android. Here's what's new in test versions 0.7.0 to 1.0.0.
+summary: 1.0 came out on December 7, earlier than planned, on iPhone and Android. Here's what's new in the test versions.
 date: 2026-12-02
-updated: 2026-12-03
+updated: 2026-12-07
 kind: update
 project: effugium
 featured: true
@@ -11,6 +11,8 @@ image: /effugium/media/mixer-poster.jpg
 image_alt: Effugium Aura's mixer on an iPhone, with sounds placed around you
 image_link: /effugium/
 ---
+
+**Update, December 7:** Effugium Aura 1.0 is out now, earlier than planned: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. The rest of this post is as we wrote it on December 2.
 
 Effugium Aura 1.0 is planned for the App Store on **Sunday, December 20**, on iPhone, with its Apple Watch app. Android comes later. Here's where testing has got to, what's new in the last four test versions, and how to try it before then.
 

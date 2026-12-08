@@ -8,7 +8,6 @@ kind: guide
 project: effugium
 quick_answer: Record two or three minutes of your fan at home, with your phone set down an arm's length away and Do Not Disturb on. Trim the ends and blend the end into the start so the join doesn't click, then play it in an app that repeats it and keeps going with the screen off. Effugium Aura, the app we're testing now, does all of that in one place, and you can try it in the beta.
 cta_title: Your fan, anywhere
-cta_text: Try recording your fan in the Effugium Aura beta, then tell us how the loop sounds on a night away.
 ---
 
 If you're used to the sound of a fan, an air conditioner or the rain on your own window at night, a hotel room can sound all wrong. You can take that exact sound with you: record it once at home, loop it so the join doesn't click, and play it wherever you stay, as loud as you like.

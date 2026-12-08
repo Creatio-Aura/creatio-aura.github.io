@@ -92,6 +92,8 @@ p { margin: 0; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; padding-top: 30px; padding-bottom: 30px; font-size: 15px; color: var(--text-muted); }
 .site-footer nav { display: flex; gap: 22px; flex-wrap: wrap; font-weight: 600; }
 .site-footer a { color: #e8dcc8; }
+/* The trademark credit lines, on their own line under the links, on pages with the store badges (2026-12-07). */
+.site-footer .legal { flex-basis: 100%; font-size: 13px; line-height: 1.5; }
 
 /* Buttons */
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; border-radius: 99px; background: var(--ember); color: var(--ink-on-ember); font-weight: 700; font-size: 17px; text-decoration: none; border: 0; cursor: pointer; font-family: var(--sans); }
@@ -308,6 +310,32 @@ fieldset legend { margin-bottom: 10px; }
   .journal-featured img { flex-basis: 100%; height: 260px; }
   .journal-featured .journal-title { font-size: 26px; }
   .post-body h2 { font-size: 26px; }
+}
+
+/* Store badges (2026-12-07): Apple's and Google's own artwork where our own store buttons were, byte for byte as
+   they give it out (images/badges/: app-store.svg is Apple's black US English badge from App Store Marketing Tools;
+   google-play.png is Google's English web badge, en_badge_web_generic.png). Their rules: App Store first; both the
+   same height to their grey outlines (Google's no smaller than the others); no smaller than 40 px (Apple's minimum);
+   clear space of a quarter of the badge's height on every side; and the artwork never changed, so no hover effect,
+   filter, opacity or animation, and the size only ever set by its height. Apple's badge is drawn edge to edge.
+   Google's has 41 px of see-through padding around its 564 x 168 badge, so it's drawn 250/168 as tall and the
+   padding taken back with negative margins: its edges then line up with Apple's, and clicks and the focus ring go
+   by the badge itself. The gap is a little over the clear space, and so is the space above and below each row
+   (its section's own gap, 18 px or more), and stars.js hides any decorative star that would come into it. The
+   corner rounding only shapes the keyboard focus ring. The two pages with badges load this file and stars.js with
+   ?v=<date>: change it there when either file changes, so nobody gets the new pages with the old badge sizes. */
+.store-badges { --badge-h: 54px; gap: calc(var(--badge-h) / 4 + 2px); align-items: center; }
+.store-badge { display: block; flex: none; border-radius: calc(var(--badge-h) * 0.22); }
+.store-badge img { display: block; width: auto; object-fit: contain; pointer-events: none; }
+.store-badge.app-store img { height: var(--badge-h); aspect-ratio: 119.66407 / 40; }
+.store-badge.google-play { border-radius: calc(var(--badge-h) * 0.11); }
+/* + 0.1px: layout rounds 250/168 down a hair; this keeps Google's visible badge never shorter than Apple's. */
+.store-badge.google-play img { height: calc(var(--badge-h) * 250 / 168 + 0.1px); aspect-ratio: 646 / 250; margin: calc(var(--badge-h) * -41 / 168); }
+/* A button in a badge row (the home hero's "See our projects") takes the badges' height, phones included. */
+.store-badges .button { min-height: var(--badge-h); }
+/* On phones a little smaller, still over Apple's 40 px, so the two fit side by side from 360 px wide. */
+@media (max-width: 560px) {
+  .store-badges { --badge-h: 46px; }
 }
 
 /* Plain pages (privacy, confirmations) */
@@ -1013,6 +1041,26 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
     if (kind === "sparkle") star.innerHTML = sparkle;
     sky.appendChild(star);
   });
+  // Keep the store badges' clear space (a quarter of the badge's height, Apple's and Google's rule) free of stars:
+  // hide any star, glow included, that comes that close to a badge, and check again whenever the layout moves.
+  const badges = document.querySelectorAll(".store-badge");
+  if (badges.length) {
+    const clear = () => {
+      const zones = [...badges].map((a) => {
+        const r = a.getBoundingClientRect();
+        const m = r.height / 4 + 12; // the clear space, plus a star's glow
+        return [r.left - m, r.top - m, r.right + m, r.bottom + m];
+      });
+      for (const star of sky.children) {
+        star.hidden = false;
+        const r = star.getBoundingClientRect();
+        star.hidden = zones.some(([l, t, rt, b]) => r.right > l && r.left < rt && r.bottom > t && r.top < b);
+      }
+    };
+    clear();
+    if (window.ResizeObserver) new ResizeObserver(clear).observe(document.body);
+    if (document.fonts) document.fonts.ready.then(clear);
+  }
 })();
 
 (() => {

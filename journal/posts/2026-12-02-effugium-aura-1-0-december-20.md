@@ -3,7 +3,7 @@ title: Effugium Aura 1.0 is out now on iPhone and Android
 description: Effugium Aura 1.0 came out on December 7, earlier than planned, for iPhone and Android. Here's what's new in test versions 0.7.0 to 1.0.0.
 summary: 1.0 came out on December 7, earlier than planned, on iPhone and Android. Here's what's new in the test versions.
 date: 2026-12-02
-updated: 2026-12-07
+updated: 2026-12-08
 kind: update
 project: effugium
 featured: true
@@ -12,7 +12,7 @@ image_alt: Effugium Aura's mixer on an iPhone, with sounds placed around you
 image_link: /effugium/
 ---
 
-**Update, December 7:** Effugium Aura 1.0 is out now, earlier than planned: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. The rest of this post is as we wrote it on December 2.
+**Update, December 7:** Effugium Aura 1.0 is out now, earlier than planned: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. The rest of this post is as we wrote it on December 2, apart from the end: testing ended at launch.
 
 Effugium Aura 1.0 is planned for the App Store on **Sunday, December 20**, on iPhone, with its Apple Watch app. Android comes later. Here's where testing has got to, what's new in the last four test versions, and how to try it before then.
 
@@ -73,9 +73,8 @@ Testers have had 0.7.0 since late November.
 
 We're working through testers' notes, fixing what they find and finishing the details. The more people try it on their own phones and headphones before launch, the better 1.0 will be.
 
-## Try it before launch
+## Testing has ended
 
-- **Testing already?** Update to the newest build in TestFlight on iPhone, or Google Play on Android once it reaches you. Then, in the app, open the ☰ menu and tap **Send feedback** to tell us how it went.
-- **Not testing yet?** [Join the beta](/effugium/#beta): sign up with your email and whether you'd use it on an iPhone or an Android phone, then confirm it from your inbox. We'll email you as soon as there's a build for you.
+Testing ended when 1.0 came out on December 7. Thank you to everyone who tried the test versions and sent us notes. Effugium Aura is on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. To tell us how it's going, open the ☰ menu in the app and tap **Send feedback**.
 
 You can also message us on [Facebook](https://www.facebook.com/creatioaura) or email [contact@creatio-aura.com](mailto:contact@creatio-aura.com).

@@ -7,6 +7,8 @@
 //   GET|POST /leave?t=…                                    → removes them, then back to the site
 //   POST /waitlist, GET /waitlist/confirm, /waitlist/leave → "tell me when it's out" (waitlist.ts)
 //   POST /feedback                                         → a tester's note from the app (feedback.ts)
+//   POST /notify/apple, POST /notify/google?token=…        → Apple and Google tell us of a sale, renewal or refund;
+//                                                            the studio gets an email (sales.ts)
 //
 // And for Creatio Aura only, with the admin key (worker/tools/):
 //   GET  /admin/testers                                    → every tester, with platforms, who's waiting, and who left (counts, no one named)
@@ -34,6 +36,7 @@ import { BETAS, betaOf } from "./betas";
 import { emailProblem } from "../../site/email-check.js";
 import { feedback, feedbackSince, forgetOldFeedback, latestFeedback, sendFeedback } from "./feedback";
 import { guests } from "./guests";
+import { appleNotice, googleNotice } from "./sales";
 import { internal } from "./play";
 import { waitlistConfirm, waitlistLeave, waitlists, waitlistSignup } from "./waitlist";
 import {
@@ -90,6 +93,10 @@ export interface Env {
   INTERNAL_TOKEN?: string;
   /** Addresses that may open the web build without signing up (comma-separated). */
   PLAY_ALLOW?: string;
+  /** The key in the address Google Play's Pub/Sub subscription pushes sales notices to (sales.ts). */
+  GOOGLE_PUSH_TOKEN?: string;
+  /** Tests only (MAIL_MODE=test): a made-up root certificate standing in for Apple's (base64 DER). */
+  APPLE_TEST_ROOT?: string;
 }
 
 /** Per connection per hour (sign-ups, feedback); emails per day; emails to one address. */
@@ -161,6 +168,15 @@ export default {
       return approval(env, url, request.method, url.pathname);
     }
     if (url.pathname === "/__outbox" && env.MAIL_MODE === "test") return outbox(env);
+    // Apple and Google, about sales (sales.ts): no Origin; each is checked its own way.
+    if ((url.pathname === "/notify/apple" || url.pathname === "/notify/google") && request.method === "POST") {
+      try {
+        return url.pathname === "/notify/apple" ? await appleNotice(env, request) : await googleNotice(env, request, url);
+      } catch (error) {
+        console.error(error);
+        return new Response("no", { status: 500 });
+      }
+    }
     // The web build's Worker, over a service binding: sign-in links and guest codes.
     if (url.pathname.startsWith("/internal/")) {
       try {

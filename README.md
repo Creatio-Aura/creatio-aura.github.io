@@ -95,6 +95,27 @@ Set once with `npx wrangler secret put <NAME>` in `worker/`:
 | `SMTP_PASSWORD`      | The support@creatio-aura.com mailbox's password (IONOS), so the service can send email. |
 | `PASS_SECRET`        | A long random string that signs the remove-me and let-them-in links.             |
 | `IP_SALT`            | A long random string for the anonymous rate-limit fingerprints.                  |
+| `GOOGLE_PUSH_TOKEN`  | A long random string in the address Google Play's sales notices are pushed to (below); a copy in `worker/.google-push-token` (git-ignored). |
+
+## Sale emails (Apple and Google tell us; Andrew, 2026-12-08)
+
+Each sale, renewal and refund of an app's Pro reaches creatio.aura@gmail.com (`OWNER_EMAIL`) as one
+email, usually within a minute: the plan, the price and store country (Apple only; Google doesn't send
+them), the store, when, and whether it was real money or a test. `worker/src/sales.ts`:
+
+- **App Store:** App Store Server Notifications V2 to `https://creatio-aura-beta.creatio-aura.workers.dev/notify/apple`,
+  set as both the production and the sandbox URL (App Store Connect → the app → App Information).
+  Every notice is signed by Apple; the service checks the signature and Apple's certificate chain
+  against its own copy of Apple Root CA - G3 (`worker/src/apple-jws.ts`) and ignores anything else.
+  Sandbox purchases (TestFlight, Xcode) come marked `[Sandbox]`, no money.
+- **Google Play:** real-time developer notifications. Play Console → the app → Monetize with Play →
+  Monetization setup publishes to the Pub/Sub topic `projects/creatio-aura-play/topics/play-sales`
+  (Google's own account, google-play-developer-notifications@system.gserviceaccount.com, may publish to
+  it), and the push subscription `play-sales-push` sends each one to `/notify/google?token=<GOOGLE_PUSH_TOKEN>`.
+  Google doesn't say whether a purchase was a license tester's test.
+- **Never who bought.** `store_notices` keeps one row per notice (so a notice sent twice is emailed
+  once, and for counting): the kind, product, price, country and when. No names, accounts or purchase
+  numbers. A notice that says it's from Apple but doesn't check out sends one warning email a day at most.
 
 ## Reading the list
 

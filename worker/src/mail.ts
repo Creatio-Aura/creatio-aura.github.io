@@ -462,8 +462,17 @@ export function chromeHtml(which: "every" | "this" = "every"): string {
 <p style="margin:0;font-size:14px;line-height:1.5;color:#1d0f05">Other browsers, like <b>Samsung Internet</b>, <b>Firefox</b> or <b>the one inside your email app</b>, can stop partway through. If a link opens anywhere else, <b>copy it, open Chrome, and paste it into the address bar</b>.</p></div>`;
 }
 
-/** A Google Play test link for Android, which needs Chrome. */
-const onPlay = (link: { platform: string; url: string }) => link.platform === "Android" && /^https:\/\/play\.google\.com\//.test(link.url);
+/** A store's own page for an app (App Store or Google Play), not a test: no TestFlight, no joining, no Chrome. */
+export const isStoreListing = (url: string) =>
+  /^https:\/\/apps\.apple\.com\//.test(url) || /^https:\/\/play\.google\.com\/store\/apps\/details\?/.test(url);
+
+/** A Google Play test link for Android, which needs Chrome. (A store listing opens anywhere.) */
+const onPlay = (link: { platform: string; url: string }) =>
+  link.platform === "Android" && /^https:\/\/play\.google\.com\//.test(link.url) && !isStoreListing(link.url);
+
+/** A button's words: the store's name for a store listing, "Get it for …" for a test build. */
+const buttonLabel = (link: { platform: string; url: string }) =>
+  isStoreListing(link.url) ? (/apps\.apple\.com/.test(link.url) ? "Get it on the App Store" : "Get it on Google Play") : `Get it for ${link.platform}`;
 
 /** The steps in a plain-text email: a heading in capitals, then each step numbered with its link and note. */
 export function stepsText(steps: Step[]): string[] {
@@ -500,6 +509,8 @@ export function groupHowTo(app: string, join: string): string {
 
 /** How to get a build on each platform, under its link. Android's depends on the link: Google Play's test, or the app file itself. */
 export function howTo(platform: string, url: string, app = "Ignis Aura"): string {
+  // The released app on its store page (Effugium Aura's launch, 2026-12-07): nothing about tests.
+  if (isStoreListing(url)) return /apps\.apple\.com/.test(url) ? `Opens ${app} on the App Store.` : `Opens ${app} on Google Play.`;
   if (platform === "Android") {
     return /^https:\/\/play\.google\.com\//.test(url)
       ? `OPEN THIS LINK IN CHROME on your Android phone (other browsers can stop partway through; if it opens anywhere else, copy it into Chrome), signed in to the Google account you signed up with, and accept; then install ${app} from Google Play. Updates come through Google Play.${/\/internaltest\//.test(url) ? " If Google Play says you can't join yet, try again a little later: we add each tester by hand." : ""}`
@@ -785,6 +796,11 @@ export function announcementEmail(
   leaveUrl: string,
   /** The Beta Tester Terms, for a beta they cover; "" for one they don't. */
   termsUrl: string,
+  /**
+   * The studio's postal address, at the very bottom by the remove-me link (CAN-SPAM wants one in promotional
+   * email; Andrew 2026-11-27: the home address). Given with each send, never kept in this public repo. "" for none.
+   */
+  postal = "",
 ) {
   const text = [
     hi(name),
@@ -797,6 +813,7 @@ export function announcementEmail(
     "— Creatio Aura",
     "",
     `Don't want these emails? Remove yourself: ${leaveUrl}`,
+    ...(postal ? [postal] : []),
   ].join("\n");
   const paragraphs = body
     .split(/\n{2,}/)
@@ -805,7 +822,7 @@ export function announcementEmail(
   const buttons = links
     .map(
       (link) => `<div style="margin:0 0 18px">
-${onPlay(link) ? chromeHtml("this") : ""}<a href="${link.url}" style="display:inline-block;background:#ff8a3d;color:#1d0f05;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:99px">Get it for ${escape(link.platform)}</a>
+${onPlay(link) ? chromeHtml("this") : ""}<a href="${link.url}" style="display:inline-block;background:#ff8a3d;color:#1d0f05;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:99px">${escape(buttonLabel(link))}</a>
 <p style="margin:8px 0 0;font-size:13px;line-height:1.5;color:#d8cbb6">${escape(link.how)}</p></div>`,
     )
     .join("");
@@ -826,6 +843,7 @@ ${buttons}
 <p style="margin:8px 0 0;font-size:15px;color:#d8cbb6">Thanks for testing ${escape(app)}.</p>
 </div>
 <p style="max-width:520px;margin:16px auto 0;font-size:12px;color:#b9a8d6;text-align:center">Don't want these emails? <a href="${leaveUrl}" style="color:#ffb35c">Remove yourself</a>.</p>
+${postal ? `<p style="max-width:520px;margin:6px auto 0;font-size:12px;color:#b9a8d6;text-align:center">${escape(postal)}</p>` : ""}
 </body></html>`;
   return { subject: title, text, html };
 }

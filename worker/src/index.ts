@@ -29,7 +29,7 @@
 
 import { allow, allowEmail, isAdmin, isHuman, leaveToken, leaveTokenId, newToken, sha256, visitorKey } from "./guard";
 import { approval, approveUrl, composeWelcome, currentBuilds, markPlayAdded, playToAdd, saveBuilds, sendWelcome } from "./approve";
-import { drainQueue, queueStatus, viaSite } from "./mail";
+import { drainQueue, isStoreListing, queueStatus, viaSite } from "./mail";
 import { BETAS, betaOf } from "./betas";
 import { emailProblem } from "../../site/email-check.js";
 import { feedback, feedbackSince, forgetOldFeedback, latestFeedback, sendFeedback } from "./feedback";
@@ -660,6 +660,8 @@ async function announce(env: Env, body: Record<string, unknown>) {
   if (!title || title.length > 120) return json({ ok: false, error: "title" }, 400, null);
   if (!message || message.length > 5000) return json({ ok: false, error: "message" }, 400, null);
   if (Object.keys(links).length === 0) return json({ ok: false, error: "links" }, 400, null);
+  // The postal address for the footer (one line, given with each send; never stored or kept in the repo).
+  const postal = typeof body.postal === "string" ? body.postal.replace(/\s+/g, " ").trim().slice(0, 200) : "";
 
   // Each tester gets the links for the platforms they play on; nobody gets an empty email.
   const service = env.SERVICE_URL.replace(/\/$/, "");
@@ -676,6 +678,7 @@ async function announce(env: Env, body: Record<string, unknown>) {
       theirs.map((platform) => ({ platform, url: links[platform]!, how: howTo(platform, links[platform]!, beta.name) })),
       leaveUrl,
       beta.terms ? `${env.SITE_URL.replace(/\/$/, "")}/beta/terms/` : "",
+      postal,
     );
     plan.push({ tester, email: { to: tester.email, ...content, leaveUrl } });
   }
@@ -686,8 +689,10 @@ async function announce(env: Env, body: Record<string, unknown>) {
     preview: viaSite(env, email.text),
   }));
   if (body.send !== true) return json({ ok: true, sent: 0, recipients }, 200, null);
-  // These are the latest builds now: whoever's let in later gets them straight away.
-  await saveBuilds(env, project, links);
+  // These are the latest builds now: whoever's let in later gets them straight away. Store pages aren't test
+  // builds (Effugium Aura's launch email): the TestFlight and test links stay for anyone let in later.
+  const builds = Object.fromEntries(Object.entries(links).filter(([, url]) => !isStoreListing(url)));
+  if (Object.keys(builds).length) await saveBuilds(env, project, builds);
 
   // Within the day's email allowance; anyone over it is reported, not dropped silently.
   const allowed: typeof plan = [];

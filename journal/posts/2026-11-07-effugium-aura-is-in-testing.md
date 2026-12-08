@@ -12,7 +12,7 @@ image_alt: The first step of Effugium Aura's tour on an iPhone, sounds orbiting 
 image_link: /effugium/#tour-title
 ---
 
-**Update, December 7:** Effugium Aura 1.0 is out now: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. The rest of this post is as we wrote it on November 7, while it was in testing.
+**Update, December 7:** Effugium Aura 1.0 is out now: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. The rest of this post is as we wrote it on November 7, while it was in testing, apart from how to join: testing ended at launch.
 
 Effugium Aura is an audio player for your own sounds. Friends and family are testing early builds on iPhone and Android right now, and telling us what to change before it goes to the App Store and Google Play.
 
@@ -30,9 +30,9 @@ The app opens with a short tour, six steps from bringing in your own sounds to h
 
 On iPhone it also follows your head with AirPods, and the Kicker can vibrate your Apple Watch.
 
-## How to join
+## How to get it
 
-[Join the beta on the Effugium Aura page](/effugium/#beta): sign up with your email and whether you'd use it on an iPhone or an Android phone, then confirm it from your inbox. We'll email you as soon as there's a build for you. You can also message us on [Facebook](https://www.facebook.com/creatioaura) or email [contact@creatio-aura.com](mailto:contact@creatio-aura.com).
+Testing ended when 1.0 came out on December 7. Effugium Aura is on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. You can also message us on [Facebook](https://www.facebook.com/creatioaura) or email [contact@creatio-aura.com](mailto:contact@creatio-aura.com).
 
 ## What's next
 

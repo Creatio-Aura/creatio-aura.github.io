@@ -12,7 +12,8 @@
 //   --project effugium    Effugium Aura's beta (iPhone and Android) instead of Ignis Aura's
 //   --android <link>      the Google Play test's join link (or an APK's, from the Expo build page)
 //   --web [link]          the web version; on its own, the usual address
-//   --iphone <link>       the TestFlight link, once there is one
+//   --iphone <link>       the TestFlight link, once there is one (or the App Store page, once it's out)
+//   --postal-file <file>  one line at the very bottom: the studio's postal address (CAN-SPAM; never in this repo)
 //   --send                actually send
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
@@ -28,6 +29,7 @@ const { values } = parseArgs({
     android: { type: "string" },
     web: { type: "string" },
     iphone: { type: "string" },
+    "postal-file": { type: "string" },
     project: { type: "string", default: "ignis" },
     send: { type: "boolean", default: false },
   },
@@ -45,7 +47,8 @@ if (!values.title || !message || Object.keys(links).length === 0) {
   process.exit(1);
 }
 
-const result = await admin("/admin/announce", { project: values.project, title: values.title, message, links, send: values.send });
+const postal = values["postal-file"] ? readFileSync(values["postal-file"], "utf8").trim() : "";
+const result = await admin("/admin/announce", { project: values.project, title: values.title, message, links, postal, send: values.send });
 if (result.recipients.length === 0) {
   console.log("Nobody plays on those platforms yet: nothing to send.");
   process.exit(0);

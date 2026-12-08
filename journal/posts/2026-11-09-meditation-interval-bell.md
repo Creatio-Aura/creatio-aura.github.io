@@ -8,7 +8,6 @@ kind: guide
 project: effugium
 quick_answer: Set a soft sound, like a singing bowl, to ring every few minutes while you sit: try every 3 to 5 minutes for a short sit, every 10 to 15 for a long one. Each time it rings, notice where your attention is and come back to your breath. For a silent cue, use a vibration on your phone or a tap on your Apple Watch, with the watch in Silent Mode so it doesn't chime. We're testing a bell like this in Effugium Aura.
 cta_title: Your bell, your timing
-cta_text: In the Effugium Aura beta, the Kicker rings a singing bowl, vibrates your phone or Apple Watch, or both, on the timing you set. Try it on your next sit and tell us how it went.
 ---
 
 You sit down to follow your breath, and a few minutes later you're planning dinner. Everyone who meditates knows it. An interval bell is a cue on a timer: a soft sound, or a tap on your wrist, every few minutes, as a reminder to check where your attention is and come back.

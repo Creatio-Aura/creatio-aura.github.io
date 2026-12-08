@@ -3,11 +3,11 @@ title: Sleep sound app complaints, and how Effugium Aura is different (2026)
 description: Sounds locked behind a new paywall, trials that bill a year, sound that stops at 3 a.m.: the top sleep sound app complaints, and how Effugium Aura answers each.
 summary: The complaints that come up most about sleep sound and white noise apps, and how we built Effugium Aura differently.
 date: 2026-12-04
+updated: 2026-12-07
 kind: guide
 project: effugium
 quick_answer: The most common complaints about sleep sound and white noise apps are sounds or saved mixes moved behind a paywall, free trials that turn into a year's charge, sound that stops in the night, ads that wake people, loops you can hear, and accounts nobody needed. Effugium Aura, which we're testing now, is built around your own sounds: the sounds that come with it are free, Free keeps as many of your own sounds as you like and plays as long as you like, and there's no account, no ads and no trial to forget.
 cta_title: Your sounds, your way
-cta_text: In the Effugium Aura beta, where Pro is free for testers, record or bring in your own sounds, and tell us what you'd change.
 ---
 
 Sleep sound and white noise apps are simple on paper: play a sound, keep playing it, stop when you want. Yet the reviews people leave tell the same few stories again and again. We read them while building Effugium Aura, which we're testing now, and built it to answer them. Here are the complaints that come up most, and how Effugium Aura is different.
@@ -84,13 +84,13 @@ Stories, courses, streaks, notifications and, more and more, AI-made voices. Ple
 | An account to sign up for | None; your recordings stay on your phone |
 | AI-made sounds and voices | None |
 
-## Try it in the Effugium Aura beta
+## Try Effugium Aura
 
-Effugium Aura is in testing on iPhone and Android, and 1.0 is planned for the App Store on December 20, on iPhone first.
+Effugium Aura 1.0 is out now, free to start: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android.
 
 **What Free gives you, and what Pro adds.** Free has as many of your own sounds and soundscapes as you like (each sound up to 3 minutes), 5 positions around you, Gravity with 2 sounds orbiting, the field recorder (up to 3 minutes a clip), the Levels visualizer, binaural beats and the sleep timer. Pro adds all 15 positions, every sound orbiting at any tilt, sounds and recordings up to 10 minutes with a Timer, seamless loops and Loop Studio, shooting stars, the Kicker, a sound all around you, every visualizer, and recording from your Apple Watch. Pro is free for testers.
 
-It's a test version, so tell us where it falls short, especially on the complaints above. Testing already? In the app, open the ☰ menu and tap **Send feedback**. Not yet? You can [join the beta](/effugium/#beta).
+Tell us where it falls short, especially on the complaints above: in the app, open the ☰ menu and tap **Send feedback**.
 
 ## Questions people ask
 

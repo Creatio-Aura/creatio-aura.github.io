@@ -7,7 +7,6 @@ kind: guide
 project: effugium
 quick_answer: To build your own soundscape, start with one steady sound as a base, add one or two quieter layers on top, and set each one's volume so nothing jumps out. A custom soundscape app that plays your own recordings lets you use the sounds you know, and one that places each sound around you keeps the layers apart. We're testing that in Effugium Aura.
 cta_title: Your soundscape, your sounds
-cta_text: In the Effugium Aura beta, where Pro is free for testers, layer your own recordings with built-in sounds, place each one around you, and tell us what you built.
 ---
 
 A soundscape is a few sounds played together: rain with a fire under it, a fan with a stream in the distance, the sea with birds overhead. Most sleep sound apps come with ready-made mixes. A custom soundscape app, or a custom sleep sound mixer, lets you build your own: pick the sounds, set each one's volume, and keep the mix for another night. Here's how to build a soundscape of your own, and what to look for in a customized audio player for it.

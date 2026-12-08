@@ -11,7 +11,6 @@ image_alt: Effugium Aura's field recorder on an iPhone, recording, with the mete
 image_link: /effugium/#recorder
 image_position: center 40%
 cta_title: Your own rain, your own creek
-cta_text: In the Effugium Aura beta, where Pro is free for testers, record a sound outdoors with the field recorder, trim it, and play it in your mix. Tell us what you recorded.
 ---
 
 Rain on the window, a creek you walk past, the sea on a holiday, wind in the trees: you can record all of these on your own phone and play them back at night. A few minutes of care on the spot makes the difference between a recording you stop noticing and one where the wind, your hands or a passing car give it away. Here's where to put the phone for each sound, the phone setting that can quietly filter the rain out, and how to try it in our beta.

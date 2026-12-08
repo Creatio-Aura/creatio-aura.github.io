@@ -26,7 +26,7 @@
   <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- The tour's first frame is the largest thing on the page: fetch it first. -->
   <link rel="preload" href="/effugium/media/tour-poster.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=2026-12-07">
   <!-- What the app is, for search engines and AI answers (2026-11-07). No price or rating until it's in the stores. -->
   <script type="application/ld+json">
 {
@@ -132,7 +132,7 @@
  ]
 }
   </script>
-  <script src="/stars.js" defer></script>
+  <script src="/stars.js?v=2026-12-07" defer></script>
   <script src="/video-steps.js" defer></script>
   <script src="/lazy-video.js" defer></script>
 </head>
@@ -162,7 +162,8 @@
         <h1 class="project-title effugium">Effugium Aura</h1>
         <p class="tagline">The sound machine for your own sounds.</p>
         <p>Record the rain on your porch, a creek on a walk or the fan you sleep with, or bring in sounds you already have. Effugium Aura helps each one loop seamlessly, places it around you in 3D, and plays it all night with the screen off. A few free sounds come with it to start you off.</p>
-        <div class="actions-left"><a class="button" href="https://apps.apple.com/app/id6831839400">Download on the App Store</a><a class="button" href="https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura">Get it on Google Play</a></div>
+        <!-- The stores' own badges (2026-12-07), Apple's and Google's artwork unchanged: see "Store badges" in styles.css. -->
+        <div class="actions-left store-badges"><a class="store-badge app-store" href="https://apps.apple.com/app/id6831839400"><img src="/images/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a><a class="store-badge google-play" href="https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura"><img src="/images/badges/google-play.png" alt="Get it on Google Play" width="646" height="250"></a></div>
         <span class="chips"><span>iPhone</span><span>Apple Watch</span><span>Android</span><span>Free to start</span></span>
       </div>
     </section>
@@ -295,7 +296,7 @@
       <span id="beta"></span>
       <h2>Get Effugium Aura</h2>
       <p>Free to start, on iPhone (with an Apple Watch app) and on Android.</p>
-      <div class="actions"><a class="button" href="https://apps.apple.com/app/id6831839400">Download on the App Store</a> <a class="button" href="https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura">Get it on Google Play</a></div>
+      <div class="actions store-badges"><a class="store-badge app-store" href="https://apps.apple.com/app/id6831839400"><img src="/images/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a><a class="store-badge google-play" href="https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura"><img src="/images/badges/google-play.png" alt="Get it on Google Play" width="646" height="250"></a></div>
     </section>
   </main>
 
@@ -303,6 +304,7 @@
     <div class="wrap">
       <span>© 2026 Creatio Aura Ltd.</span>
       <nav aria-label="Footer"><a href="/">Home</a><a href="/journal/">Journal</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="https://www.linkedin.com/company/creatio-aura/">LinkedIn</a><a href="https://www.facebook.com/creatioaura">Facebook</a><a href="https://www.instagram.com/creatioaura/">Instagram</a><a href="https://www.youtube.com/@CreatioAura">YouTube</a><a href="mailto:contact@creatio-aura.com">contact@creatio-aura.com</a></nav>
+      <p class="legal">Apple, the Apple logo, iPhone, AirPods and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Play and the Google Play logo are trademarks of Google LLC.</p>
     </div>
   </footer>
 </body>

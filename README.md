@@ -95,7 +95,7 @@ Set once with `npx wrangler secret put <NAME>` in `worker/`:
 | `SMTP_PASSWORD`      | The support@creatio-aura.com mailbox's password (IONOS), so the service can send email. |
 | `PASS_SECRET`        | A long random string that signs the remove-me and let-them-in links.             |
 | `IP_SALT`            | A long random string for the anonymous rate-limit fingerprints.                  |
-| `GOOGLE_PUSH_TOKEN`  | A long random string in the address Google Play's sales notices are pushed to (below); a copy in `worker/.google-push-token` (git-ignored). |
+| `GOOGLE_PUSH_TOKEN`  | A long random string in the address Google Play's sales notices are pushed to (below); a copy in `~/.config/creatio-aura/google-push-token` on Andrew's Mac. |
 
 ## Sale emails (Apple and Google tell us; Andrew, 2026-12-08)
 

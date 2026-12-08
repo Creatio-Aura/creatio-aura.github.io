@@ -3,10 +3,10 @@ title: Can't sleep without your fan when traveling? Record it and loop it
 description: Record the fan you're used to at home, loop it without a click, and play it in a hotel room, at a friend's or on a trip. Steps for iPhone and Android.
 summary: Record your own fan at home, loop it without a click, and play it wherever you stay.
 date: 2026-11-08
-updated: 2026-11-12
+updated: 2026-12-08
 kind: guide
 project: effugium
-quick_answer: Record two or three minutes of your fan at home, with your phone set down an arm's length away and Do Not Disturb on. Trim the ends and blend the end into the start so the join doesn't click, then play it in an app that repeats it and keeps going with the screen off. Effugium Aura, the app we're testing now, does all of that in one place, and you can try it in the beta.
+quick_answer: Record two or three minutes of your fan at home, with your phone set down an arm's length away and Do Not Disturb on. Trim the ends and blend the end into the start so the join doesn't click, then play it in an app that repeats it and keeps going with the screen off. Effugium Aura does all of that in one place, on iPhone and Android.
 cta_title: Your fan, anywhere
 ---
 
@@ -56,12 +56,12 @@ Then play it in an app that repeats one sound and keeps going with the screen of
 - **Sharing the room?** Use headphones or earbuds so it plays only for you. On a small speaker, keep it low and away from your head.
 - **Decide how the night ends:** all night, or a sleep timer that fades it out.
 
-## Try it in the Effugium Aura beta
+## Try it in Effugium Aura
 
-Effugium Aura is in testing, and recording your own fan is one of the things we most want testers to try. If you're testing it, here's how:
+Effugium Aura is out now on iPhone and Android, and recording your own fan is one of the first things to try in it. Here's how:
 
 1. **Record your fan.** Tap **+** at the end of the names under the circle, then **Record**. Set the phone down near the fan and record two or three minutes. Or tap **Import** to use a recording you already have.
-2. **Smooth the join.** Let the app blend the end into the start, then listen to it go round a few times.
+2. **Smooth the join.** Tap **Make seamless** to blend the end into the start, then listen to it go round a few times. Make seamless is part of Pro.
 3. **Put it where your fan is.** Place the sound in front of you, behind, or to one side. With headphones, it seems to come from there.
 4. **Play it.** Let it run all night, or set the sleep timer so it fades out.
 
@@ -71,7 +71,7 @@ Then tell us how it went:
 - Did it keep playing with the screen off, all the way through?
 - Did the fade-out at the end of the timer feel right?
 
-Your recordings stay on your phone. Testing already? In the app, open the ☰ menu and tap **Send feedback**. Not yet? You can [join the beta](/effugium/#beta).
+Your recordings stay on your phone. Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
 
 ## Questions people ask
 
@@ -85,7 +85,7 @@ Two or three minutes is plenty for a steady fan, as long as the join is smooth. 
 The end of the recording doesn't line up with the start. Trim the ends, and blend the end into the start over a second or two.
 
 ### Will it keep playing with the screen locked?
-That depends on the app, so check before your trip. Effugium Aura is made to keep playing with the screen off. If you're testing it and it ever stops, please tell us with Send feedback.
+That depends on the app, so check before your trip. Effugium Aura is made to keep playing with the screen off. If it ever stops, please tell us with Send feedback, in the app's ☰ menu.
 
 ### Can I record an air conditioner or rain the same way?
 Yes. Anything steady works the same way: an air conditioner, a humidifier, a fish tank, rain on the window.

@@ -3,9 +3,10 @@ title: "Lucid dreaming cues: a sound or a tap on a timer at night"
 description: How people practise with a lucid dreaming cue, sound or vibration, how to set one on a timer, and the same cue as a nudge when you drift off while meditating.
 summary: A soft sound, a tap on your wrist, or both, on a timer you set: for lucid dream practice, and for meditating without drifting off.
 date: 2026-11-17
+updated: 2026-12-08
 kind: guide
 project: effugium
-quick_answer: People who practise with a lucid dreaming cue pick one soft sound, play it during a few minutes of awareness practice before bed, then let it play quietly on a timer later in the night. The cue can be a sound, a vibration on your phone or Apple Watch, or both. Nothing here makes a lucid dream happen; it's a cue you practise with. We're testing a cue like this, the Kicker, in Effugium Aura.
+quick_answer: People who practise with a lucid dreaming cue pick one soft sound, play it during a few minutes of awareness practice before bed, then let it play quietly on a timer later in the night. The cue can be a sound, a vibration on your phone or Apple Watch, or both. Nothing here makes a lucid dream happen; it's a cue you practise with. Effugium Aura has a cue like this, the Kicker.
 cta_title: A cue that's yours to set
 ---
 
@@ -61,9 +62,9 @@ It's your choice, and you can change it any night.
 - **Sharing a room?** Choose a vibration on your wrist.
 - **Want both?** A tap a few seconds before the sound gives you a heads-up.
 
-## Try it in the Effugium Aura beta
+## Try it in Effugium Aura
 
-Effugium Aura is in testing on iPhone and Android, and the Kicker is one of the things we're testing: a sound, a vibration or both, on a timer you set, above whatever else is playing. The Kicker is part of Pro, which is free for testers. Here's how to try it as a lucid dreaming cue:
+Effugium Aura is out now on iPhone and Android, and its Kicker plays a cue for you: a sound, a vibration or both, on a timer you set, above whatever else is playing. The Kicker is part of Pro. Here's how to try it as a lucid dreaming cue:
 
 1. **Pick or make a quiet soundscape, and press Play.** The Kicker plays while the mix is playing, in Flat or Gravity.
 2. **Under the picture, tap Kicker, then Add.**
@@ -75,14 +76,14 @@ With Both, you can have the vibration come a few seconds before the sound, as a 
 
 If you also set a sleep timer, the Kicker stops when the mix does, so leave the timer off for cues all night.
 
-It's a test version, so we'd like to hear how it went:
+We'd like to hear how it went:
 
 - Did each cue come when you expected it, with your phone locked?
 - Was the sound soft enough, or did you want it quieter still?
 - Did the taps reach your watch through the night?
 - Would you like the cues to start only later in the night, after a wait you set?
 
-If you're testing, tell us in the app: ☰ menu > **Send feedback**. If you're not testing yet, you can [join the beta](/effugium/#beta).
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
 
 ## Questions people ask
 
@@ -99,7 +100,7 @@ It might, if it's loud. Keep it soft. If it keeps waking you, turn it down or pl
 Yes. Set a soft sound or a tap every few minutes. If you've drifted off, it's your nudge to come back to the meditation.
 
 ### Can my Apple Watch give me lucid dreaming cues?
-Yes, with an app that taps it on a timer. Check that Do Not Disturb or Sleep Focus doesn't hold the taps back. In the Effugium Aura beta, the Kicker can vibrate your Apple Watch while your iPhone is locked: try it and tell us whether every tap arrived.
+Yes, with an app that taps it on a timer. Check that Do Not Disturb or Sleep Focus doesn't hold the taps back. In Effugium Aura, the Kicker can vibrate your Apple Watch while your iPhone is locked: try it and tell us whether every tap arrived.
 
 ## Bottom line
 

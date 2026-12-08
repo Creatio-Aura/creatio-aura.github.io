@@ -3,6 +3,7 @@ title: Effugium Aura is in testing
 description: Friends and family are testing Effugium Aura on iPhone and Android. Here's the tour the app opens with, what's in this test, and how to join it.
 summary: Friends and family are trying it on iPhone and Android. Here's the tour the app opens with, and how to join the test.
 date: 2026-11-07
+updated: 2026-12-08
 kind: update
 project: effugium
 featured: true
@@ -10,6 +11,8 @@ image: /effugium/media/tour-poster.jpg
 image_alt: The first step of Effugium Aura's tour on an iPhone, sounds orbiting around you
 image_link: /effugium/#tour-title
 ---
+
+**Update, December 7:** Effugium Aura 1.0 is out now: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. The rest of this post is as we wrote it on November 7, while it was in testing.
 
 Effugium Aura is an audio player for your own sounds. Friends and family are testing early builds on iPhone and Android right now, and telling us what to change before it goes to the App Store and Google Play.
 

@@ -3,9 +3,10 @@ title: How to record rain and nature sounds on your phone (2026)
 description: Record rain, a creek, the sea or wind in the trees on your iPhone or Android phone, where to put it, how to keep wind off the mic, and how long to record.
 summary: Where to put your phone for rain, a creek or the sea, how to keep wind and hands off the mic, the setting that filters rain out, and how long to record.
 date: 2026-11-28
+updated: 2026-12-08
 kind: guide
 project: effugium
-quick_answer: Set your phone down near the sound, under cover and out of the wind, and turn off any setting that filters out background sound (on iPhone, choose Wide Spectrum rather than Voice Isolation for Voice Memos). Check the level with a short test, record five to ten minutes of rain, a creek or the sea, and cut out anything that happens only once. We're testing this in Effugium Aura, whose field recorder shows the level as you go and can take out the low rumble of wind.
+quick_answer: Set your phone down near the sound, under cover and out of the wind, and turn off any setting that filters out background sound (on iPhone, choose Wide Spectrum rather than Voice Isolation for Voice Memos). Check the level with a short test, record five to ten minutes of rain, a creek or the sea, and cut out anything that happens only once. You can do this in Effugium Aura, whose field recorder shows the level as you go and can take out the low rumble of wind.
 image: /effugium/media/recorder-record.jpg
 image_alt: Effugium Aura's field recorder on an iPhone, recording, with the meter reading a good level, Wind cut set to Light and a Mark button
 image_link: /effugium/#recorder
@@ -83,28 +84,27 @@ In a park or on someone else's property, follow local rules, and ask people befo
 | Good for | A quick recording, nothing to install | More control over mics and levels | Recording, trimming, looping and playing in one place |
 | Watch for | Voice filters; you'll need another app to loop and play it all night | More settings to learn | Check it keeps playing with the screen locked |
 
-## Try it in the Effugium Aura beta
+## Try it in Effugium Aura
 
-Effugium Aura is in testing on iPhone and Android: a sound machine for your own sounds, with a field recorder built in. Its meter tells you when the level is good, and it can take out the low rumble of wind. Here's how to try it outdoors:
+Effugium Aura is out now on iPhone and Android: a sound machine for your own sounds, with a field recorder built in. Its meter tells you when the level is good, and it can take out the low rumble of wind. Here's how to try it outdoors:
 
 1. **Open the ☰ menu and tap Field recorder.**
-2. **Tap Microphone** to choose what records: Automatic, one of your phone's own mics, or a mic you've plugged in. On iPhones that can, **All around** records from every direction, for a sound that plays all around you as your Global sound, on headphones. Recording all around is part of Pro, which is free for testers.
+2. **Tap Microphone** to choose what records: Automatic, one of your phone's own mics, or a mic you've plugged in. On iPhones that can, **All around** records from every direction, for a sound that plays all around you as your Global sound, on headphones. Recording all around is part of Pro.
 3. **Leave Wind cut on Light** to start. It takes out the low rumble of wind and of the phone moving in your hand. **Strong** takes out more, but thins deep sounds like surf, so by the sea keep Light or Off. You can change it after you stop and play it to hear the difference.
 4. **Set the phone down near the sound and tap the red button.** Watch the meter under the recording: it says when the level is good, too loud or very quiet, and asks you to shield the phone when wind or handling reaches the mic.
-5. **Tap Mark** when a car, a voice or a dog comes by. On iPhone it keeps recording with the screen locked, for up to three minutes at a time, or up to ten with Pro, which is free for testers. On Android, please try a short recording with the screen locked first, and tell us whether it kept going.
+5. **Tap Mark** when a car, a voice or a dog comes by. It keeps recording with the screen locked, on iPhone and Android, for up to three minutes at a time, or up to ten with Pro.
 6. **After you stop, drag the two peach handles** to trim the ends. To leave out what you marked, turn on **Split at the marks**: each part between your marks is saved as a sound of its own. Then tap **Save to Your sounds**, and **Place it in the mix**.
 
-**Make it seamless**, after you stop, helps the recording loop more seamlessly all night. It's part of Pro, which is free for testers.
+**Make it seamless**, after you stop, helps the recording loop more seamlessly all night. It's part of Pro.
 
-It's a test version, so we'd like to hear how it went:
+We'd like to hear how it went:
 
 - What did you record, and where?
 - Did the meter help you find a good spot?
 - Did Wind cut help, or did you need to shield the phone?
 - Which mics did your phone list?
-- On Android, did it keep recording with the screen locked?
 
-If you're testing, tell us in the app: ☰ menu > **Send feedback**. If you're not testing yet, you can [join the beta](/effugium/#beta).
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
 
 ## Questions people ask
 

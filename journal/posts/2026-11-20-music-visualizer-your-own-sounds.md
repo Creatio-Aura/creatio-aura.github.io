@@ -3,11 +3,12 @@ title: "Music visualizer for your own sounds: watch your soundscape (2026)"
 description: What a music visualizer is, visualizers vs animated scenes, how to watch one at night with a dim screen, and how to try Effugium Aura's Visualize.
 summary: Moving pictures that follow your sounds, or a scene to watch while they play: how to choose, and how to watch at night.
 date: 2026-11-20
+updated: 2026-12-08
 kind: guide
 project: effugium
 image: /effugium/media/visualize-campfire.jpg
 image_alt: Effugium Aura's Campfire scene, recorded on an iPhone: a fire at night by a river, under the stars
-quick_answer: A music visualizer turns sound into moving pictures that follow it as it plays, such as bars, waves or stars. An animated scene is a place to watch, like a fire at night, while your sounds play over it. Pick a dark, slow one for the evening, turn the brightness down, and use a fade to black so the screen doesn't stay on all night. We're testing both kinds, with your own sounds, in Effugium Aura.
+quick_answer: A music visualizer turns sound into moving pictures that follow it as it plays, such as bars, waves or stars. An animated scene is a place to watch, like a fire at night, while your sounds play over it. Pick a dark, slow one for the evening, turn the brightness down, and use a fade to black so the screen doesn't stay on all night. Effugium Aura has both kinds, with your own sounds.
 cta_title: Watch your mix
 ---
 
@@ -48,16 +49,16 @@ A bright screen in a dark room is a lot. A few settings help:
 - **Want somewhere to be, not a meter?** Pick an animated scene, and let your own sounds play over it.
 - **Watching for a while?** Turn your phone sideways for a bigger picture, and keep it on a charger.
 
-## Try it in the Effugium Aura beta
+## Try it in Effugium Aura
 
-Effugium Aura is in testing on iPhone and Android, and Visualize is one of the things we're testing: your own mix, full screen, as visualizers that follow your sounds, some closely and some gently, or an animated scene to add your sounds to. Levels is free; the other visualizers and the scene are part of Pro, which is free for testers. Here's how to try it:
+Effugium Aura is out now on iPhone and Android, and its Visualize shows your own mix, full screen, as visualizers that follow your sounds, some closely and some gently, or an animated scene to add your sounds to. Levels is free; the other visualizers and the scene are part of Pro. Here's how to try it:
 
 1. **Make or pick a soundscape, and press Play**, so there's something to watch.
 2. **Tap ✦, beside Flat and Gravity.** Read the short note about light sensitivity and tap I understand. Gentler motion is there too.
 3. **Pick a visualizer or a scene from the list.**
 4. **Tap the screen for its controls:** ✕ closes it, the name beside it switches to another one, and Options opens its settings. They fade away again while you watch.
 
-What's in the list today:
+What's in the list:
 
 - **Four that show your sounds plainly**, so you can watch each one: Levels (each sound's level as bars), Scope (the sound as a glowing trace), Murmuration (a flock of specks round each sound) and Your system (your sounds as planets around the sun; tap the sun to be it).
 - **Four that are gentler:** they take your sounds' colors and move with your mix more loosely, so they're more to enjoy than to read: Fractal flight (a slow flight through 3D shapes), Aurora (curtains of light), Kaleidoscope (mirrored patterns) and Through space (a flight through the stars, where orbiting sounds pass as planets).
@@ -77,19 +78,19 @@ A few of them, recorded from the app on an iPhone with a mix of 14 sounds playin
 
 Visualize keeps your screen on while it draws. Once it fades to black, your phone can lock as usual.
 
-It's a test version, so we'd like to hear how it went:
+We'd like to hear how it went:
 
 - Did it play smoothly on your phone? If one stuttered, tell us which one: Send feedback already includes your phone's model.
 - Which ones did you keep coming back to, and which did you skip?
 - Did Fade to black work the way you expected?
 - What would you like to watch next?
 
-If you're testing, tell us in the app: ☰ menu > **Send feedback**. If you're not testing yet, you can [join the beta](/effugium/#beta).
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
 
 ## Questions people ask
 
 ### Can I use a music visualizer with my own sounds?
-Yes, if the app plays your sounds as well as drawing them. Many visualizers are made for music players and follow whatever song is on. In the Effugium Aura beta, Visualize draws the sounds in your own mix, rain, a fan, a stream, or anything you've recorded or imported: some visualizers show each sound plainly, others just take its colors and move gently.
+Yes, if the app plays your sounds as well as drawing them. Many visualizers are made for music players and follow whatever song is on. In Effugium Aura, Visualize draws the sounds in your own mix, rain, a fan, a stream, or anything you've recorded or imported: some visualizers show each sound plainly, others just take its colors and move gently.
 
 ### What's the difference between a visualizer and an animated scene?
 A visualizer draws the sound itself and changes as it changes. An animated scene is a place to watch, like a fire at night, that plays on its own while your sounds play over it.

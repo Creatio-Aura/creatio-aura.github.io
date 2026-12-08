@@ -3,9 +3,10 @@ title: "Your own white noise machine: an app for your own sounds"
 description: Turn your phone into a white noise machine that plays the sounds you know, like your own fan or rain, and how it compares with a machine on the nightstand.
 summary: A machine, an app, or your own recordings? How to set up a white noise machine that plays the sounds you're used to.
 date: 2026-11-13
+updated: 2026-12-08
 kind: guide
 project: effugium
-quick_answer: A white noise machine app turns your phone into a sound machine. Pick a steady sound, set the volume, and choose whether it plays all night or stops on a timer. To use a sound you know, like your own fan or the rain outside, record or import it into an app that loops it without a click and keeps playing with the screen off. We're testing that in Effugium Aura.
+quick_answer: A white noise machine app turns your phone into a sound machine. Pick a steady sound, set the volume, and choose whether it plays all night or stops on a timer. To use a sound you know, like your own fan or the rain outside, record or import it into an app that loops it without a click and keeps playing with the screen off. You can do that in Effugium Aura.
 cta_title: The sound you know, on your phone
 ---
 
@@ -39,23 +40,23 @@ On an iPhone, Background Sounds in Settings > Accessibility > Audio & Visual is 
 - **Sharing a room?** Headphones keep the sound to you; a speaker fills the room.
 - **Want more than one sound?** Pick an app that plays several at once, each at its own volume.
 
-## Try it in the Effugium Aura beta
+## Try it in Effugium Aura
 
-Effugium Aura is in testing on iPhone and Android: a white noise machine app made for your own sounds, with white, pink and brown noise and more built in. Here's how to try it today:
+Effugium Aura is out now on iPhone and Android: a white noise machine app made for your own sounds, with white, pink and brown noise and more built in. Here's how to try it:
 
 1. **Record your sound.** Tap **Record** below the circle, set the phone down near the fan or the rain, and tap the red button. Record two or three minutes, then **Stop** and keep it.
-2. **Or bring one in.** Tap **+** at the end of the names under the circle, then **Import**, and pick a recording from your phone. Tap **Make seamless** to help it loop more seamlessly.
+2. **Or bring one in.** Tap **+** at the end of the names under the circle, then **Import**, and pick a recording from your phone. Tap **Make seamless** to help it loop more seamlessly (part of Pro). Free takes your own sounds up to 3 minutes long, and Pro up to 10.
 3. **Place it and press Play.** Drag your sound onto a place around you. Add **Brown**, **Pink** or **White** from the Noise folder underneath, if you like.
 4. **For the night**, tap **Sleep timer** below your sounds and pick a time, and the mix fades slowly to silence. Or let it play all night with the screen off.
-5. **Share it.** In the newest test version, you can send your sound, or a whole soundscape, to someone else through your phone's share sheet, and it opens in Effugium for them.
+5. **Share it.** You can send your sound, or a whole soundscape, to someone else through your phone's share sheet, and it opens in Effugium for them.
 
-It's a test version, so we'd like to hear how it went:
+We'd like to hear how it went:
 
 - Does your recording sound like the real thing when it loops?
 - Did it keep playing all night with the screen off?
 - What sound did you record, and what would you want to record next?
 
-Testing already? In the app, open the ☰ menu and tap **Send feedback**. Not yet? You can [join the beta](/effugium/#beta).
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
 
 ## Questions people ask
 
@@ -66,13 +67,13 @@ Yes. Play a steady sound in an app that keeps going with the screen off, set the
 Record a steady sound you like, such as a fan, an air conditioner or rain, for two or three minutes, then loop it so the end runs into the start. Or use a built-in white, pink or brown noise and mix your recording on top.
 
 ### Is there a white noise app that plays my own recordings?
-Yes, some white noise apps let you import or record your own sounds. Check that they loop without a click and keep playing with the screen locked. In the Effugium Aura beta you can do both, and mix your sounds with the noise that comes with it.
+Yes, some white noise apps let you import or record your own sounds. Check that they loop without a click and keep playing with the screen locked. In Effugium Aura you can do both, and mix your sounds with the noise that comes with it.
 
 ### Is a white noise machine better than an app?
 Neither is better. A machine is one button and doesn't depend on your phone's battery. An app is one less thing to carry, and can play sounds a machine can't, like your own.
 
 ### Can I send my white noise to someone else?
-With an app that shares sounds, yes. In the newest Effugium Aura test version, a sound you recorded goes through your phone's share sheet as an ordinary audio file anyone can play.
+With an app that shares sounds, yes. In Effugium Aura, a sound you recorded goes through your phone's share sheet as an ordinary audio file anyone can play.
 
 ## Bottom line
 

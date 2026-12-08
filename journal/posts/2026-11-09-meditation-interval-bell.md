@@ -3,10 +3,10 @@ title: Meditation interval bell: a sound or a tap every few minutes
 description: How often to ring a meditation interval bell, which sound to pick, and how to get a silent tap on your phone or Apple Watch instead of a sound.
 summary: A soft bell, or a tap on your wrist, every few minutes while you sit: how often, which sound, and how to set it up.
 date: 2026-11-09
-updated: 2026-11-12
+updated: 2026-12-08
 kind: guide
 project: effugium
-quick_answer: Set a soft sound, like a singing bowl, to ring every few minutes while you sit: try every 3 to 5 minutes for a short sit, every 10 to 15 for a long one. Each time it rings, notice where your attention is and come back to your breath. For a silent cue, use a vibration on your phone or a tap on your Apple Watch, with the watch in Silent Mode so it doesn't chime. We're testing a bell like this in Effugium Aura.
+quick_answer: Set a soft sound, like a singing bowl, to ring every few minutes while you sit: try every 3 to 5 minutes for a short sit, every 10 to 15 for a long one. Each time it rings, notice where your attention is and come back to your breath. For a silent cue, use a vibration on your phone or a tap on your Apple Watch, with the watch in Silent Mode so it doesn't chime. Effugium Aura has a bell like this.
 cta_title: Your bell, your timing
 ---
 
@@ -69,9 +69,9 @@ On Android, the Clock app's timer sound and vibration are under More > Settings,
 - **Like a sound in the background?** Look for an app that plays rain or a stream low, with the bell above it.
 - **Wearing an Apple Watch?** Silent Mode keeps the taps and mutes the chimes.
 
-## Try it in the Effugium Aura beta
+## Try it in Effugium Aura
 
-Effugium Aura is in testing on iPhone and Android, and its Kicker is one of the things we're testing: a sound, a vibration or both, on a timer you set, above whatever else is playing. Here's how to try it as a meditation bell today:
+Effugium Aura is out now on iPhone and Android, and its Kicker rings for you: a sound, a vibration or both, on a timer you set, above whatever else is playing. The Kicker is part of Pro. Here's how to try it as a meditation bell:
 
 1. **Pick or make a quiet soundscape, and press Play.** The Kicker works in Flat or Gravity, and its timer waits while the mix is paused.
 2. **Under the picture, tap Kicker, then Add.**
@@ -81,14 +81,14 @@ Effugium Aura is in testing on iPhone and Android, and its Kicker is one of the 
 
 If you chose your watch, tap **Allow notifications** when asked: the taps arrive as quiet notifications.
 
-It's a test version, so we'd like to hear how it went:
+We'd like to hear how it went:
 
 - Did each bell or tap come when you expected it, with your phone locked?
 - If you sat with Do Not Disturb or another Focus on, did the taps still reach your watch?
 - Would you like a bell to mark the end of your sit, or a way to sit with the bell and nothing else?
 - Was anything about setting it up confusing?
 
-If you're testing, tell us in the app: ☰ menu > **Send feedback**. If you're not testing yet, you can [join the beta](/effugium/#beta).
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
 
 ## Questions people ask
 
@@ -99,16 +99,16 @@ Yes. Noticing that it wandered and coming back is the practice itself. A bell is
 There's no right answer. Many people start with every 3 to 5 minutes for short sits and every 10 to 15 minutes for long ones, then adjust.
 
 ### Can I set a mindfulness bell every 10 minutes on my phone?
-Yes, with a meditation timer app that has an interval bell: set the interval to 10 minutes. Your phone's own timer rings once, when it runs out, so it suits a bell at the end of the sit. In the Effugium Aura beta, you can set the Kicker to every 10 minutes and tell us how it went.
+Yes, with a meditation timer app that has an interval bell: set the interval to 10 minutes. Your phone's own timer rings once, when it runs out, so it suits a bell at the end of the sit. In Effugium Aura, you can set the Kicker to every 10 minutes and tell us how it went.
 
 ### What sound should I use for an interval bell?
 One you like hearing. Many people choose a singing bowl or a soft bell that rings out and fades.
 
 ### Can my Apple Watch tap me every few minutes while I meditate?
-Yes, with an app that taps it on a timer. Put the watch in Silent Mode to keep the taps and mute the chimes; Do Not Disturb stops both, so check that the taps get through. In the Effugium Aura beta, the Kicker can vibrate your Apple Watch while your iPhone is locked. Try it and tell us whether every tap arrived.
+Yes, with an app that taps it on a timer. Put the watch in Silent Mode to keep the taps and mute the chimes; Do Not Disturb stops both, so check that the taps get through. In Effugium Aura, the Kicker can vibrate your Apple Watch while your iPhone is locked. Try it and tell us whether every tap arrived.
 
 ### Will the bell ring with my phone locked?
-That depends on the app, so try a short sit with the screen locked before a long one. In the Effugium Aura beta, it's one of the things we're testing: tell us if a bell didn't come.
+That depends on the app, so try a short sit with the screen locked before a long one. In Effugium Aura, if a bell didn't come, tell us with Send feedback, in the app's ☰ menu.
 
 ### Can I meditate with rain or other sounds playing?
 Yes, if you like. Keep them low, and let the bell ring above them.

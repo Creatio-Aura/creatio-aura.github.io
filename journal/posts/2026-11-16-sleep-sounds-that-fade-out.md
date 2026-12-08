@@ -3,9 +3,10 @@ title: "Sleep sounds that fade out instead of stopping (2026)"
 description: How to make white noise or sleep sounds stop on a timer on iPhone and Android, and how to get a slow fade to silence instead of a sudden stop.
 summary: All night, a timer, or a slow fade: how to make your sleep sounds stop after you fall asleep, on iPhone and Android.
 date: 2026-11-16
+updated: 2026-12-08
 kind: guide
 project: effugium
-quick_answer: On iPhone, the Clock app's timer can stop whatever is playing: tap When Timer Ends, then Stop Playing. Background Sounds has its own timer in iOS 26 and later. On Android, use a sleep timer in the app that's playing. Those stop the sound all at once. For a slow fade to silence instead, use a sleep sounds app whose timer fades out. We're testing that in Effugium Aura.
+quick_answer: On iPhone, the Clock app's timer can stop whatever is playing: tap When Timer Ends, then Stop Playing. Background Sounds has its own timer in iOS 26 and later. On Android, use a sleep timer in the app that's playing. Those stop the sound all at once. For a slow fade to silence instead, use a sleep sounds app whose timer fades out. You can do that in Effugium Aura.
 cta_title: Your night, your ending
 ---
 
@@ -52,9 +53,9 @@ A fade lowers the sound over several minutes until it's silent, so there's no su
 - **Want it all night?** Leave the timer off, and keep the phone charging.
 - **Using Background Sounds on iPhone?** Its own timer is in Settings, in iOS 26 and later.
 
-## Try it in the Effugium Aura beta
+## Try it in Effugium Aura
 
-Effugium Aura is in testing on iPhone and Android, with a sleep timer that fades your mix slowly to silence. Here's how to try it today:
+Effugium Aura is out now on iPhone and Android, with a sleep timer that fades your mix slowly to silence. Here's how to try it:
 
 1. **Pick or make a soundscape** and press **Play**.
 2. **Tap Sleep timer** below your sounds and pick 15 or 30 minutes, an hour or two hours. It shows when it will be silent by.
@@ -64,13 +65,13 @@ Effugium Aura is in testing on iPhone and Android, with a sleep timer that fades
 
 Or skip the timer, and it plays all night.
 
-It's a test version, so we'd like to hear how it went:
+We'd like to hear how it went:
 
 - Did the fade feel slow enough, or too slow?
 - Do the timer lengths fit your nights, or would you want others?
 - Did it keep playing, and fade, with the screen locked?
 
-Testing already? In the app, open the ☰ menu and tap **Send feedback**. Not yet? You can [join the beta](/effugium/#beta).
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
 
 ## Questions people ask
 
@@ -84,7 +85,7 @@ It stops whatever is playing on your iPhone when the timer runs out, such as mus
 Use the sleep timer in the app that's playing. Many music, podcast and sleep sounds apps have one, often in the player's menu.
 
 ### Can sleep sounds fade out instead of stopping?
-Yes, with an app whose sleep timer fades the sound out. In the Effugium Aura beta, the mix fades over the last part of the timer, up to ten minutes, then stops.
+Yes, with an app whose sleep timer fades the sound out. In Effugium Aura, the mix fades over the last part of the timer, up to ten minutes, then stops.
 
 ### Can I keep sleep sounds playing all night?
 Yes. Leave the timer off, keep the volume low, and keep your phone charging.

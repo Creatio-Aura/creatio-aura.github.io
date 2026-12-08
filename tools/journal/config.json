@@ -22,10 +22,10 @@
     "effugium": {
       "name": "Effugium Aura",
       "page": "/effugium/",
-      "about": "We make Effugium Aura, an audio player for your own sounds: place them around you, set a Kicker, and let a sleep timer fade them out. It's in testing now on iPhone and Android, and you can join the beta.",
+      "about": "Effugium Aura is an audio player for your own sounds: place them around you, set a Kicker, and let a sleep timer fade them out. It's out now on iPhone and Android, free to start.",
       "primary": {
-        "label": "Join the beta",
-        "href": "/effugium/#beta"
+        "label": "Get Effugium Aura",
+        "href": "/effugium/#get"
       },
       "secondary": {
         "label": "Take the tour",
@@ -37,7 +37,7 @@
         "url": "/images/share-effugium-aura-launch.png",
         "width": 1200,
         "height": 630,
-        "alt": "Effugium Aura: an audio player for your own sounds, placed all around you. Out now on iPhone."
+        "alt": "Effugium Aura: an audio player for your own sounds, placed all around you. Out now on iPhone and Android."
       }
     },
     "ignis": {

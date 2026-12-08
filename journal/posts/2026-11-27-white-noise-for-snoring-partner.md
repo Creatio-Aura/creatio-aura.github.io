@@ -10,7 +10,7 @@ quick_answer: Snoring is a low sound, so many people try brown or pink noise fir
 cta_title: Noise on their side of the bed
 ---
 
-If your partner snores, white noise is one of the simplest things to try: a steady sound of your own, so the snoring stands out less. Which noise you pick, where it plays from and how loud all make a difference. Here's what to try, how to set up your phone for the night, and how to try it in our beta.
+If your partner snores, white noise is one of the simplest things to try: a steady sound of your own, so the snoring stands out less. Which noise you pick, where it plays from and how loud all make a difference. Here's what to try, how to set up your phone for the night, and how to try it in Effugium Aura.
 
 ## Which noise for snoring?
 

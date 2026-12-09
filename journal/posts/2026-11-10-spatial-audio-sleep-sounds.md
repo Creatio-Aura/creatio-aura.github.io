@@ -3,7 +3,7 @@ title: Spatial audio sleep sounds with AirPods and Android (2026)
 description: How spatial audio works with AirPods and on Android phones, how it differs from 8D audio, and how to put rain, a fan or a stream around you.
 summary: Rain behind you, the fan to your left: how spatial audio and head tracking work, and how to arrange your sounds around you.
 date: 2026-11-10
-updated: 2026-12-08
+updated: 2026-12-09
 kind: guide
 project: effugium
 quick_answer: Spatial audio makes headphones sound as if sounds come from places around you, not from inside your head. On iPhone, put in your AirPods, open Control Center, touch and hold the volume control, tap Spatial Audio and choose Fixed or Head Tracked. On a Pixel, it's in Settings > Sound & vibration > Spatial audio. These settings work with apps and content that support them, so to put each sound exactly where you want it, use an app that places sounds one by one. Effugium Aura does that: it places your sounds around you by itself, on any headphones, with no setting to turn on.
@@ -40,14 +40,16 @@ Apple can also make a spatial audio profile for you, from a scan of your face an
 
 ## Spatial audio on Android
 
-On Android, spatial audio depends on the phone and its maker, not only the Android version. Google's own help covers its Pixel phones and Pixel Buds.
+Android phones can have spatial audio of their own, but whether yours does depends on the phone, its maker and your headphones, not only on the Android version. Google's help doesn't name one version: it asks for the latest Android software.
+
+On **Samsung Galaxy** phones it's called **360 audio**, on Galaxy phones and tablets with Android 11 (One UI 3.1) or later and Galaxy Buds. You turn it on, and **Head tracking**, in the Wearable app, and Samsung says it varies by Buds model. Pixel phones and Beats headphones are below.
+
+Effugium Aura works another way on Android: it places your sounds around you with its own 3D engine, on any headphones, Beats included, without your phone's spatial audio setting.
 
 ### Turn it on on a Pixel phone
 
 1. **Open Settings** and tap **Sound & vibration** > **Spatial audio**.
 2. **For wired headphones**, turn on **Wired headphones**. **For wireless ones**, tap **Connected devices settings**, tap your headphones, then turn on **Spatial Audio**.
-
-Google asks for the latest Android software for spatial audio, rather than naming one version.
 
 ### Which Android phones have spatial audio?
 
@@ -101,7 +103,7 @@ Sleeping in earbuds isn't for everyone. If they press on your ears when you lie 
 Effugium Aura is out now on iPhone and Android, and putting sounds around you is at the heart of it. It places your sounds around you by itself, on any headphones, so you don't need to turn on Spatial Audio in Control Center or in your phone's settings. On Android it uses its own 3D engine, so it works on phones without a spatial audio setting too, and the sound doesn't need a 5.1 track. On iPhone with AirPods, head tracking in the app adds one more layer: your sounds stay put in the room as you turn your head. Here's how to try it:
 
 1. **Put on headphones**, and check the switch in the top bar says **3D**, not Speaker.
-2. **Tap +** at the end of the names under the circle, open a folder, and drag a sound onto a place around you: in front, behind, to either side, above or below. Free has five places: in front, behind, left, right and Low tones. Free has five places: in front, behind, left, right and Low tones. Free has five places: in front, behind, left, right and Low tones. Above, below and the places in between are part of Pro.
+2. **Tap +** at the end of the names under the circle, open a folder, and drag a sound onto a place around you: in front, behind, to either side, above or below. Free has five places: in front, behind, left, right and Low tones. Above, below and the places in between are part of Pro.
 3. **Add a few more**, and tap each one to set its volume. Then press **Play**.
 4. **On iPhone with AirPods** (AirPods 3 or newer, any AirPods Pro, or AirPods Max), head tracking is on from the start: your sounds stay put in the room as you turn your head. If you'd rather they turn with you, switch it off in ☰ > **Head tracking**.
 5. **Settled in a new direction?** While head tracking is following your AirPods, **⟲ Recenter audio** shows at the top. Tap it to make the way you're facing now the front, so the sounds you put ahead of you are ahead of you again.
@@ -137,7 +139,7 @@ Usually a stereo recording of rain panned in circles around your head, made for 
 Partly. On Android, Apple says Apple Music subscribers can listen to select songs in Spatial Audio with Dolby Atmos; Apple describes head tracking for Beats on Apple devices. An app that places sounds itself works on any headphones: in Effugium Aura on Android, tell us how your Beats sound.
 
 ### Does Android 13 have spatial audio?
-Some Android phones do, but it depends on the phone and its maker, not only the Android version: Google's help asks for the latest Android software rather than naming one. On Pixel, Google lists Spatial Audio for the Pixel 6, Pixel 6 Pro, Pixel 7, Pixel 7 Pro, Pixel 8, Pixel 8 Pro and Pixel 9 phones, the Pixel Fold and the Pixel Tablet, under Settings > Sound & vibration > Spatial audio.
+Some Android phones do, but it depends on the phone and its maker, not only the Android version: Google's help asks for the latest Android software rather than naming one. On Pixel, Google lists Spatial Audio for the Pixel 6, Pixel 6 Pro, Pixel 7, Pixel 7 Pro, Pixel 8, Pixel 8 Pro and Pixel 9 phones, the Pixel Fold and the Pixel Tablet, under Settings > Sound & vibration > Spatial audio. On Galaxy phones and tablets, Samsung lists its 360 audio from Android 11 (One UI 3.1), with Galaxy Buds.
 
 ### Does spatial audio on Android work with head tracking?
 On Pixel, Google lists head tracking for Pixel Buds Pro and Pixel Buds Pro 2 with a Pixel 6 or newer Pixel phone. It's off at first: turn it on in your Pixel Buds' settings, under Device details > Sound.

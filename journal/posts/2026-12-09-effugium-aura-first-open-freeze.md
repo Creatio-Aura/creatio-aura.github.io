@@ -10,7 +10,9 @@ cta_title: Give it another go
 cta_text: If the first open froze for you, update to 1.0.1 and open it again. Everything you set up is still there.
 ---
 
-> ✍️ **ANDREW, your opening (2–4 sentences, your words).** Something like where you were and what you did when you found it. We have your first words: "WOW... what a disaster." Keep those if you like them.
+Wow. How did I miss this?
+
+That was my first thought. After reflecting, I realized that none of the builds I'd been sending to my own phone ever had to go through the welcome again. The first thing every new person sees was the one thing I'd stopped seeing.
 
 Effugium Aura 1.0 went live on the App Store on the evening of 7 December. The next afternoon we found a bug that every new iPhone user would hit in their first minute with the app. This is what happened, why we missed it, and how we fixed it, start to finish, in about nine hours.
 
@@ -66,7 +68,7 @@ All times are Mountain Time.
 | 8:05 p.m. | Version 1.0.1 goes to Apple's review, with a request for a quick review |
 | 9 Dec, 1:34 a.m. | 1.0.1 is live on the App Store, for everyone at once |
 
-> ✍️ **ANDREW, the waiting (2–4 sentences).** What it was like between sending it to Apple and waking up to it live.
+The wait was very stressful. I'd finally put myself out there and released an app, and having a bug that blocked people like that, even with the workaround of closing and reopening the app, was disheartening.
 
 ## So it doesn't happen again
 
@@ -76,6 +78,7 @@ A fix is only half of it. We also changed how we test, so this kind of bug can't
 - Our automated iPhone runs now start with exactly that first open, from a fresh install.
 - Every automated run now fails if iPhone refuses any card, anywhere in the app.
 - Our code tests now check that cards take turns.
+- And before every release, I go through the welcome and the first open myself, from a fresh install.
 
 ## What to do if it froze for you
 
@@ -84,8 +87,6 @@ A fix is only half of it. We also changed how we test, so this kind of bug can't
 3. Anything you'd already set up is still there.
 
 On Android there's nothing to do.
-
-> ✍️ **ANDREW, what you'd tell another small developer (1–3 sentences).** Optional, but it's a good ending.
 
 ## Questions people ask
 
@@ -110,6 +111,8 @@ Nothing crashed and every screen worked on its own; it took two cards arriving a
 In the app, open the ☰ menu and tap **Send feedback**. We read every one.
 
 ## Bottom line
+
+Bugs happen; how we handle them is what counts. Find the root cause, patch the hole, and add tests that check for it from then on.
 
 A bug every new iPhone user would hit is about the worst kind there is, and it got through because none of our tests started where a new user starts. It was found, fixed, and live in 1.0.1 in about nine hours. If Effugium Aura froze on you the first time, update and give it another go.
 

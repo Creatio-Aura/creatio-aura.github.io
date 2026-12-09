@@ -307,4 +307,45 @@ for (const rel of readdirSync(OUT, { recursive: true })) {
   writeFileSync(file, withPreview);
 }
 
+// ---------- store links and visit counts ----------
+// Andrew, 2026-12-09: "do it 1 and 2". (1) Every App Store and Google Play link on the site gets the page it's on as
+// a campaign name, so App Store Connect (pt + ct) and Play Console (utm_source + utm_campaign) show which page sent
+// each store visit, download and purchase. Apple's tags need our provider token (config.storeLinks.appStorePt); until
+// it's set, App Store links stay plain. (2) Cloudflare Web Analytics counts visits per page with no cookies
+// (config.webAnalytics.cloudflareToken; nothing is added until it's set). The privacy page says both.
+const STORE = config.storeLinks || {};
+const CF = config.webAnalytics?.cloudflareToken;
+const campaignFor = (rel) => {
+  const path = rel.replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '');
+  const name = !path ? 'web_home'
+    : path.startsWith('journal/') ? `web_j_${path.slice(8)}`
+    : path === 'effugium/testers' ? 'web_testers'
+    : `web_${path}`;
+  return name.replace(/[^a-z0-9]+/gi, '_').toLowerCase().slice(0, 40); // Apple allows 40 characters
+};
+const appStoreRe = STORE.appStoreId ? new RegExp(`href="https://apps\\.apple\\.com/app/id${STORE.appStoreId}"`, 'g') : null;
+const playRe = STORE.playId ? new RegExp(`href="https://play\\.google\\.com/store/apps/details\\?id=${STORE.playId.replace(/\./g, '\\.')}"`, 'g') : null;
+const beacon = CF ? `<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: CF })}'></script>\n` : '';
+for (const rel of readdirSync(OUT, { recursive: true })) {
+  if (!rel.endsWith('.html')) continue;
+  const file = join(OUT, rel);
+  const html = readFileSync(file, 'utf8');
+  const ct = campaignFor(rel);
+  let out = html;
+  if (appStoreRe && STORE.appStorePt) {
+    out = out.replace(appStoreRe, `href="https://apps.apple.com/app/apple-store/id${STORE.appStoreId}?pt=${encodeURIComponent(STORE.appStorePt)}&amp;ct=${ct}&amp;mt=8"`);
+  }
+  if (playRe) {
+    // Both forms Google reads: plain utm_ parameters (Play Console's store listing reports) and the install referrer.
+    const source = STORE.utmSource || 'creatio-aura.com';
+    const ref = encodeURIComponent(`utm_source=${source}&utm_medium=website&utm_campaign=${ct}`);
+    out = out.replace(playRe, `href="https://play.google.com/store/apps/details?id=${STORE.playId}&amp;utm_source=${encodeURIComponent(source)}&amp;utm_medium=website&amp;utm_campaign=${ct}&amp;referrer=${ref}"`);
+  }
+  if (beacon && !out.includes('static.cloudflareinsights.com')) {
+    if (!/<\/body>/i.test(out)) throw new Error(`${rel} has no </body> to put the visit counter before`);
+    out = out.replace(/<\/body>/i, `${beacon}</body>`);
+  }
+  if (out !== html) writeFileSync(file, out);
+}
+
 console.log(`Journal: ${posts.length} post(s) built into ${OUT}${withDrafts ? ' (drafts included)' : ''}`);

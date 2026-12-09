@@ -76,7 +76,7 @@
   },
   "storeLinks": {
     "appStoreId": "6831839400",
-    "appStorePt": null,
+    "appStorePt": "129741885",
     "playId": "com.creatioaura.effugiumaura",
     "utmSource": "creatio-aura.com",
     "note": "build.mjs tags every App Store and Google Play link with the page it's on (ct / utm_campaign). appStorePt is our provider token from App Store Connect (App Analytics > Campaign generator, pt=); App Store links stay plain until it's set."

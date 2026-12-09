@@ -74,5 +74,16 @@
       "note": null
     }
   },
+  "storeLinks": {
+    "appStoreId": "6831839400",
+    "appStorePt": null,
+    "playId": "com.creatioaura.effugiumaura",
+    "utmSource": "creatio-aura.com",
+    "note": "build.mjs tags every App Store and Google Play link with the page it's on (ct / utm_campaign). appStorePt is our provider token from App Store Connect (App Analytics > Campaign generator, pt=); App Store links stay plain until it's set."
+  },
+  "webAnalytics": {
+    "cloudflareToken": null,
+    "note": "Cloudflare Web Analytics, no cookies (Andrew, 2026-12-09). The token is the public one from the dashboard's JS snippet; build.mjs adds the snippet to every page once it's set."
+  },
   "appStoreNote": "When an app launches, set its appStore to { \"id\": \"6831839400\", \"pt\": \"<provider token>\", \"label\": \"Get it on the App Store\" }: every call to action for that project then links to the App Store with a campaign name for its spot (ct)."
 }

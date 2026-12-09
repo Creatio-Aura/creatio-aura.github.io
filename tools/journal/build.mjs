@@ -325,7 +325,7 @@ const campaignFor = (rel) => {
 };
 const appStoreRe = STORE.appStoreId ? new RegExp(`href="https://apps\\.apple\\.com/app/id${STORE.appStoreId}"`, 'g') : null;
 const playRe = STORE.playId ? new RegExp(`href="https://play\\.google\\.com/store/apps/details\\?id=${STORE.playId.replace(/\./g, '\\.')}"`, 'g') : null;
-const beacon = CF ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: CF })}'></script>\n` : '';
+const beacon = CF ? `<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: CF })}'></script>\n` : '';
 for (const rel of readdirSync(OUT, { recursive: true })) {
   if (!rel.endsWith('.html')) continue;
   const file = join(OUT, rel);

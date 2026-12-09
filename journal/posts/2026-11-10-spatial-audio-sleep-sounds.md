@@ -42,9 +42,7 @@ Apple can also make a spatial audio profile for you, from a scan of your face an
 
 Android phones can have spatial audio of their own, but whether yours does depends on the phone, its maker and your headphones, not only on the Android version. Google's help doesn't name one version: it asks for the latest Android software.
 
-- **Pixel phones:** on the Pixels Google lists below, it's in Settings > **Sound & vibration** > **Spatial audio**. With **Pixel Buds Pro** or **Pixel Buds Pro 2**, Google adds head tracking, which is off at first.
-- **Samsung Galaxy phones:** Samsung calls it **360 audio**, on Galaxy phones and tablets with Android 11 (One UI 3.1) or later and Galaxy Buds. You turn it on, and **Head tracking**, in the Wearable app, and Samsung says it varies by Buds model.
-- **Beats on Android:** they connect and play, and Apple Music subscribers can hear select songs in Spatial Audio with Dolby Atmos. Apple's Spatial Audio with head tracking for Beats is set up on Apple devices (iPhone, iPad, Mac and Apple TV 4K); Apple's help doesn't offer it on Android.
+On **Samsung Galaxy** phones it's called **360 audio**, on Galaxy phones and tablets with Android 11 (One UI 3.1) or later and Galaxy Buds. You turn it on, and **Head tracking**, in the Wearable app, and Samsung says it varies by Buds model. Pixel phones and Beats headphones are below.
 
 Effugium Aura works another way on Android: it places your sounds around you with its own 3D engine, on any headphones, Beats included, without your phone's spatial audio setting.
 
@@ -52,8 +50,6 @@ Effugium Aura works another way on Android: it places your sounds around you wit
 
 1. **Open Settings** and tap **Sound & vibration** > **Spatial audio**.
 2. **For wired headphones**, turn on **Wired headphones**. **For wireless ones**, tap **Connected devices settings**, tap your headphones, then turn on **Spatial Audio**.
-
-Google asks for the latest Android software for spatial audio, rather than naming one version.
 
 ### Which Android phones have spatial audio?
 

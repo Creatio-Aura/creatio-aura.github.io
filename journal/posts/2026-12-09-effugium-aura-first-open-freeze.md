@@ -48,7 +48,7 @@ We tested a lot before launch, so this one stung. Looking back, it slipped throu
 
 ## How we found it
 
-One person reported a problem first, but without the steps that led to it, I couldn't make it happen on my own phones. Then a friend of mine ran into the same thing. He tried it again on his second iPhone, it happened again, and he sent me the exact steps. With those, I could reproduce it myself in minutes. Reports like these are how a small studio finds what its own testing misses, so thank you to both of them.
+One person reported a problem first, but without the steps that led to it, I couldn't make it happen on my own phones. Then a friend of mine ran into the same thing. He tried it again on his second iPhone, it happened again, and he sent me the exact steps. With those, I could reproduce it myself. Reports like these are how a small studio finds what its own testing misses, so thank you to both of them.
 
 ## How we fixed it
 

@@ -46,7 +46,9 @@ We tested a lot before launch, so this one stung. Looking back, it slipped throu
 - **The counts card reached our testers on 3 December**, after most of them had already seen the guided-tour offer.
 - **Nothing crashed**, so no crash report came in. In our anonymous counts, a frozen app looks just like someone putting their phone down.
 
-> ✍️ **ANDREW, how you found it (1–3 sentences).** For example: a fresh install on your own iPhone, and what made you try one.
+## How we found it
+
+One person reported a problem first, but without the steps that led to it, I couldn't make it happen on my own phones. Then a friend of mine ran into the same thing. He tried it again on his second iPhone, it happened again, and he sent me the exact steps. With those, I could reproduce it myself in minutes. Reports like these are how a small studio finds what its own testing misses, so thank you to both of them.
 
 ## How we fixed it
 
@@ -55,7 +57,7 @@ All times are Mountain Time.
 | When | What happened |
 |---|---|
 | 7 Dec, 6:43 p.m. | Effugium Aura 1.0 goes live on the App Store |
-| 8 Dec, 4:32 p.m. | The freeze is found on a fresh install |
+| 8 Dec, 4:32 p.m. | A friend's exact steps let me reproduce the freeze on a fresh install |
 | 4:40 p.m. | First fix written |
 | 4:49 p.m. | The cause shows up in the iPhone's log: the second card refused |
 | 5:11 p.m. | A fix-only version is sent to Apple, as a fallback |

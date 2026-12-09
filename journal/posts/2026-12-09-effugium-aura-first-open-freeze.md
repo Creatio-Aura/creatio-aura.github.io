@@ -1,0 +1,114 @@
+---
+title: "Effugium Aura 1.0.1: the iPhone freeze and how we fixed it"
+description: The day after launch, new iPhone users found Effugium Aura stopped answering taps after the welcome tour. What happened, why we missed it, and the fix.
+summary: What went wrong on iPhone the day after launch, why our testing missed it, and how 1.0.1 fixed it overnight.
+date: 2026-12-09
+kind: update
+project: effugium
+quick_answer: In Effugium Aura 1.0 on iPhone, a new user who finished the welcome tour could be left with an app that no longer answered taps until they closed it and opened it again. Two cards tried to appear at the same moment and iPhone showed only one. Version 1.0.1 fixes it and has been on the App Store since 1:34 a.m. MST on 9 December. Android was never affected.
+cta_title: Give it another go
+cta_text: If the first open froze for you, update to 1.0.1 and open it again. Everything you set up is still there.
+---
+
+> ✍️ **ANDREW, your opening (2–4 sentences, your words).** Something like where you were and what you did when you found it. We have your first words: "WOW... what a disaster." Keep those if you like them.
+
+Effugium Aura 1.0 went live on the App Store on the evening of 7 December. The next afternoon we found a bug that every new iPhone user would hit in their first minute with the app. This is what happened, why we missed it, and how we fixed it, start to finish, in about nine hours.
+
+## What people saw
+
+On iPhone, a new user opened Effugium Aura, went through the short welcome tour, and answered the card asking whether to share anonymous counts. Then the app stopped answering taps. The sounds kept moving around the screen, but nothing could be pressed. Closing the app completely and opening it again brought it back, and after that it worked normally.
+
+That's a terrible first minute. Most people who meet a frozen app don't think to close it and try again; they delete it. If that was you, we're sorry. Version 1.0.1 fixes it, and everything you set up is still there.
+
+**Android was never affected.**
+
+## What went wrong
+
+When the welcome tour closes, two cards want the screen at the same moment:
+
+1. The card asking whether to share anonymous counts.
+2. The offer of a guided tour ("Want a guided tour?").
+
+On iPhone, a screen shows one card at a time. iPhone showed the first card and quietly refused the second, without telling the app. The app went on as if the second card were open, and left an invisible, empty, full-screen layer on top, catching every tap.
+
+On the next open, the counts card had already been answered, so the guided-tour offer came alone and everything worked. That's why closing and reopening fixed it.
+
+On Android, each card is its own window and they simply stack, so the same moment was harmless there.
+
+## Why we didn't catch it
+
+We tested a lot before launch, so this one stung. Looking back, it slipped through every net we had:
+
+- **Our developer copy of the app never showed the counts card**, so the two cards could never meet there. That's where nearly all our testing happened.
+- **Our own phones were never fresh installs.** They held our real sounds from weeks of use, and the guided-tour offer only comes once.
+- **Our automated runs on the iPhone simulator skipped the first-open cards** to get to each screen quickly.
+- **Our code tests run without a phone**, where cards are stand-ins that open together happily. Only a real iPhone refuses the second one.
+- **The counts card reached our testers on 3 December**, after most of them had already seen the guided-tour offer.
+- **Nothing crashed**, so no crash report came in. In our anonymous counts, a frozen app looks just like someone putting their phone down.
+
+> ✍️ **ANDREW, how you found it (1–3 sentences).** For example: a fresh install on your own iPhone, and what made you try one.
+
+## How we fixed it
+
+All times are Mountain Time.
+
+| When | What happened |
+|---|---|
+| 7 Dec, 6:43 p.m. | Effugium Aura 1.0 goes live on the App Store |
+| 8 Dec, 4:32 p.m. | The freeze is found on a fresh install |
+| 4:40 p.m. | First fix written |
+| 4:49 p.m. | The cause shows up in the iPhone's log: the second card refused |
+| 5:11 p.m. | A fix-only version is sent to Apple, as a fallback |
+| 5:45 p.m. | The fix works on a real iPhone, from a fresh install |
+| Evening | We check every other card in the app for the same clash, find four rarer ones, and fix those too |
+| 8:05 p.m. | Version 1.0.1 goes to Apple's review, with a request for a quick review |
+| 9 Dec, 1:34 a.m. | 1.0.1 is live on the App Store, for everyone at once |
+
+> ✍️ **ANDREW, the waiting (2–4 sentences).** What it was like between sending it to Apple and waking up to it live.
+
+## So it doesn't happen again
+
+A fix is only half of it. We also changed how we test, so this kind of bug can't slip through the same way:
+
+- Our developer copy now walks through the same first open a new user does.
+- Our automated iPhone runs now start with exactly that first open, from a fresh install.
+- Every automated run now fails if iPhone refuses any card, anywhere in the app.
+- Our code tests now check that cards take turns.
+
+## What to do if it froze for you
+
+1. **Update to 1.0.1.** Open the **App Store**, tap your picture at the top right, and update Effugium Aura, or find it in the App Store and tap **Update**.
+2. **Open Effugium Aura again.** If it was stuck, close it completely first: swipe up from the bottom of the screen and pause to see your open apps, then swipe Effugium Aura up and away.
+3. Anything you'd already set up is still there.
+
+On Android there's nothing to do.
+
+> ✍️ **ANDREW, what you'd tell another small developer (1–3 sentences).** Optional, but it's a good ending.
+
+## Questions people ask
+
+### Do I need to do anything?
+
+On iPhone, update to 1.0.1 from the App Store. If the app is frozen, close it completely and open it again. On Android, nothing.
+
+### Did I lose my sounds or settings?
+
+No. The freeze only stopped taps from reaching the app. Nothing was deleted, and everything is still there after you reopen it.
+
+### Was Android affected?
+
+No. On Android each card opens in its own window and they stack, so the two cards never got in each other's way.
+
+### How did it get past review?
+
+Nothing crashed and every screen worked on its own; it took two cards arriving at the same moment on a fresh iPhone. Catching it was our job, and we've changed our testing so a bug like this is caught before it reaches you.
+
+### How do I report a problem?
+
+In the app, open the ☰ menu and tap **Send feedback**. We read every one.
+
+## Bottom line
+
+A bug every new iPhone user would hit is about the worst kind there is, and it got through because none of our tests started where a new user starts. It was found, fixed, and live in 1.0.1 in about nine hours. If Effugium Aura froze on you the first time, update and give it another go.
+
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.

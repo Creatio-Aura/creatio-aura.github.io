@@ -1,11 +1,11 @@
 ---
-title: "Effugium Aura's iPhone freeze, fixed in under 10 hours"
-description: The day after launch, Effugium Aura froze for new iPhone users after the welcome tour. We found it, fixed it and had 1.0.1 live in under 10 hours.
-summary: What went wrong on iPhone the day after launch, why our testing missed it, and how 1.0.1 went from first report to live in under ten hours.
+title: "Effugium Aura's iPhone freeze, fixed in 4 hours"
+description: The day after launch, Effugium Aura froze for new iPhone users after the welcome tour. We found it, fixed it and sent 1.0.1 to Apple in about 4 hours.
+summary: What went wrong on iPhone the day after launch, why our testing missed it, and how we had the fix with Apple about four hours after the first report.
 date: 2026-12-09
 kind: update
 project: effugium
-quick_answer: In Effugium Aura 1.0 on iPhone, a new user who finished the welcome tour could be left with an app that no longer answered taps until they closed it and opened it again. Two cards tried to appear at the same moment and iPhone showed only one. We first heard about it at 4 p.m. MST on 8 December and started on a fix right away; 1.0.1 with the fix was live on the App Store at 1:34 a.m., under ten hours later. Android was never affected.
+quick_answer: In Effugium Aura 1.0 on iPhone, a new user who finished the welcome tour could be left with an app that no longer answered taps until they closed it and opened it again. Two cards tried to appear at the same moment and iPhone showed only one. We first heard about it at 4 p.m. MST on 8 December, started on a fix right away, and sent 1.0.1 with the fix to Apple's review at 8:05 p.m. It was live on the App Store at 1:34 a.m. Android was never affected.
 cta_title: Give it another go
 cta_text: If the first open froze for you, update to 1.0.1 and open it again. Everything you set up is still there.
 ---
@@ -16,7 +16,7 @@ That was my first thought. After reflecting, I realized that none of the builds 
 
 Effugium Aura 1.0 went live on the App Store on the evening of 7 December. The next afternoon we found a bug that every new iPhone user would hit in their first minute with the app. This is what happened, why we missed it, and how we fixed it.
 
-**From the first word of it, at 4 p.m., to the fix being live for everyone: under ten hours.** That quick turnaround is a win worth celebrating.
+**From the first word of it, at 4 p.m., to the fix submitted to Apple: about four hours.** That quick turnaround is a win worth celebrating.
 
 ## What people saw
 
@@ -60,9 +60,10 @@ Counting from 4 p.m. on 8 December, when we first heard about it and started on 
 
 - **32 minutes** to reproduce it.
 - **49 minutes** to find the cause.
-- **1 hour 11 minutes** to send Apple a version with the fix.
 - **1 hour 45 minutes** to see the fix working on a real iPhone, from a fresh install.
-- **9 hours 34 minutes** to have 1.0.1 live on the App Store, for everyone, after Apple reviewed it overnight.
+- **4 hours 5 minutes** to submit 1.0.1 to Apple's review, with the fix, and four rarer cases of the same kind fixed too.
+
+Apple reviewed it overnight, and 1.0.1 was live for everyone at 1:34 a.m.
 
 The full timeline, in Mountain Time:
 
@@ -125,6 +126,6 @@ In the app, open the ☰ menu and tap **Send feedback**. We read every one.
 
 Bugs happen; how we handle them is what counts. Find the root cause, patch the hole, and add tests that check for it from then on.
 
-A bug every new iPhone user would hit is about the worst kind there is, and it got through because none of our tests started where a new user starts. It went from first report to fixed and live for everyone in 1.0.1 in under ten hours. If Effugium Aura froze on you the first time, update and give it another go.
+A bug every new iPhone user would hit is about the worst kind there is, and it got through because none of our tests started where a new user starts. We went from the first report to a fix submitted to Apple in about four hours, and 1.0.1 was live for everyone by morning. If Effugium Aura froze on you the first time, update and give it another go.
 
 Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.

@@ -1,14 +1,14 @@
 # The Journal
 
-Guides and news from Creatio Aura, at [creatio-aura.com/journal/](https://creatio-aura.com/journal/). Each post is one Markdown file in [posts/](posts/). The publish workflow turns them into pages (with `tools/journal/build.mjs`), so a pull request for a post is just that file: read it, edit it on GitHub if you like, and merge to publish.
+Guides and news from Creatio Aura: guides at [creatio-aura.com/journal/](https://creatio-aura.com/journal/), news at [creatio-aura.com/news/](https://creatio-aura.com/news/) (its own page since 12 Dec 2026, Andrew: "a separate journal directory for release announcements and such"). Each post is one Markdown file in [posts/](posts/). The publish workflow turns them into pages (with `tools/journal/build.mjs`), so a pull request for a post is just that file: read it, edit it on GitHub if you like, and merge to publish.
 
-- **Guides** answer something people search for, then say how our app does it. **Updates** are news: a test opening, a release, what's next.
+- **Guides** answer something people search for, then say how our app does it, and live in the Journal. **Updates** are news: a test opening, a release, a sneak peek, what's next; they live in News. Both are files in [posts/](posts/); `kind` decides which page a post is on. An update that was in the Journal before 12 Dec 2026 forwards from its old /journal/ address.
 - Posts are by **Andrew Bacon, Founder** (decided 2026-11-07).
 - One post a day at most, and only ones worth reading: each is read and approved before it goes up.
 
 ## A post
 
-File name: `posts/YYYY-MM-DD-the-slug.md`. The slug becomes the address: `/journal/the-slug/`.
+File name: `posts/YYYY-MM-DD-the-slug.md`. The slug becomes the address: `/journal/the-slug/` for a guide, `/news/the-slug/` for an update.
 
 ```markdown
 ---
@@ -16,14 +16,14 @@ title: Sleep sounds that fade out instead of stopping
 description: One or two sentences for search results and link previews, about 120–160 characters.
 summary: A shorter line for the Journal list (defaults to the description).
 date: 2026-11-08
-kind: guide            # guide or update
+kind: guide            # guide (the Journal) or update (News)
 project: effugium      # effugium, ignis, or studio for the whole company
 quick_answer: The answer in two or three sentences, for people who only want that. Guides should have one.
 image: /effugium/media/tour-poster.jpg    # optional, a picture from the site
 image_alt: What the picture shows
 image_link: /effugium/#tour-title          # optional
 image_position: center 45%                 # optional: which part of the picture a featured card shows
-featured: true         # optional: pins it to the top of the Journal (two at most; the newest two win)
+featured: true         # optional: pins it to the top of its page, the Journal or News (two at most; the newest two win)
 cta_title: Your fan, anywhere              # optional: the closing box's heading, tied to the topic
 cta_text: One line on how the app helps with exactly this.
 updated: 2026-11-20    # optional, when it's changed later

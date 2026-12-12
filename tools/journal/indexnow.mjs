@@ -46,7 +46,8 @@ if (urls.length === 0) {
   console.log('IndexNow: no new or changed Journal posts in this push.');
   process.exit(0);
 }
-urls.push(`${site}/journal/`);
+// The list each changed post is on: the Journal's, News' or both (News since 2026-12-12).
+for (const path of new Set(changed.filter((f) => published.has(f)).map((f) => published.get(f).url.split('/')[1]))) urls.push(`${site}/${path}/`);
 
 const body = { host: new URL(site).host, key, keyLocation: `${site}/${keyFile}`, urlList: urls };
 if (process.env.DRY_RUN === '1') {

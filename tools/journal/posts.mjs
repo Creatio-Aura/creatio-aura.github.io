@@ -70,6 +70,8 @@ function render(md) {
   });
 }
 
+export const sectionOf = (kind) => (kind === 'update' ? 'news' : 'journal');
+
 export function readPost(file) {
   const name = file.replace(/\.md$/, '');
   const m = name.match(/^(\d{4}-\d{2}-\d{2})-([a-z0-9-]+)$/);
@@ -98,7 +100,10 @@ export function readPost(file) {
     faq: faqOf(tokens),
     words,
     minutes: Math.max(1, Math.round(words / 220)),
-    url: `/journal/${m[2]}/`,
+    // News (Andrew, 2026-12-12: "a separate journal directory for release announcements and such"): an update
+    // (kind: update) lives at /news/<slug>/, a guide in the Journal at /journal/<slug>/.
+    section: sectionOf(data.kind),
+    url: `/${sectionOf(data.kind)}/${m[2]}/`,
   };
 }
 

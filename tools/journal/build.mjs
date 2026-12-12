@@ -1,6 +1,7 @@
-// Builds the Journal into a copy of the website: node build.mjs --out <dir>
-// Copies site/ to <dir>, then writes /journal/ (the list, one page per post, feed.xml), adds the posts to
-// sitemap.xml, and fills each project page's "From the journal" spot. site/ itself is never changed, so a
+// Builds the Journal and News into a copy of the website: node build.mjs --out <dir>
+// Copies site/ to <dir>, then writes /journal/ (guides) and /news/ (updates: releases, test openings, sneak peeks;
+// Andrew 2026-12-12), each with its list, one page per post and feed.xml, adds the posts to sitemap.xml, and fills
+// each project page's "From the journal" spot. site/ itself is never changed, so a
 // day's post is one Markdown file in its pull request; the publish workflow runs this before deploying.
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -24,6 +25,12 @@ const posts = allPosts({ drafts: withDrafts });
 const project = (p) => config.projects[p.project] || config.projects.studio;
 const kindName = (p) => config.kinds[p.kind] || 'Post';
 const ctName = (slug) => slug.replace(/-/g, '_');
+// The two sections a post can be in (posts.mjs sectionOf: kind update = news, else the Journal).
+const SECTIONS = {
+  journal: { name: 'Journal', path: '/journal/', feedTitle: 'Creatio Aura Journal', lede: 'Guides from Creatio Aura, newest first.', about: 'Guides from Creatio Aura: how to get the most from our apps.', more: 'More from the Journal' },
+  news: { name: 'News', path: '/news/', feedTitle: 'Creatio Aura News', lede: 'News from Creatio Aura: new versions, test openings and what’s coming, newest first.', about: 'News from Creatio Aura: new versions of our apps, test openings and what’s coming.', more: 'More news' },
+};
+const sec = (p) => SECTIONS[p.section] || SECTIONS.journal;
 
 // A call to action: today the project's own page, with the spot as ?from= for the beta sign-up there; once the app
 // is in the App Store, the App Store link with a campaign name (ct) for the spot it's in, so App Store Connect shows
@@ -66,6 +73,7 @@ function page({ title, description, canonical, ogType, jsonld, body, current, im
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Creatio Aura Journal" href="${SITE}/journal/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Creatio Aura News" href="${SITE}/news/feed.xml">
   <meta property="og:type" content="${ogType}">
   <meta property="og:site_name" content="Creatio Aura">
   <meta property="og:title" content="${esc(title)}">
@@ -93,6 +101,7 @@ ${JSON.stringify(jsonld, null, 2)}
     <nav class="site-nav" aria-label="Main">
       <a href="/">All projects</a>
       <a href="/journal/"${current === 'journal' ? ' aria-current="page"' : ''}>Journal</a>
+      <a href="/news/"${current === 'news' ? ' aria-current="page"' : ''}>News</a>
     </nav>
   </header>
 
@@ -103,7 +112,7 @@ ${body}
   <footer class="site-footer">
     <div class="wrap">
       <span>© 2026 Creatio Aura Ltd.</span>
-      <nav aria-label="Footer"><a href="/">Home</a><a href="/journal/">Journal</a><a href="/journal/feed.xml">RSS</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="https://www.linkedin.com/company/creatio-aura/">LinkedIn</a><a href="https://www.facebook.com/creatioaura">Facebook</a><a href="https://www.instagram.com/creatioaura/">Instagram</a><a href="https://www.youtube.com/@CreatioAura">YouTube</a><a href="mailto:contact@creatio-aura.com">contact@creatio-aura.com</a></nav>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/journal/">Journal</a><a href="/news/">News</a><a href="/journal/feed.xml">RSS</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="https://www.linkedin.com/company/creatio-aura/">LinkedIn</a><a href="https://www.facebook.com/creatioaura">Facebook</a><a href="https://www.instagram.com/creatioaura/">Instagram</a><a href="https://www.youtube.com/@CreatioAura">YouTube</a><a href="mailto:contact@creatio-aura.com">contact@creatio-aura.com</a></nav>
     </div>
   </footer>
 </body>
@@ -135,13 +144,14 @@ function card(p, cls = 'journal-card') {
 for (const p of posts) {
   const proj = project(p);
   const ct = ctName(p.slug);
-  const more = posts.filter((x) => x !== p).sort((a, b) => (a.project === p.project ? -1 : 0) - (b.project === p.project ? -1 : 0)).slice(0, 3);
+  const S = sec(p);
+  const more = posts.filter((x) => x !== p && x.section === p.section).sort((a, b) => (a.project === p.project ? -1 : 0) - (b.project === p.project ? -1 : 0)).slice(0, 3);
   const quick = p.quick_answer
     ? `<aside class="quick-answer" aria-labelledby="qa"><h2 id="qa">Quick answer</h2><p>${esc(p.quick_answer)}</p>${p.kind === 'guide' && proj.primary ? `<p class="quick-cta">${esc(proj.name)} is ours. ${cta(proj, 'primary', `web_j_${ct}`, 'text-link')}</p>` : ''}</aside>`
     : '';
   const ctaBlock = `<aside class="post-cta" aria-labelledby="post-cta-title"><h2 id="post-cta-title">${esc(p.cta_title || 'About ' + proj.name)}</h2><p>${esc(p.cta_text || proj.about)}</p><div class="actions-left">${cta(proj, 'primary', `web_jb_${ct}`, 'button')}${cta(proj, 'secondary', `web_jb2_${ct}`, 'button ghost')}</div></aside>`;
   const body = `    <article class="wrap post">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/journal/">Journal</a> <span aria-hidden="true">/</span> <a href="${esc(proj.page)}">${esc(proj.name)}</a> <span aria-hidden="true">/</span> ${kindName(p)}</nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="${S.path}">${S.name}</a> <span aria-hidden="true">/</span> <a href="${esc(proj.page)}">${esc(proj.name)}</a> <span aria-hidden="true">/</span> ${kindName(p)}</nav>
       <p class="eyebrow project-${p.project}">${meta(p)}</p>
       <h1>${esc(p.title)}</h1>
       ${p.description ? `<p class="lede">${esc(p.description)}</p>` : ''}
@@ -153,7 +163,7 @@ ${p.html}
       </div>
       ${ctaBlock}
       ${proj.note ? `<aside class="note" aria-label="About this post"><p>${proj.note}</p></aside>` : ''}
-      ${more.length ? `<section class="journal-more" aria-labelledby="more"><h2 id="more">More from the Journal</h2><div class="journal-grid">${more.map((x) => card(x)).join('')}</div></section>` : ''}
+      ${more.length ? `<section class="journal-more" aria-labelledby="more"><h2 id="more">${S.more}</h2><div class="journal-grid">${more.map((x) => card(x)).join('')}</div></section>` : ''}
     </article>`;
   const ld = {
     '@context': 'https://schema.org',
@@ -174,32 +184,44 @@ ${p.html}
       },
       crumbs([
         ['Creatio Aura', '/'],
-        ['Journal', '/journal/'],
+        [S.name, S.path],
         [p.title, null],
       ]),
       ...(p.faq.length ? [{ '@type': 'FAQPage', mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
     ],
   };
-  const dir = join(OUT, 'journal', p.slug);
+  const dir = join(OUT, p.section, p.slug);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), page({ title: `${p.title} · Creatio Aura`, description: p.description, canonical: SITE + p.url, ogType: 'article', jsonld: ld, body, current: 'journal', image: config.projects[p.project]?.shareImage }));
+  writeFileSync(join(dir, 'index.html'), page({ title: `${p.title} · Creatio Aura`, description: p.description, canonical: SITE + p.url, ogType: 'article', jsonld: ld, body, current: p.section, image: config.projects[p.project]?.shareImage }));
+  // News posts were in the Journal until 12 Dec 2026: their old address forwards to the new one.
+  if (p.section !== 'journal') {
+    const old = join(OUT, 'journal', p.slug);
+    mkdirSync(old, { recursive: true });
+    writeFileSync(
+      join(old, 'index.html'),
+      `<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>${esc(p.title)} · Creatio Aura</title>\n  <meta name="robots" content="noindex">\n  <link rel="canonical" href="${SITE}${p.url}">\n  <meta http-equiv="refresh" content="0; url=${p.url}">\n</head>\n<body>\n  <p>This post is now in News: <a href="${p.url}">${esc(p.title)}</a>.</p>\n</body>\n</html>\n`
+    );
+  }
 }
 
-// ---------- the Journal: up to two featured posts on top (newest first), then everything else by month ----------
+// ---------- the Journal and News: up to two featured posts on top (newest first), then everything else by month ----------
 // Two since 2026-11-09 (Andrew), so both "in testing" posts, Effugium Aura's and Ignis Aura's, stay on top for now.
 const FEATURED_MAX = 2;
-const featured = posts.filter((p) => p.featured).slice(0, FEATURED_MAX);
-const rest = posts.filter((p) => !featured.includes(p));
-const months = [];
-for (const p of rest) {
-  const m = monthOf(p.date);
-  if (!months.length || months[months.length - 1].name !== m) months.push({ name: m, posts: [] });
-  months[months.length - 1].posts.push(p);
-}
-const indexBody = `    <div class="wrap journal">
+for (const [key, S] of Object.entries(SECTIONS)) {
+  const list = posts.filter((p) => p.section === key);
+  const featured = list.filter((p) => p.featured).slice(0, FEATURED_MAX);
+  const rest = list.filter((p) => !featured.includes(p));
+  const months = [];
+  for (const p of rest) {
+    const m = monthOf(p.date);
+    if (!months.length || months[months.length - 1].name !== m) months.push({ name: m, posts: [] });
+    months[months.length - 1].posts.push(p);
+  }
+  const other = key === 'news' ? '<a href="/journal/">Guides are in the Journal</a>' : '<a href="/news/">News is on its own page</a>';
+  const indexBody = `    <div class="wrap journal">
       <div class="journal-head">
-        <h1>Journal</h1>
-        <p class="lede">Guides and news from Creatio Aura, newest first. <a href="/journal/feed.xml">Follow by RSS</a></p>
+        <h1>${S.name}</h1>
+        <p class="lede">${S.lede} <a href="${S.path}feed.xml">Follow by RSS</a> · ${other}</p>
       </div>
 ${featured
   .map(
@@ -213,32 +235,32 @@ ${m.posts.map((p) => `        <a class="journal-row" href="${p.url}"><time datet
       </section>`
   )
   .join('\n')}
-${posts.length ? '' : '      <p class="journal-empty">The first posts are on their way.</p>'}
+${list.length ? '' : '      <p class="journal-empty">The first posts are on their way.</p>'}
     </div>`;
-const indexLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    { '@type': 'CollectionPage', name: 'Journal', description: 'Guides and news from Creatio Aura.', url: SITE + '/journal/' },
-    { '@type': 'ItemList', itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + p.url, name: p.title })) },
-    crumbs([
-      ['Creatio Aura', '/'],
-      ['Journal', null],
-    ]),
-  ],
-};
-mkdirSync(join(OUT, 'journal'), { recursive: true });
-writeFileSync(join(OUT, 'journal', 'index.html'), page({ title: 'Journal · Creatio Aura', description: 'Guides and news from Creatio Aura: how to get the most from our apps, and what’s new with them.', canonical: SITE + '/journal/', ogType: 'website', jsonld: indexLd, body: indexBody, current: 'journal' }));
+  const indexLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'CollectionPage', name: S.name, description: S.about, url: SITE + S.path },
+      { '@type': 'ItemList', itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + p.url, name: p.title })) },
+      crumbs([
+        ['Creatio Aura', '/'],
+        [S.name, null],
+      ]),
+    ],
+  };
+  mkdirSync(join(OUT, key), { recursive: true });
+  writeFileSync(join(OUT, key, 'index.html'), page({ title: `${S.name} · Creatio Aura`, description: S.about, canonical: SITE + S.path, ogType: 'website', jsonld: indexLd, body: indexBody, current: key }));
 
-// ---------- RSS ----------
-const feed = `<?xml version="1.0" encoding="UTF-8"?>
+  // ---------- RSS ----------
+  const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>Creatio Aura Journal</title>
-    <link>${SITE}/journal/</link>
-    <description>Guides and news from Creatio Aura.</description>
+    <title>${S.feedTitle}</title>
+    <link>${SITE}${S.path}</link>
+    <description>${S.about}</description>
     <language>en</language>
-    <atom:link href="${SITE}/journal/feed.xml" rel="self" type="application/rss+xml"/>
-${posts
+    <atom:link href="${SITE}${S.path}feed.xml" rel="self" type="application/rss+xml"/>
+${list
   .slice(0, 50)
   .map(
     (p) => `    <item>
@@ -255,7 +277,8 @@ ${posts
   </channel>
 </rss>
 `;
-writeFileSync(join(OUT, 'journal', 'feed.xml'), feed);
+  writeFileSync(join(OUT, key, 'feed.xml'), feed);
+}
 
 // ---------- the "From the journal" spots ----------
 // Each project page's (<!-- journal:<project> --> in its page) shows that project's newest three posts. The home
@@ -283,14 +306,15 @@ for (const [key, pagePath, list] of spots) {
 // changes to the page itself.
 const smPath = join(OUT, 'sitemap.xml');
 if (existsSync(smPath)) {
-  const newest = posts[0]?.updated || new Date().toISOString().slice(0, 10);
-  const urls = [`  <url><loc>${SITE}/journal/</loc><lastmod>${newest}</lastmod></url>`, ...posts.map((p) => `  <url><loc>${SITE}${p.url}</loc><lastmod>${p.updated}</lastmod></url>`)];
+  const today = new Date().toISOString().slice(0, 10);
+  const newestOf = (key) => posts.filter((p) => p.section === key).map((p) => p.updated).sort().at(-1) || today;
+  const urls = [...Object.entries(SECTIONS).map(([key, S]) => `  <url><loc>${SITE}${S.path}</loc><lastmod>${newestOf(key)}</lastmod></url>`), ...posts.map((p) => `  <url><loc>${SITE}${p.url}</loc><lastmod>${p.updated}</lastmod></url>`)];
   const sm = readFileSync(smPath, 'utf8')
     .replace(/<url><loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod><\/url>/g, (all, loc, mod) => {
       const d = spotDates[loc.replace(SITE, '')];
       return d && d > mod ? `<url><loc>${loc}</loc><lastmod>${d}</lastmod></url>` : all;
     })
-    .replace('</urlset>', `  <!-- The Journal, added by tools/journal/build.mjs -->\n${urls.join('\n')}\n</urlset>`);
+    .replace('</urlset>', `  <!-- The Journal and News, added by tools/journal/build.mjs -->\n${urls.join('\n')}\n</urlset>`);
   writeFileSync(smPath, sm);
 }
 
@@ -319,6 +343,7 @@ const campaignFor = (rel) => {
   const path = rel.replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '');
   const name = !path ? 'web_home'
     : path.startsWith('journal/') ? `web_j_${path.slice(8)}`
+    : path.startsWith('news/') ? `web_n_${path.slice(5)}`
     : path === 'effugium/testers' ? 'web_testers'
     : `web_${path}`;
   return name.replace(/[^a-z0-9]+/gi, '_').toLowerCase().slice(0, 40); // Apple allows 40 characters
@@ -348,4 +373,4 @@ for (const rel of readdirSync(OUT, { recursive: true })) {
   if (out !== html) writeFileSync(file, out);
 }
 
-console.log(`Journal: ${posts.length} post(s) built into ${OUT}${withDrafts ? ' (drafts included)' : ''}`);
+console.log(`Journal and News: ${posts.length} post(s) built into ${OUT}${withDrafts ? ' (drafts included)' : ''}`);

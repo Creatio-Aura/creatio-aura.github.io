@@ -3,7 +3,7 @@ title: Effugium Aura 1.0 is out now on iPhone and Android
 description: Effugium Aura 1.0 came out on December 7, earlier than planned, for iPhone and Android. Here's what's new in test versions 0.7.0 to 1.0.0.
 summary: 1.0 came out on December 7, earlier than planned, on iPhone and Android. Here's what's new in the test versions.
 date: 2026-12-02
-updated: 2026-12-08
+updated: 2026-12-13
 kind: update
 project: effugium
 featured: true
@@ -32,7 +32,7 @@ We've sent 1.0.0 to Apple and Google, and testers get it once their reviews are 
 
 - **Keep all you like.** Free now keeps as many of your own sounds and soundscapes as you like. Each of your own sounds can be up to 3 minutes, or 10 with Pro.
 - **Cars and headphones.** Effugium Aura no longer starts by itself when CarPlay, your car or headphones connect. When the sleep timer ends, it leaves the lock screen.
-- **On Apple Watch:** a new Now playing, with your mix's name, Playing or Paused, and the volume while you turn the crown. On newer watches, a double tap plays and pauses. Starting and stopping the field recorder from your wrist is part of Pro, which is free for testers.
+- **On Apple Watch:** a new Now playing, with your mix's name, Playing or Paused, and the volume while you turn the crown. On newer watches, a double tap plays and pauses. Starting and stopping the field recorder from your wrist is part of Pro.
 - **A lighter download.** 20 sounds come with it to start you off. The point is your own.
 - **Smaller changes.** Play with no sounds in the mix says "Add a sound first". With Pro, the gold marks are gone. Fractal flight no longer blinks black, and some labels are easier to read. On iPhone, a new app icon on iOS 26, and a card the first time explains the anonymous usage counts, with Turn off.
 - **On Android:** in 3D, shooting stars no longer click as they pass.
@@ -63,15 +63,11 @@ Android testers have 0.8.0 already. On iPhone, its changes come with 0.9.0.
 
 Testers have had 0.7.0 since late November.
 
-- **Deep orbit.** A new visualizer: your sounds orbit you in rings of light under a sky of stars, and you choose the sky. It's part of Pro, which is free for testers.
+- **Deep orbit.** A new visualizer: your sounds orbit you in rings of light under a sky of stars, and you choose the sky. It's part of Pro.
 - **Visualizers.** Tap ✦ Visualizers under the picture to choose one, set how fast it moves, and have it fade to black after a time you choose.
 - **Your sounds.** Play each one from its row, note when and where you recorded it, and give it a longer name.
-- **A timer for the field recorder.** Timer beside Record stops a recording by itself, then chimes. It's part of Pro, which is free for testers.
+- **A timer for the field recorder.** Timer beside Record stops a recording by itself, then chimes. It's part of Pro.
 - **On Apple Watch:** play, pause, volume, your soundscapes and the sleep timer, from your wrist.
-
-## Between now and December 20
-
-We're working through testers' notes, fixing what they find and finishing the details. The more people try it on their own phones and headphones before launch, the better 1.0 will be.
 
 ## Testing has ended
 

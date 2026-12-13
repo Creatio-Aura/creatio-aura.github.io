@@ -1,9 +1,9 @@
 ---
 title: Effugium Aura is in testing
-description: Friends and family are testing Effugium Aura on iPhone and Android. Here's the tour the app opens with, what's in this test, and how to join it.
-summary: Friends and family are trying it on iPhone and Android. Here's the tour the app opens with, and how to join the test.
+description: Friends and family tested Effugium Aura on iPhone and Android before 1.0. Here's the tour the app opens with, and what was in the test.
+summary: Friends and family tried it on iPhone and Android before 1.0. Here's the tour the app opens with.
 date: 2026-11-07
-updated: 2026-12-08
+updated: 2026-12-13
 kind: update
 project: effugium
 featured: true
@@ -12,7 +12,7 @@ image_alt: The first step of Effugium Aura's tour on an iPhone, sounds orbiting 
 image_link: /effugium/#tour-title
 ---
 
-**Update, December 7:** Effugium Aura 1.0 is out now: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. The rest of this post is as we wrote it on November 7, while it was in testing, apart from how to join: testing ended at launch.
+**Update, December 7:** Effugium Aura 1.0 is out now: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. The rest of this post is as we wrote it on November 7, while it was in testing, apart from how to join and what came next: testing ended at launch.
 
 Effugium Aura is an audio player for your own sounds. Friends and family are testing early builds on iPhone and Android right now, and telling us what to change before it goes to the App Store and Google Play.
 
@@ -34,6 +34,6 @@ On iPhone it also follows your head with AirPods, and the Kicker can vibrate you
 
 Testing ended when 1.0 came out on December 7. Effugium Aura is on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. You can also message us on [Facebook](https://www.facebook.com/creatioaura) or email [contact@creatio-aura.com](mailto:contact@creatio-aura.com).
 
-## What's next
+## What came next
 
-We're working through testers' notes now. When it's ready, Effugium Aura will be in the App Store and on Google Play.
+We worked through testers' notes, and Effugium Aura 1.0 came out on the App Store and Google Play on December 7.

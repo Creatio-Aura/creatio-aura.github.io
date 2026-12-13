@@ -3,7 +3,7 @@ title: "White vs pink vs brown noise: what's the difference?"
 description: White, pink and brown noise side by side, what each one sounds like, which sounds each covers, and how to pick and mix yours on your phone.
 summary: Hiss, rain or rumble. What the noise colors mean, and a simple way to pick yours.
 date: 2026-11-12
-updated: 2026-12-08
+updated: 2026-12-13
 kind: guide
 project: effugium
 quick_answer: White noise sounds like a hiss, pink noise like steady rain, and brown noise like a low rumble. All three hold every pitch at once; pink and brown have less of the high pitches, so they sound softer. None of them is the right one. Play each at about the same volume and keep the one you like, or mix them.
@@ -55,12 +55,12 @@ For a baby's room, keep the machine well away from the crib and the volume low.
 
 ## Try it in Effugium Aura
 
-Effugium Aura is out now on iPhone and Android: a white noise machine app that plays your own sounds too, each in its own place around you. Brown, Pink and White come with it, in the Noise folder, next to rain, ocean, wind and more. Here's how to try them side by side:
+Effugium Aura is out now on iPhone and Android: a white noise machine app that plays your own sounds too, each in its own place around you. Brown noise, Pink and White come with it, in the Noise folder, next to rain, ocean, wind and more. Here's how to try them side by side:
 
-1. **Tap +** at the end of the names under the circle, then open the **Noise** folder.
-2. **Drag Brown, Pink and White** onto three places around you. Each place holds one sound. **Low tones** is the place for deep sounds, so Brown fits there.
-3. **Press Play.** Tap a sound, on the circle or in the names, for its volume and **Mute**. Mute two to hear the third on its own, and set the volumes until the three sound about as loud as each other.
-4. **Keep the one you like** and tap **Remove** on the others. Or keep Brown in Low tones and add Rain behind you, or your own recording: tap **+**, then **Record** or **Import**.
+1. **Tap +** under the circle, then open the **Noise** folder.
+2. **Drag Brown noise, Pink and White** onto three positions around you. Each position holds one sound. **Low tones** is the position for deep sounds, so Brown noise fits there.
+3. **Press Play.** Tap a sound, on the circle or in **Current sounds**, for its volume and **Mute**. Mute two to hear the third on its own, and set the volumes until the three sound about as loud as each other.
+4. **Keep the one you like** and tap **Remove** on the others. Or keep Brown noise in Low tones and add Rain behind you, or your own recording: tap **+**, then **Record** or **Import**.
 5. **For the night**, tap **Sleep timer** below your sounds and pick a time, and the mix fades slowly to silence. Or leave it playing all night.
 
 On headphones, the switch in the top bar says **3D**, and each sound seems to come from its own place. On your phone's speaker, tap it so it says **Speaker**.
@@ -69,7 +69,7 @@ We'd like to hear how it went:
 
 - Which color did you keep, and what were you covering?
 - Did the three sound the way this guide describes them?
-- Did Brown in Low tones sound the way you expected, on headphones or on the speaker?
+- Did Brown noise in Low tones sound the way you expected, on headphones or on the speaker?
 - Did any of them have a bump where the sound starts again?
 
 Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.

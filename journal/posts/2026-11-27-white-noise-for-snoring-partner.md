@@ -3,7 +3,7 @@ title: "White noise for a snoring partner: what to play, and how (2026)"
 description: Brown, pink or white noise for a partner's snoring, earbuds or a speaker, how loud, and how to keep it playing all night on your iPhone or Android phone.
 summary: Which noise to try for a partner's snoring, earbuds or a speaker, how loud, and how to set your phone up for the night.
 date: 2026-11-27
-updated: 2026-12-08
+updated: 2026-12-13
 kind: guide
 project: effugium
 quick_answer: Snoring is a low sound, so many people try brown or pink noise first, then white if it still stands out. Play it from a speaker on your side of the bed, or through sleep earbuds so only you hear it, at the lowest volume that covers the snoring. Keep it playing all night with the screen locked, or set a timer that fades it out. You can do this in Effugium Aura, which can also put the noise on your partner's side, on headphones.
@@ -56,10 +56,10 @@ Use the lowest volume that covers the snoring, not the loudest you can stand. St
 
 ## Try it in Effugium Aura
 
-Effugium Aura is out now on iPhone and Android: a white noise machine app that plays your own sounds too, each in its own place around you. Brown, Pink and White come with it, in the Noise folder, and they're all in Free. Here's how to try it for a partner's snoring:
+Effugium Aura is out now on iPhone and Android: a white noise machine app that plays your own sounds too, each in its own place around you. Brown noise, Pink and White come with it, in the Noise folder, and they're all in Free. Here's how to try it for a partner's snoring:
 
-1. **Tap +** at the end of the names under the circle, then open the **Noise** folder.
-2. **Drag Brown onto Low tones**, the place for deep sounds. Add Pink or White too if you'd like to compare them.
+1. **Tap +** under the circle, then open the **Noise** folder.
+2. **Drag Brown noise onto Low tones**, the position for deep sounds. Add Pink or White too if you'd like to compare them.
 3. **On headphones or sleep earbuds, put a noise on your partner's side:** drag it to **Left** or **Right**, whichever side they sleep on. The switch in the top bar says **3D** on headphones; on your phone's speaker, tap it so it says **Speaker**.
 4. **Press Play**, and tap a sound for its volume and **Mute**. Set the lowest level that covers the snoring.
 5. **For the night**, tap **Sleep timer** and pick a time, and the mix fades slowly to silence. Or leave it playing all night. Lock your phone: it keeps playing.
@@ -68,7 +68,7 @@ Your own fan or air conditioner works too: tap **+**, then **Record** or **Impor
 
 We'd like to hear how it went:
 
-- Which noise did you keep: Brown, Pink, White, or your own?
+- Which noise did you keep: Brown noise, Pink, White, or your own?
 - Did putting it on your partner's side make a difference, on headphones?
 - Did it play all night with your phone locked?
 - What would make it easier to set up at bedtime?

@@ -3,7 +3,7 @@ title: "Sleep sounds that fade out instead of stopping (2026)"
 description: How to make white noise or sleep sounds stop on a timer on iPhone and Android, and how to get a slow fade to silence instead of a sudden stop.
 summary: All night, a timer, or a slow fade: how to make your sleep sounds stop after you fall asleep, on iPhone and Android.
 date: 2026-11-16
-updated: 2026-12-08
+updated: 2026-12-13
 kind: guide
 project: effugium
 quick_answer: On iPhone, the Clock app's timer can stop whatever is playing: tap When Timer Ends, then Stop Playing. Background Sounds has its own timer in iOS 26 and later. On Android, use a sleep timer in the app that's playing. Those stop the sound all at once. For a slow fade to silence instead, use a sleep sounds app whose timer fades out. You can do that in Effugium Aura.
@@ -58,7 +58,7 @@ A fade lowers the sound over several minutes until it's silent, so there's no su
 Effugium Aura is out now on iPhone and Android, with a sleep timer that fades your mix slowly to silence. Here's how to try it:
 
 1. **Pick or make a soundscape** and press **Play**.
-2. **Tap Sleep timer** below your sounds and pick 15 or 30 minutes, an hour or two hours. It shows when it will be silent by.
+2. **Tap Sleep timer** below your sounds and pick 15 or 30 minutes, 1 or 2 hours, or tap **Other** for any length from a minute to 12 hours. It shows when it will be silent by.
 3. **Lock your phone.** It keeps playing, and the timer keeps working with the screen off.
 4. **At the end, the mix fades out**, then stops. The fade takes the last third of the timer, up to ten minutes: a 15-minute timer fades over its last 5 minutes, and 30 minutes or more fade over the last 10.
 5. **On iPhone, want quiet sooner?** Tap **Fade out now** on the lock screen, and the mix fades over a minute, then stops. Changed your mind? Tap **Cancel fade out**.
@@ -68,7 +68,7 @@ Or skip the timer, and it plays all night.
 We'd like to hear how it went:
 
 - Did the fade feel slow enough, or too slow?
-- Do the timer lengths fit your nights, or would you want others?
+- Do the timer lengths fit your nights, with **Other** for any length?
 - Did it keep playing, and fade, with the screen locked?
 
 Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.

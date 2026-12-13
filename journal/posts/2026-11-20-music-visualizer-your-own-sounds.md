@@ -3,7 +3,7 @@ title: "Music visualizer for your own sounds: watch your soundscape (2026)"
 description: What a music visualizer is, visualizers vs animated scenes, how to watch one at night with a dim screen, and how to try Effugium Aura's Visualize.
 summary: Moving pictures that follow your sounds, or a scene to watch while they play: how to choose, and how to watch at night.
 date: 2026-11-20
-updated: 2026-12-08
+updated: 2026-12-13
 kind: guide
 project: effugium
 image: /effugium/media/visualize-campfire.jpg
@@ -54,18 +54,19 @@ A bright screen in a dark room is a lot. A few settings help:
 Effugium Aura is out now on iPhone and Android, and its Visualize shows your own mix, full screen, as visualizers that follow your sounds, some closely and some gently, or an animated scene to add your sounds to. Levels is free; the other visualizers and the scene are part of Pro. Here's how to try it:
 
 1. **Make or pick a soundscape, and press Play**, so there's something to watch.
-2. **Tap ✦, beside Flat and Gravity.** Read the short note about light sensitivity and tap I understand. Gentler motion is there too.
+2. **Tap ✦ Visualizers**, just under the picture. Read the short note about light sensitivity and tap I understand. Gentler motion is there too.
 3. **Pick a visualizer or a scene from the list.**
 4. **Tap the screen for its controls:** ✕ closes it, the name beside it switches to another one, and Options opens its settings. They fade away again while you watch.
 
 What's in the list:
 
+- **Deep orbit**, first in the list: your sounds orbit you in rings of light, under a sky of stars.
 - **Four that show your sounds plainly**, so you can watch each one: Levels (each sound's level as bars), Scope (the sound as a glowing trace), Murmuration (a flock of specks round each sound) and Your system (your sounds as planets around the sun; tap the sun to be it).
 - **Four that are gentler:** they take your sounds' colors and move with your mix more loosely, so they're more to enjoy than to read: Fractal flight (a slow flight through 3D shapes), Aurora (curtains of light), Kaleidoscope (mirrored patterns) and Through space (a flight through the stars, where orbiting sounds pass as planets).
 - **A scene:** Campfire, a fire at night by a river, under the stars. It doesn't follow your mix: it's a place to look at while your sounds play.
 - **Options:** colors from your mix or new ones, motion from Slow to Chaotic, and Fade to black after 15 minutes, 30 minutes, an hour or a time of your own. When the picture fades, it stops drawing and your sounds keep playing; tap to bring it back.
 - **Detail:** Fractal flight and the scenes let you choose how sharp the picture is. Some visualizers ask a lot of a phone and may stutter on older models; a lower Detail or Battery saver is the fix to try first.
-- **Look around (iPhone):** with AirPods that follow your head, turn your head in Fractal flight, Your system, Through space or Campfire to look around.
+- **Look around (iPhone):** with AirPods that follow your head, turn your head in Deep orbit, Fractal flight, Your system, Through space or Campfire to look around.
 
 A few of them, recorded from the app on an iPhone with a mix of 14 sounds playing:
 

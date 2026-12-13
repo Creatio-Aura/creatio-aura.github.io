@@ -22,7 +22,7 @@
     "effugium": {
       "name": "Effugium Aura",
       "page": "/effugium/",
-      "about": "Effugium Aura is an audio player for your own sounds: place them around you, set a Kicker, and let a sleep timer fade them out. It's out now on iPhone and Android, free to start.",
+      "about": "Effugium Aura is an audio player for your own sounds: place them around you, set a Kicker, and let a sleep timer fade them out. It's out now on iPhone, iPad and Android, free to start.",
       "primary": {
         "label": "Get Effugium Aura",
         "href": "/effugium/#get"
@@ -32,7 +32,12 @@
         "href": "/effugium/#tour-title"
       },
       "appStore": null,
-      "note": "<strong>For information only.</strong> This post shows what you can try and set up. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions. Android and Google Play are trademarks of Google LLC.",
+      "stores": {
+        "appStore": "https://apps.apple.com/app/id6831839400",
+        "googlePlay": "https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura",
+        "note": "The stores' own badges at the top and bottom of every post for this project (Andrew, 2026-12-13). Plain links: build.mjs adds the page's campaign name (ct / utm_campaign)."
+      },
+      "note": "<strong>For information only.</strong> This post shows what you can try and set up. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, the Apple logo, iPhone, iPad, AirPods and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Play and the Google Play logo are trademarks of Google LLC.",
       "shareImage": {
         "url": "/images/share-effugium-aura-launch.png",
         "width": 1200,

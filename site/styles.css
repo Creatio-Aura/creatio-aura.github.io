@@ -312,6 +312,12 @@ fieldset legend { margin-bottom: 10px; }
 @media (max-width: 560px) {
   .store-badges { --badge-h: 46px; }
 }
+/* The Journal's closing card (2026-12-13): on phones a little less padding and slightly smaller badges, still over
+   Apple's 40 px, so both store badges fit side by side inside the card from 375 px wide. */
+@media (max-width: 560px) {
+  .post-cta { padding: 22px 20px; }
+  .post-cta .store-badges { --badge-h: 42px; }
+}
 
 /* Plain pages (privacy, confirmations) */
 .page { max-width: 760px; padding-top: 24px; padding-bottom: 88px; }

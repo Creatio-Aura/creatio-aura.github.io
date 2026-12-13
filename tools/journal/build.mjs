@@ -53,6 +53,19 @@ function cta(proj, which, ct, cls) {
   return `<a class="${cls}" href="${esc(href)}" data-ct="${ct}">${esc(link.label)}</a>`;
 }
 
+// The stores' own badges, for a project that's in the stores (config: projects.<id>.stores), at the top and bottom of
+// every post (Andrew, 2026-12-13: "include links to the appropriate app store at the beginning and end of each
+// article so visitors can click right on the official platform badges"). The same artwork, sizes and rules as the
+// product page ("Store badges" in styles.css; stars.js keeps their clear space). The links stay plain here: the
+// store links pass further down adds the page's campaign name to each.
+function storeBadges(proj, extra = '') {
+  const s = proj.stores;
+  if (!s || !(s.appStore || s.googlePlay)) return '';
+  const apple = s.appStore ? `<a class="store-badge app-store" href="${esc(s.appStore)}"><img src="/images/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a>` : '';
+  const google = s.googlePlay ? `<a class="store-badge google-play" href="${esc(s.googlePlay)}"><img src="/images/badges/google-play.png" alt="Get it on Google Play" width="646" height="250"></a>` : '';
+  return `<div class="actions-left store-badges">${apple}${google}${extra}</div>`;
+}
+
 const BRAND = `<a class="brand" href="/">
       <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="brand-world"><circle cx="20" cy="20" r="17"/></clipPath><linearGradient id="brand-night" x1="0" x2="1"><stop offset="45%" stop-color="#0d0b18" stop-opacity="0.85"/><stop offset="62%" stop-color="#0d0b18" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#brand-world)"><rect width="40" height="40" fill="#1f5c66"/><path d="M7 12c3-4 9-4 11 0s0 6-3 7-2 4-5 6-6 0-6-4-1-5 3-9zM22 8c5-1 11 2 12 7s-3 6-6 6-3 4-1 8-3 6-6 4-3-7-3-12 0-11 4-13zM12 27c4-1 7 2 7 5s-3 5-6 5-5-3-4-6 1-4 3-4z" fill="#ff8a3d"/><rect width="40" height="40" fill="url(#brand-night)"/></g><path d="M20 3a17 17 0 0 1 0 34" fill="none" stroke="#ffd59a" stroke-width="1.6"/></svg>
       Creatio Aura
@@ -149,13 +162,18 @@ for (const p of posts) {
   const quick = p.quick_answer
     ? `<aside class="quick-answer" aria-labelledby="qa"><h2 id="qa">Quick answer</h2><p>${esc(p.quick_answer)}</p>${p.kind === 'guide' && proj.primary ? `<p class="quick-cta">${esc(proj.name)} is ours. ${cta(proj, 'primary', `web_j_${ct}`, 'text-link')}</p>` : ''}</aside>`
     : '';
-  const ctaBlock = `<aside class="post-cta" aria-labelledby="post-cta-title"><h2 id="post-cta-title">${esc(p.cta_title || 'About ' + proj.name)}</h2><p>${esc(p.cta_text || proj.about)}</p><div class="actions-left">${cta(proj, 'primary', `web_jb_${ct}`, 'button')}${cta(proj, 'secondary', `web_jb2_${ct}`, 'button ghost')}</div></aside>`;
+  // At the end: the store badges with the tour beside them, for an app in the stores; otherwise the project's buttons.
+  const endActions = proj.stores
+    ? storeBadges(proj, cta(proj, 'secondary', `web_jb2_${ct}`, 'button ghost'))
+    : `<div class="actions-left">${cta(proj, 'primary', `web_jb_${ct}`, 'button')}${cta(proj, 'secondary', `web_jb2_${ct}`, 'button ghost')}</div>`;
+  const ctaBlock = `<aside class="post-cta" aria-labelledby="post-cta-title"><h2 id="post-cta-title">${esc(p.cta_title || 'About ' + proj.name)}</h2><p>${esc(p.cta_text || proj.about)}</p>${endActions}</aside>`;
   const body = `    <article class="wrap post">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="${S.path}">${S.name}</a> <span aria-hidden="true">/</span> <a href="${esc(proj.page)}">${esc(proj.name)}</a> <span aria-hidden="true">/</span> ${kindName(p)}</nav>
       <p class="eyebrow project-${p.project}">${meta(p)}</p>
       <h1>${esc(p.title)}</h1>
       ${p.description ? `<p class="lede">${esc(p.description)}</p>` : ''}
       <p class="byline">${byline(p)}</p>
+      ${storeBadges(proj)}
       ${quick}
       ${figure(p)}
       <div class="post-body">

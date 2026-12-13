@@ -3,7 +3,7 @@ title: "Your own white noise machine: an app for your own sounds"
 description: Turn your phone into a white noise machine that plays the sounds you know, like your own fan or rain, and how it compares with a machine on the nightstand.
 summary: A machine, an app, or your own recordings? How to set up a white noise machine that plays the sounds you're used to.
 date: 2026-11-13
-updated: 2026-12-08
+updated: 2026-12-13
 kind: guide
 project: effugium
 quick_answer: A white noise machine app turns your phone into a sound machine. Pick a steady sound, set the volume, and choose whether it plays all night or stops on a timer. To use a sound you know, like your own fan or the rain outside, record or import it into an app that loops it without a click and keeps playing with the screen off. You can do that in Effugium Aura.
@@ -44,7 +44,7 @@ On an iPhone, Background Sounds in Settings > Accessibility > Audio & Visual is 
 
 Effugium Aura is out now on iPhone and Android: a white noise machine app made for your own sounds, with white, pink and brown noise and more built in. Here's how to try it:
 
-1. **Record your sound.** Tap **Record** below the circle, set the phone down near the fan or the rain, and tap the red button. Record two or three minutes, then **Stop** and keep it.
+1. **Record your sound.** Tap **Record** below the circle, set the phone down near the fan or the rain, and tap the record button. Record two or three minutes, then **Stop** and keep it.
 2. **Or bring one in.** Tap **+** at the end of the names under the circle, then **Import**, and pick a recording from your phone. Tap **Make seamless** to help it loop more seamlessly (part of Pro). Free takes your own sounds up to 3 minutes long, and Pro up to 10.
 3. **Place it and press Play.** Drag your sound onto a place around you. Add **Brown**, **Pink** or **White** from the Noise folder underneath, if you like.
 4. **For the night**, tap **Sleep timer** below your sounds and pick a time, and the mix fades slowly to silence. Or let it play all night with the screen off.

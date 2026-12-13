@@ -43,7 +43,7 @@ The answer.
 - [Apple Support: …](https://support.apple.com/…)
 ```
 
-The page adds, by itself: the byline and reading time, the quick-answer box, a closing "About the app" box with its buttons, the project's note (information-only for Effugium, trademarks for Ignis), "More from the Journal", the feed and sitemap entries, structured data for search (Article, breadcrumbs, and the questions as FAQ), the latest three posts on the project's own page, and the latest three of any project on the home page.
+The page adds, by itself: the byline and reading time, the quick-answer box, a closing "About the app" box with its buttons, the project's note (information-only for Effugium, trademarks for Ignis), "More from the Journal", the feed and sitemap entries, structured data for search (Article, breadcrumbs, and the questions as FAQ), the latest three posts on the project's own page, and the latest three of any project on the home page. For an app in the stores (Effugium Aura), every post also gets Apple's download bar (Safari on iPhone and iPad), the store badges at the top and in the closing box, and one plain line under the badges about rating it in the stores (Andrew, 2026-12-13); the Journal and News lists get the download bar too.
 
 ## A guide's shape (what works for Vaultaire, in our words)
 

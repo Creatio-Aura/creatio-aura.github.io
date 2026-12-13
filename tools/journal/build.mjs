@@ -66,12 +66,28 @@ function storeBadges(proj, extra = '') {
   return `<div class="actions-left store-badges">${apple}${google}${extra}</div>`;
 }
 
+// Apple's own download bar (Safari on iPhone and iPad shows it at the top) on every post of an app in the App Store,
+// and on the Journal and News lists (Andrew, 2026-12-13, decisions card v02 A: "Apple's own download bar … on the
+// Journal and News pages too"); /effugium/ has had it since launch. Its id comes from the project's App Store link.
+const appStoreIdOf = (proj) => proj?.stores?.appStore?.match(/id(\d+)/)?.[1] || null;
+
+// One plain line about rating the app, for an app in the stores, at the end of each of its posts (Andrew,
+// 2026-12-13, decisions card v04 B: "also one plain line in our own words outside the app, at the end of Journal and
+// News posts and on the Effugium page"). The same line for everyone who reads the post, never with a reward, and
+// never in emails or inside the app. The store links pass below adds the page's campaign name to both links.
+function ratingLine(proj) {
+  const s = proj.stores;
+  if (!s || !(s.appStore || s.googlePlay)) return '';
+  const where = [s.appStore && `the <a href="${esc(s.appStore)}">App Store</a>`, s.googlePlay && `<a href="${esc(s.googlePlay)}">Google Play</a>`].filter(Boolean).join(' or ');
+  return `<p class="small rating-note">If ${esc(proj.name)} is useful to you, a rating on ${where} helps other people find it.</p>`;
+}
+
 const BRAND = `<a class="brand" href="/">
       <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="brand-world"><circle cx="20" cy="20" r="17"/></clipPath><linearGradient id="brand-night" x1="0" x2="1"><stop offset="45%" stop-color="#0d0b18" stop-opacity="0.85"/><stop offset="62%" stop-color="#0d0b18" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#brand-world)"><rect width="40" height="40" fill="#1f5c66"/><path d="M7 12c3-4 9-4 11 0s0 6-3 7-2 4-5 6-6 0-6-4-1-5 3-9zM22 8c5-1 11 2 12 7s-3 6-6 6-3 4-1 8-3 6-6 4-3-7-3-12 0-11 4-13zM12 27c4-1 7 2 7 5s-3 5-6 5-5-3-4-6 1-4 3-4z" fill="#ff8a3d"/><rect width="40" height="40" fill="url(#brand-night)"/></g><path d="M20 3a17 17 0 0 1 0 34" fill="none" stroke="#ffd59a" stroke-width="1.6"/></svg>
       Creatio Aura
     </a>`;
 
-function page({ title, description, canonical, ogType, jsonld, body, current, image }) {
+function page({ title, description, canonical, ogType, jsonld, body, current, image, appId }) {
   // A post's project can have its own link preview image (Effugium Aura's since 2026-11-09).
   const img = image || config.shareImage;
   return `<!doctype html>
@@ -82,7 +98,7 @@ function page({ title, description, canonical, ogType, jsonld, body, current, im
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${esc(canonical)}">
-  <meta name="theme-color" content="#120f1f">
+  <meta name="theme-color" content="#120f1f">${appId ? `\n  <meta name="apple-itunes-app" content="app-id=${appId}">` : ''}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Creatio Aura Journal" href="${SITE}/journal/feed.xml">
@@ -181,7 +197,7 @@ for (const p of posts) {
   const endActions = proj.stores
     ? storeBadges(proj, cta(proj, 'secondary', `web_jb2_${ct}`, 'button ghost'))
     : `<div class="actions-left">${cta(proj, 'primary', `web_jb_${ct}`, 'button')}${cta(proj, 'secondary', `web_jb2_${ct}`, 'button ghost')}</div>`;
-  const ctaBlock = `<aside class="post-cta" aria-labelledby="post-cta-title"><h2 id="post-cta-title">${esc(p.cta_title || 'About ' + proj.name)}</h2><p>${esc(p.cta_text || proj.about)}</p>${endActions}</aside>`;
+  const ctaBlock = `<aside class="post-cta" aria-labelledby="post-cta-title"><h2 id="post-cta-title">${esc(p.cta_title || 'About ' + proj.name)}</h2><p>${esc(p.cta_text || proj.about)}</p>${endActions}${ratingLine(proj)}</aside>`;
   const body = `    <article class="wrap post">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="${S.path}">${S.name}</a> <span aria-hidden="true">/</span> <a href="${esc(proj.page)}">${esc(proj.name)}</a> <span aria-hidden="true">/</span> ${kindName(p)}</nav>
       <p class="eyebrow project-${p.project}">${meta(p)}</p>
@@ -225,7 +241,7 @@ ${p.html}
   };
   const dir = join(OUT, p.section, p.slug);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), page({ title: `${p.title} · Creatio Aura`, description: p.description, canonical: SITE + p.url, ogType: 'article', jsonld: ld, body, current: p.section, image: config.projects[p.project]?.shareImage }));
+  writeFileSync(join(dir, 'index.html'), page({ title: `${p.title} · Creatio Aura`, description: p.description, canonical: SITE + p.url, ogType: 'article', jsonld: ld, body, current: p.section, image: config.projects[p.project]?.shareImage, appId: appStoreIdOf(proj) }));
   // News posts were in the Journal until 12 Dec 2026: their old address forwards to the new one.
   if (p.section !== 'journal') {
     const old = join(OUT, 'journal', p.slug);
@@ -290,7 +306,7 @@ ${list.length ? '' : '      <p class="journal-empty">The first posts are on thei
     ],
   };
   mkdirSync(join(OUT, key), { recursive: true });
-  writeFileSync(join(OUT, key, 'index.html'), page({ title: `${S.name} · Creatio Aura`, description: S.about, canonical: SITE + S.path, ogType: 'website', jsonld: indexLd, body: indexBody, current: key }));
+  writeFileSync(join(OUT, key, 'index.html'), page({ title: `${S.name} · Creatio Aura`, description: S.about, canonical: SITE + S.path, ogType: 'website', jsonld: indexLd, body: indexBody, current: key, appId: config.storeLinks?.appStoreId || null }));
 
   // ---------- RSS ----------
   const feed = `<?xml version="1.0" encoding="UTF-8"?>

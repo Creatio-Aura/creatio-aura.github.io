@@ -3,7 +3,7 @@ title: "Build your own soundscape: a custom sound mixer for your own sounds"
 description: How to build a custom soundscape from your own recordings and built-in sounds, layered, balanced and placed around you, and keep it for another night.
 summary: Layers, levels and places. How to build a soundscape of your own in a custom sound mixer app, and keep it for next time.
 date: 2026-11-14
-updated: 2026-12-08
+updated: 2026-12-13
 kind: guide
 project: effugium
 quick_answer: To build your own soundscape, start with one steady sound as a base, add one or two quieter layers on top, and set each one's volume so nothing jumps out. A custom soundscape app that plays your own recordings lets you use the sounds you know, and one that places each sound around you keeps the layers apart. You can do that in Effugium Aura.
@@ -45,11 +45,11 @@ Two or three layers is plenty. More than that and they start to blur into each o
 Effugium Aura is out now on iPhone and Android: a customized audio player for your own sounds, with a set of built-in sounds to mix them with. Here's how to build a soundscape in it:
 
 1. **Start a new one.** Open the ☰ menu, then **Soundscapes**, and tap **New soundscape**. Give it a name.
-2. **Place your base.** Tap **+** at the end of the names under the circle, open a folder, and drag a sound onto a place around you, like **Brown** from the Noise folder onto **Low tones**. Press **Play**.
+2. **Place your base.** Tap **+** under the circle, open a folder, and drag a sound onto a position around you, like **Brown noise** from the Noise folder onto **Low tones**. Press **Play**.
 3. **Add your layers.** Place one or two more, each in its own place: a recording of your own, or one from Water, Fire or Nature. Tap a sound to set its volume.
-4. **Add a sound all around you.** Tap the handle on the ring around the places to add a **Global sound**: a recording made with microphones facing every way, like rain in a forest at night, that plays all around you instead of from one spot. It's part of Pro.
+4. **Add a sound all around you.** Tap the handle on the ring around the positions to add a **Global sound**: a recording made with microphones facing every way, like rain in a forest at night, that plays all around you instead of from one spot. In Free it plays from one position, the way it's turned; Pro plays it all around you.
 5. **Set it moving, if you like.** Tap **Gravity** at the top, choose a sound, and tap **Orbit** to send it slowly round you.
-6. **Come back to it.** Your soundscape is kept as you build it. Open ☰ > **Soundscapes** to play it again, duplicate it to try a change, or star it as a favourite.
+6. **Come back to it.** Your soundscape is kept as you build it. Open ☰ > **Soundscapes** to play it again, duplicate it to try a change, or, on iPhone, star it as a favourite.
 
 We'd like to hear how it went:
 

@@ -77,7 +77,7 @@ To play it all night, save it from Voice Memos to the Files app and open it in a
 
 Effugium Aura is a sound machine for your own sounds, with a field recorder built in. Its meter tells you when the level is good, and it keeps recording with the screen locked. Here's how to record a sound for the night:
 
-1. **Tap Record below the circle**, or open the ☰ menu and tap **Field recorder**.
+1. **Tap + under the circle, then Record**, or open the ☰ menu and tap **Field recorder**.
 2. **Leave Microphone on Automatic**, or pick one of your iPhone's own mics: bottom, back or front.
 3. **Leave Low rumble at Light**, where it starts. It takes out the deepest rumble of moving air and of the phone moving in your hand. Sliding it further takes out more, but from Strong on it thins deep sounds too. You can change it after you stop and hear the difference.
 4. **Set the phone down near the sound and tap the record button.** The meter says when it's a good level, too loud or very quiet, and asks you to shield the phone when wind or handling reaches the mic.

@@ -3,7 +3,7 @@ title: "A meditation audio player for your own recordings, with a timer"
 description: How to play your own meditation audio on your phone, from a guided recording to a sound you recorded, with a timer that ends your sit and a bell if you like.
 summary: Guided tracks, music, or your own sounds on a loop: how to play your meditation audio with a timer, and which kind of player fits.
 date: 2026-11-15
-updated: 2026-12-08
+updated: 2026-12-13
 kind: guide
 project: effugium
 quick_answer: To play your own meditation audio, put the recording on your phone and play it in an app that keeps going with the screen locked. A guided recording plays once, start to finish, so a music or podcast player is enough; on iPhone, the Clock timer can stop it with Stop Playing. For a sound you want on repeat, like a stream or your own room, use a meditation audio player that loops it smoothly, with a timer that fades out and a bell if you like. You can do that in Effugium Aura.
@@ -44,15 +44,15 @@ Meditation audio comes in two kinds, and they want different players.
 
 Effugium Aura is out now on iPhone and Android: an audio player for your own sounds, which loops them, mixes them with built-in ones like Rain, Ocean or Temple bell, and adds a bell on a timer. Every sound in it plays on repeat, and each of your own sounds can be up to 3 minutes long in Free, or 10 with Pro, so it suits steady sounds and music for your sit. For a long guided recording you want to hear once, start to finish, a music or podcast app is the better fit. Here's how to try it:
 
-1. **Bring in your sound.** Tap **+** at the end of the names under the circle, then **Import**, and pick a recording from your phone. Tap **Make seamless** to help it loop more seamlessly (part of Pro). Or tap **Record** to record one.
-2. **Place it and press Play.** Drag it onto a place around you. Add a quieter sound from Water or Nature underneath, if you like.
-3. **Add a bell.** Tap **Kicker**, then **Add**, choose **Sound**, **Vibrate** or **Both**, set **How often**, pick the **Singing bowl**, and tap **Add the Kicker**. It's part of Pro.
-4. **Set the length of your sit.** Tap **Sleep timer** below your sounds and pick 15 or 30 minutes, an hour or two hours. The mix fades out over the last part of it, then stops.
+1. **Bring in your sound.** Tap **+** under the circle, then **Import**, and pick a recording from your phone. Tap **Make seamless** to help it loop more seamlessly (part of Pro). Or tap **Record** to record one.
+2. **Place it and press Play.** Drag it onto a position around you. Add a quieter sound from Water or Nature underneath, if you like.
+3. **Add a bell.** Tap **Kicker**, then **Add**, choose **Sound**, **Vibrate** or **Both**, pick the **Singing bowl**, set **How often**, and tap **Add the Kicker**. It's part of Pro.
+4. **Set the length of your sit.** Tap **Sleep timer** below your sounds and pick 15 or 30 minutes, 1 or 2 hours, or tap **Other** for any length from a minute to 12 hours. The mix fades out over the last part of it, then stops.
 5. **Lock your phone.** It keeps playing, and you can pause it from the lock screen.
 
 We'd like to hear how it went:
 
-- Do the timer lengths fit your sits, or would you want others, like 10 or 20 minutes?
+- Do the timer lengths fit your sits, with **Other** for any length?
 - Did your recording loop smoothly, with no bump?
 - Would you like a sound that plays once, start to finish, instead of on repeat?
 

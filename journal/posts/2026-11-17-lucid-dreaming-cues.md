@@ -3,7 +3,7 @@ title: "Lucid dreaming cues: a sound or a tap on a timer at night"
 description: How people practise with a lucid dreaming cue, sound or vibration, how to set one on a timer, and the same cue as a nudge when you drift off while meditating.
 summary: A soft sound, a tap on your wrist, or both, on a timer you set: for lucid dream practice, and for meditating without drifting off.
 date: 2026-11-17
-updated: 2026-12-08
+updated: 2026-12-13
 kind: guide
 project: effugium
 quick_answer: People who practise with a lucid dreaming cue pick one soft sound, play it during a few minutes of awareness practice before bed, then let it play quietly on a timer later in the night. The cue can be a sound, a vibration on your phone or Apple Watch, or both. Nothing here makes a lucid dream happen; it's a cue you practise with. Effugium Aura has a cue like this, the Kicker.
@@ -69,8 +69,9 @@ Effugium Aura is out now on iPhone and Android, and its Kicker plays a cue for y
 1. **Pick or make a quiet soundscape, and press Play.** The Kicker plays while the mix is playing, in Flat or Gravity.
 2. **Under the picture, tap Kicker, then Add.**
 3. **Choose Sound, Vibrate or Both.** On an iPhone with an Apple Watch paired, you can vibrate the phone, the watch or both. On Android, it vibrates the phone.
-4. **Set How often**, from every minute up to every two hours.
-5. **Pick a sound, like the Singing bowl or Wind chimes, tap Try it now, then Add the Kicker.**
+4. **Pick a sound, like the Singing bowl or Wind chimes.**
+5. **Set How often**, from every minute up to every two hours.
+6. **Tap Hear it now** (**Try it now** if it vibrates), **then Add the Kicker.**
 
 With Both, you can have the vibration come a few seconds before the sound, as a heads-up. If you chose your watch, tap **Allow notifications** when asked: the taps arrive as quiet notifications. If you use Sleep Focus, add Effugium under Apps in Settings, Focus, Sleep, or the taps wait until morning.
 

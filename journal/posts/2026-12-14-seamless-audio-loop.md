@@ -69,7 +69,7 @@ Longer loops repeat less often, so any small mark in them comes round less. Shor
 
 ## Try it in Effugium Aura
 
-Effugium Aura records, loops and plays your own sounds in one place. Finding and blending the join is part of Pro. In Free you can still trim a recording, and a sound loops as it is.
+Effugium Aura records, loops and plays your own sounds in one place. In Free, every sound already loops on its own: the app trims the silent ends and blends the join over half a second, and you can trim a recording yourself. Finding a better join, and choosing how it blends, is part of Pro.
 
 1. Record with the field recorder, or tap **+** under the circle, then **Import**, to bring in a recording you already have. A recording needs 4 seconds or more to make it loop.
 2. After you stop, tap **Make it seamless**. The recording wraps into a ring, and the loop helper finds where the end can flow back into the start. Tap the middle of the ring to hear it going round, **Hear the join** to hear the moment it starts again, and **Blend** to set how gently it fades across.

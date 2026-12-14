@@ -6,6 +6,8 @@ date: 2026-11-27
 updated: 2026-12-13
 kind: guide
 project: effugium
+topic: more
+guide_topic: sleep
 quick_answer: Snoring is a low sound, so many people try brown or pink noise first, then white if it still stands out. Play it from a speaker on your side of the bed, or through sleep earbuds so only you hear it, at the lowest volume that covers the snoring. Keep it playing all night with the screen locked, or set a timer that fades it out. You can do this in Effugium Aura, which can also put the noise on your partner's side, on headphones.
 cta_title: Noise on their side of the bed
 ---

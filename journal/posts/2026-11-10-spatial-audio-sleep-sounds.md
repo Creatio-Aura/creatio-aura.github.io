@@ -6,6 +6,8 @@ date: 2026-11-10
 updated: 2026-12-13
 kind: guide
 project: effugium
+topic: spatial
+guide_topic: flat
 quick_answer: Spatial audio makes headphones sound as if sounds come from places around you, not from inside your head. On iPhone, put in your AirPods, open Control Center, touch and hold the volume control, tap Spatial Audio and choose Fixed or Head Tracked. On a Pixel, it's in Settings > Sound & vibration > Spatial audio. These settings work with apps and content that support them, so to put each sound exactly where you want it, use an app that places sounds one by one. Effugium Aura does that: it places your sounds around you by itself, on any headphones, with no setting to turn on.
 cta_title: Every sound in its place
 ---

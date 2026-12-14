@@ -6,6 +6,8 @@ date: 2026-11-17
 updated: 2026-12-13
 kind: guide
 project: effugium
+topic: timers
+guide_topic: kicker
 quick_answer: People who practise with a lucid dreaming cue pick one soft sound, play it during a few minutes of awareness practice before bed, then let it play quietly on a timer later in the night. The cue can be a sound, a vibration on your phone or Apple Watch, or both. Nothing here makes a lucid dream happen; it's a cue you practise with. Effugium Aura has a cue like this, the Kicker.
 cta_title: A cue that's yours to set
 ---

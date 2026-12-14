@@ -5,6 +5,8 @@ summary: What's worth recording, where to put your iPhone for each sound, how lo
 date: 2026-12-13
 kind: guide
 project: effugium
+topic: record
+guide_topic: recorder
 quick_answer: Pick a steady sound you already like at night, such as a fan, a heater or rain on the window. Turn on Do Not Disturb, set your iPhone down near the sound, and record two or three minutes of a steady sound, or five to ten of rain. Trim the start and the end, then play it in an app that repeats it with the screen locked. Effugium Aura records, trims and plays your own sounds in one place.
 cta_title: Your own sounds, all night
 cta_text: Record a fan, rain or the hum of your own home with the field recorder, trim it, and play it all night.

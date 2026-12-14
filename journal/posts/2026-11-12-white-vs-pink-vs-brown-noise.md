@@ -6,6 +6,8 @@ date: 2026-11-12
 updated: 2026-12-13
 kind: guide
 project: effugium
+topic: more
+guide_topic: sounds
 quick_answer: White noise sounds like a hiss, pink noise like steady rain, and brown noise like a low rumble. All three hold every pitch at once; pink and brown have less of the high pitches, so they sound softer. None of them is the right one. Play each at about the same volume and keep the one you like, or mix them.
 cta_title: Brown, pink and white, side by side
 ---

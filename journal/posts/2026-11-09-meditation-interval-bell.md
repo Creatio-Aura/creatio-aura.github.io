@@ -6,6 +6,8 @@ date: 2026-11-09
 updated: 2026-12-13
 kind: guide
 project: effugium
+topic: timers
+guide_topic: kicker
 quick_answer: Set a soft sound, like a singing bowl, to ring every few minutes while you sit: try every 3 to 5 minutes for a short sit, every 10 to 15 for a long one. Each time it rings, notice where your attention is and come back to your breath. For a silent cue, use a vibration on your phone or a tap on your Apple Watch, with the watch in Silent Mode so it doesn't chime. Effugium Aura has a bell like this.
 cta_title: Your bell, your timing
 ---

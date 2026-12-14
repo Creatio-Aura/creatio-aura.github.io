@@ -6,6 +6,8 @@ date: 2026-11-16
 updated: 2026-12-13
 kind: guide
 project: effugium
+topic: timers
+guide_topic: sleep
 quick_answer: On iPhone, the Clock app's timer can stop whatever is playing: tap When Timer Ends, then Stop Playing. Background Sounds has its own timer in iOS 26 and later. On Android, use a sleep timer in the app that's playing. Those stop the sound all at once. For a slow fade to silence instead, use a sleep sounds app whose timer fades out. You can do that in Effugium Aura.
 cta_title: Your night, your ending
 ---

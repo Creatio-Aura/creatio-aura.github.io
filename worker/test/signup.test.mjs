@@ -39,6 +39,8 @@ const vars = {
   LINKS_VIA_SITE: "0",
   // These tests let each tester in by hand; test/auto-approve.test.mjs covers letting them in by themselves.
   AUTO_APPROVE: "none",
+  // Every beta emails the studio here, as before 2026-12-14, so these tests still see each "wants in" note.
+  OWNER_EMAILS_FOR: "effugium,ignis",
 };
 
 before(async () => {

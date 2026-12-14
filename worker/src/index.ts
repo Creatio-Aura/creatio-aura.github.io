@@ -66,6 +66,8 @@ export interface Env {
   SMTP_USER: string;
   /** Where "someone wants in" notes go. */
   OWNER_EMAIL: string;
+  /** Betas whose sign-ups email the owner (a comma list); the rest show only in the morning report. */
+  OWNER_EMAILS_FOR?: string;
   /** Where the daily report goes; the owner's email if not set. */
   REPORT_EMAIL?: string;
   /** Where feedback from the app goes; the owner's email if not set. */
@@ -130,6 +132,11 @@ function cors(origin: string | null): Record<string, string> {
 const redirect = (env: Env, path: string) =>
   Response.redirect(`${env.SITE_URL.replace(/\/$/, "")}${path}`, 303);
 
+// Which betas' sign-ups email Andrew (OWNER_EMAILS_FOR in wrangler.toml; Andrew, 2026-12-14: only Ignis Aura's,
+// since Effugium Aura is in the stores and its beta is over). Unset: every beta, as before.
+const tellsOwner = (env: Env, project: string) =>
+  env.OWNER_EMAILS_FOR === undefined || env.OWNER_EMAILS_FOR.split(",").map((s) => s.trim()).includes(project);
+
 export default {
   // Every morning (wrangler.toml's cron), the studio's report on the beta list, any feedback that
   // couldn't be emailed yet, and notes older than the privacy pages say they're kept deleted.
@@ -139,7 +146,7 @@ export default {
       ctx.waitUntil(drainQueue(env, 5).then(() => undefined));
       return;
     }
-    ctx.waitUntil(dailyReport(env, true).then(() => undefined));
+    ctx.waitUntil(dailyReport(env, true, true).then(() => undefined));
     ctx.waitUntil(sendFeedback(env).then(() => undefined));
     ctx.waitUntil(forgetOldFeedback(env));
   },
@@ -234,8 +241,8 @@ export default {
           return json({ ok: true, play: await playToAdd(env) }, 200, null);
         }
         if (url.pathname === "/admin/report" && request.method === "POST") {
-          const { send } = (await request.json()) as { send?: boolean };
-          return json({ ok: true, ...(await dailyReport(env, send === true)) }, 200, null);
+          const { send, morning } = (await request.json()) as { send?: boolean; morning?: boolean };
+          return json({ ok: true, ...(await dailyReport(env, send === true, morning === true)) }, 200, null);
         }
       } catch (error) {
         console.error(error);
@@ -399,7 +406,7 @@ async function confirm(env: Env, url: URL) {
       .run();
     const app = BETAS[row.project]!.name;
     const { emailed, queued } = await sendWelcome(env, row);
-    try {
+    if (tellsOwner(env, row.project)) try {
       const welcome = emailed ? "Their welcome email with the links has gone." : queued ? "Their welcome email is in the queue and goes shortly." : "Their welcome email couldn't be sent: send it again with npm run welcome.";
       await sendEmail(env, { to: env.OWNER_EMAIL, ...joinedEmail(app, row.email, row.platforms.split(","), welcome) });
     } catch (error) {
@@ -409,7 +416,7 @@ async function confirm(env: Env, url: URL) {
   }
   // Ask Andrew to let them in. If the email fails, they're confirmed all the same, and the
   // morning report lists them too.
-  try {
+  if (tellsOwner(env, row.project)) try {
     const waiting = await env.DB.prepare(
       "SELECT COUNT(*) AS n FROM signups WHERE confirmed_at IS NOT NULL AND approved_at IS NULL",
     ).first<{ n: number }>();
@@ -487,14 +494,18 @@ const waitingForOk = async (env: Env) =>
  * The daily report: who's waiting to be let in (with the links to decide), and for each beta who's
  * been let in since the last report was sent (or in the last day, before the first), everyone in
  * it, and how many are still to confirm. Sent when asked, and then remembered; otherwise shown.
+ * The morning run (`morning`) sends it only when a beta in OWNER_EMAILS_FOR has news: someone waiting for
+ * Andrew's OK, or someone let in since the last report (Andrew, 2026-12-14). Otherwise nothing goes, and the
+ * next report still covers everything since the last one sent.
  */
-async function dailyReport(env: Env, send: boolean) {
+async function dailyReport(env: Env, send: boolean, morning = false) {
   const last = await env.DB.prepare("SELECT sent_at FROM reports ORDER BY sent_at DESC LIMIT 1").first<{
     sent_at: string;
   }>();
   const since = last?.sent_at ?? new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const now = new Date().toISOString();
   const betas = [];
+  let news = false; // the morning run sends only with some (see above)
   for (const [project, beta] of Object.entries(BETAS)) {
     const testers = [...(await testersIn(env, project))].reverse().map((t) => ({
       name: t.name,
@@ -509,6 +520,7 @@ async function dailyReport(env: Env, send: boolean) {
     )
       .bind(project, now)
       .first<{ n: number }>();
+    if (tellsOwner(env, project) && testers.some((t) => t.isNew)) news = true;
     betas.push({ name: beta.name, platforms: beta.platforms, testers, waitingToConfirm: unconfirmed?.n ?? 0 });
   }
   const waitingForYou = [];
@@ -528,6 +540,8 @@ async function dailyReport(env: Env, send: boolean) {
   }));
   const report = dailyReportEmail(betas, waitingForYou, last ? since : null, lists, await feedbackSince(env, since), await playToAdd(env), await queueStatus(env));
   const to = env.REPORT_EMAIL || env.OWNER_EMAIL;
+  if ((await waitingForOk(env)).some((t) => tellsOwner(env, t.project))) news = true;
+  if (morning && !news) return { sent: false, skipped: "no news for the betas that email Andrew", to, subject: report.subject, preview: report.text };
   if (send) {
     await sendEmail(env, { to, ...report });
     await env.DB.prepare("INSERT INTO reports (sent_at) VALUES (?)").bind(new Date().toISOString()).run();

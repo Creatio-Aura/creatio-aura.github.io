@@ -8,6 +8,7 @@
   const form = document.getElementById("beta-form");
   const done = document.getElementById("beta-done");
   const error = document.getElementById("beta-error");
+  const field = form.email;
   let widget = null;
 
   // Where this visitor came from, as a short code kept with the sign-up (Andrew, 2026-11-07: count it
@@ -47,6 +48,23 @@
   const say = (code) => {
     error.textContent = MESSAGES[code] || "Something went wrong. Try again in a minute.";
     error.hidden = false;
+    markEmail(false);
+  };
+
+  // An email problem is tied to the email box (2026-12-14): screen readers hear that the box is wrong and the
+  // message with it, not only once as the message appears. Both go when the box changes or the message does.
+  const markEmail = (bad) => {
+    if (bad) {
+      field.setAttribute("aria-invalid", "true");
+      field.setAttribute("aria-describedby", error.id);
+    } else {
+      field.removeAttribute("aria-invalid");
+      field.removeAttribute("aria-describedby");
+    }
+  };
+  const hideError = () => {
+    error.hidden = true;
+    markEmail(false);
   };
 
   // An email that looks like a typo ("gmail.con"): offer the likely address, one tap to use it.
@@ -58,7 +76,7 @@
     use.textContent = `Use ${suggestion}`;
     use.addEventListener("click", () => {
       emailField().value = suggestion;
-      error.hidden = true;
+      hideError();
       emailField().focus();
     });
     error.replaceChildren(`Did you mean ${suggestion}? `, use);
@@ -71,7 +89,11 @@
       : /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)
         ? null
         : { error: "bad-email" };
-  const showEmailProblem = (problem) => (problem.error === "email-typo" ? offerFix(problem.suggestion) : say(problem.error));
+  const showEmailProblem = (problem) => {
+    if (problem.error === "email-typo") offerFix(problem.suggestion);
+    else say(problem.error);
+    markEmail(true);
+  };
 
   // The human check, drawn once its script has loaded.
   const drawCheck = () => {
@@ -89,17 +111,18 @@
     const value = emailField().value.trim();
     const issue = value ? emailProblem(value) : null;
     if (issue) showEmailProblem(issue);
-    else if (!error.hidden && error.querySelector(".link-button")) error.hidden = true;
+    else if (!error.hidden && error.querySelector(".link-button")) hideError();
   });
+  emailField().addEventListener("input", () => markEmail(false));
 
   // Ticking a box answers "pick one": the message goes (a typo offer stays).
   form.addEventListener("change", (event) => {
-    if (event.target.name === "platforms" && !error.querySelector(".link-button")) error.hidden = true;
+    if (event.target.name === "platforms" && !error.querySelector(".link-button")) hideError();
   });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    error.hidden = true;
+    hideError();
     // A page whose beta is for one platform only says which in data-platforms (Effugium Aura from launch day:
     // "Android"), and shows no boxes; otherwise the boxes ticked.
     const platforms = root.dataset.platforms

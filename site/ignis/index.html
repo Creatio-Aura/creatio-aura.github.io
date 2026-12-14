@@ -158,7 +158,7 @@
             <label for="website">Website</label>
             <input id="website" name="website" tabindex="-1" autocomplete="off">
           </div>
-          <label class="consent"><input type="checkbox" name="consent" id="consent"> <span>Email me about the Ignis Aura beta. I agree to the <a href="/beta/terms/" target="_blank" rel="noopener">Beta Tester Terms</a> and I've read the <a href="/privacy/" target="_blank" rel="noopener">privacy policy</a>.</span></label>
+          <label class="consent"><input type="checkbox" name="consent" id="consent"> <span>Email me about the Ignis Aura beta. I agree to the <a href="/beta/terms/" target="_blank" rel="noopener" aria-describedby="new-tab">Beta Tester Terms</a> and I've read the <a href="/privacy/" target="_blank" rel="noopener" aria-describedby="new-tab">privacy policy</a>.<span id="new-tab" hidden>Opens in a new tab</span></span></label>
           <div id="turnstile"></div>
           <p class="small">We'll email you a link to confirm, and later your invite. Either can land in your spam or junk folder, so check there too. If you don't confirm within 48 hours, you won't be added.</p>
           <p class="error" id="beta-error" role="alert" hidden></p>

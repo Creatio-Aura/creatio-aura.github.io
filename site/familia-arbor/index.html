@@ -74,14 +74,14 @@
             <label for="website">Website</label>
             <input id="website" name="website" tabindex="-1" autocomplete="off">
           </div>
-          <label class="consent"><input type="checkbox" name="consent" id="consent"> <span>Email me when Familia Arbor Aura is out. I've read the <a href="/privacy/" target="_blank" rel="noopener">privacy policy</a>.</span></label>
+          <label class="consent"><input type="checkbox" name="consent" id="consent"> <span>Email me when Familia Arbor Aura is out. I've read the <a href="/privacy/" target="_blank" rel="noopener" aria-describedby="new-tab">privacy policy</a>.<span id="new-tab" hidden>Opens in a new tab</span></span></label>
           <div id="turnstile"></div>
           <p class="small">We'll email you a link to confirm. It can land in your spam or junk folder, so check there too. If you don't confirm within 48 hours, you won't be added to the list.</p>
           <p class="error" id="waitlist-error" role="alert" hidden></p>
           <button class="button" type="submit">Tell me when it's out</button>
         </form>
 
-        <div class="panel done" id="waitlist-done" role="status" hidden>
+        <div class="panel done" id="waitlist-done" role="status" tabindex="-1" hidden>
           <h3>Check your email</h3>
           <p>We've sent a link to <strong id="waitlist-done-email"></strong>. Open it within 48 hours to confirm: until you do, you're not on the list.</p>
           <p>Can't find it? Check your <strong>spam or junk folder</strong>; it often lands there.</p>

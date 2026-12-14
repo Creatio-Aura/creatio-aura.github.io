@@ -3,7 +3,7 @@
 // for Effugium Aura's store listing, app and website (2026-11-06): say what people can do with it, never
 // what it does for them; no medical claims; no studies cited.
 import { readdirSync } from 'node:fs';
-import { config, POSTS, readPost } from './posts.mjs';
+import { config, imageSize, POSTS, readPost } from './posts.mjs';
 
 const files = process.argv.slice(2).length ? process.argv.slice(2).map((f) => f.split('/').pop()) : readdirSync(POSTS).filter((f) => f.endsWith('.md'));
 
@@ -24,6 +24,10 @@ const BANNED = [
 // Allowed on purpose: the information-only note's own wording.
 const ALLOW = [/not a medical device/i, /isn['’]t medical advice/i, /makes no health claims/i];
 const STUDY_HOSTS = /(doi\.org|pubmed|ncbi\.nlm\.nih\.gov|sciencedirect|springer|wiley\.com|nature\.com\/articles|jamanetwork|thelancet|nih\.gov)/i;
+
+// A tag's attributes: { name: value }, with '' for one that has no value (autoplay, data-lazy).
+const attrsOf = (tag) => Object.fromEntries([...tag.matchAll(/\s([a-z][a-z0-9-]*)(?:\s*=\s*"([^"]*)")?/gi)].map((m) => [m[1].toLowerCase(), m[2] ?? '']));
+const short = (tag) => (tag.length > 90 ? tag.slice(0, 90) + '…' : tag);
 
 let errors = 0;
 let warnings = 0;
@@ -66,6 +70,34 @@ for (const f of files) {
     }
   }
   for (const m of p.body.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)) if (STUDY_HOSTS.test(m[1])) err(f, `links to a study or journal (${m[1]}): we don’t cite research`);
+
+  // The post's HTML as it goes on the page (website audit, 2026-12-14). Tables: no empty header cell (the build
+  // puts a word for screen readers in an empty top-left corner itself). Clips: none plays by itself or loads before
+  // it's about to be seen (lazy-video.js plays them on screen, and never for Reduce Motion). Pictures: alt text, and
+  // a width and height in the picture's own shape, so the page keeps its room before it arrives.
+  for (const m of p.html.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)) {
+    if (!m[1].replace(/<[^>]+>/g, '').replace(/&nbsp;|&#160;/g, '').trim()) err(f, `a table has an empty header cell: put a word in it: ${short(m[0])}`);
+  }
+  for (const m of p.html.matchAll(/<video\b[^>]*>/g)) {
+    const a = attrsOf(m[0]);
+    if ('autoplay' in a) err(f, `a <video> has autoplay: take it out, lazy-video.js plays it once it's on screen: ${short(m[0])}`);
+    if (!('data-lazy' in a) || a.preload !== 'none') err(f, `a <video> needs data-lazy and preload="none", so it loads only when it's about to be seen: ${short(m[0])}`);
+  }
+  for (const m of p.html.matchAll(/<img\b[^>]*>/g)) {
+    const a = attrsOf(m[0]);
+    if (!(a.alt || '').trim()) err(f, `an <img> needs alt text (what it shows, for people who can’t see it): ${short(m[0])}`);
+    if (!/^[1-9]\d*$/.test(a.width || '') || !/^[1-9]\d*$/.test(a.height || '')) {
+      err(f, `an <img> needs width and height (the picture's size in pixels): ${short(m[0])}`);
+      continue;
+    }
+    const size = a.src && !/^https?:/.test(a.src) ? imageSize(a.src) : null;
+    if (a.src && !/^https?:/.test(a.src) && !size) err(f, `can't read the picture ${a.src} (is it in site/?)`);
+    else if (size && Math.abs(size.width / size.height - a.width / a.height) > 0.01 * (size.width / size.height)) {
+      err(f, `an <img>'s width and height (${a.width} x ${a.height}) aren't the shape of ${a.src} (${size.width} x ${size.height})`);
+    }
+  }
+  // The post's own picture (image:) gets its width and height from the file when the site is built.
+  if (p.image && !/^https?:/.test(p.image) && !imageSize(p.image)) err(f, `can't read the size of image ${p.image} (is it in site/?)`);
 }
 
 console.log(`\n${files.length} post(s) checked: ${errors} error(s), ${warnings} warning(s).`);

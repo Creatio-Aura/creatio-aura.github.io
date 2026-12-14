@@ -49,6 +49,9 @@ p { margin: 0; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; position: relative; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 12px; z-index: 10; background: var(--card); padding: 8px 12px; border-radius: 8px; }
+/* Words only screen readers hear (a table's empty corner, "opens in a new tab"): out of sight and out of the
+   layout, but still read. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
 /* Stars: fixed in place, each glittering at its own pace. */
 .sky { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -267,10 +270,15 @@ fieldset legend { margin-bottom: 10px; }
 .post-body p, .post-body li { color: var(--text-soft); }
 .post-body strong { color: var(--text); }
 .post-body ul, .post-body ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
+/* Each table is in a box of its own (tools/journal/posts.mjs): a table wider than the screen scrolls sideways inside
+   it, by touch or, once the box has focus, by keyboard, and the page itself never does. */
+.table-wrap { overflow-x: auto; }
 .post-body table { width: 100%; border-collapse: collapse; font-size: 16px; }
 .post-body th, .post-body td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .post-body th { background: var(--sky-raised); color: var(--text); }
 .post-body td { color: var(--text-soft); }
+/* A row's first cell heads its row for screen readers (posts.mjs), and looks like the cells beside it. */
+.post-body tbody th { background: none; color: var(--text-soft); font-weight: inherit; }
 .post-body blockquote { margin: 0; padding: 14px 20px; border-radius: 14px; background: var(--sky-raised); color: var(--text-soft); }
 .post-cta { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding: 28px; border-radius: 22px; background: var(--card); border: 2px solid var(--card-line); margin-top: 30px; }
 .post-cta h2 { font-size: 26px; color: var(--effugium); }

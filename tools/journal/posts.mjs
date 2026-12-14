@@ -58,15 +58,62 @@ function faqOf(tokens) {
   return out.filter((x) => x.a);
 }
 
-// Markdown to HTML, with an id on each h2 and h3 so sections can be linked.
+// Markdown to HTML, with an id on each h2 and h3 so sections can be linked, and the tables made readable anywhere.
 function render(md) {
   const html = marked.parse(md, { gfm: true });
   const used = new Set();
-  return html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, n, inner) => {
+  const withIds = html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, n, inner) => {
     let id = slugify(inner) || 'section';
     while (used.has(id)) id += '-2';
     used.add(id);
     return `<h${n} id="${id}">${inner}</h${n}>`;
+  });
+  return tables(withIds);
+}
+
+// A heading's or caption's words, without tags or character references.
+const textOf = (html) =>
+  html
+    .replace(/<[^>]+>/g, '')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+// The word screen readers hear for a table's empty top-left corner (nothing shows there). The corner heads the
+// first column, the things being compared row by row, so this reads "Compared: Good for", "Compared: Watch for".
+export const TABLE_CORNER = 'Compared';
+
+// Every table in a post (website audit, 2026-12-14): in a box of its own that scrolls sideways when the table is
+// wider than the screen, so the page itself never does. The box takes keyboard focus, so the arrow keys can scroll
+// it, and screen readers name it after the table's caption or the heading above it ("(2)" on a second table under
+// the same heading). Header cells say they head their column, the first cell of each row heads its row (styles.css
+// keeps its look), and an empty top-left corner gets a word only screen readers hear.
+function tables(html) {
+  let heading = '';
+  const seen = new Map();
+  return html.replace(/<h[23] id="[^"]*">([\s\S]*?)<\/h[23]>|<table(\s[^>]*)?>([\s\S]*?)<\/table>/g, (all, h, attrs = '', inner) => {
+    if (h !== undefined) {
+      heading = textOf(h);
+      return all;
+    }
+    const caption = inner.match(/<caption[^>]*>([\s\S]*?)<\/caption>/);
+    let name = (caption && textOf(caption[1])) || heading || 'Table';
+    const n = (seen.get(name) || 0) + 1;
+    seen.set(name, n);
+    if (n > 1) name += ` (${n})`;
+    const cells = inner
+      .replace(/<thead>([\s\S]*?)<\/thead>/, (head) =>
+        head
+          .replace(/^(<thead>\s*<tr>\s*<th(?:\s[^>]*)?>)\s*(<\/th>)/, `$1<span class="visually-hidden">${TABLE_CORNER}</span>$2`)
+          .replace(/<th(?=[\s>])(?![^>]*\sscope=)/g, '<th scope="col"')
+      )
+      .replace(/<tbody>([\s\S]*?)<\/tbody>/, (body) => body.replace(/(<tr>\s*)<td(\s[^>]*)?>([\s\S]*?)<\/td>/g, (_, tr, a = '', cell) => `${tr}<th scope="row"${a}>${cell}</th>`));
+    return `<div class="table-wrap" tabindex="0" role="region" aria-label="${esc(name)}"><table${attrs}>${cells}</table></div>`;
   });
 }
 

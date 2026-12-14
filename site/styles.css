@@ -8,6 +8,16 @@
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/nunito-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/nunito-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
+/* Until Fraunces arrives, headings show in Georgia sized to take Fraunces' room, so they wrap the same way and
+   nothing jumps when it swaps in (2026-12-14: the home heading went from 4 lines to 3 on a phone, moving everything
+   below it). Measured over the site's headings: Fraunces at weight 600 and 42 px, the home heading on a phone, is 91%
+   as wide as Georgia Bold; at weight 650 to 700 (the project names, the brand) it is 93%. The ascent and descent are
+   Fraunces' own (0.978 and 0.255 of the size), divided by the size-adjust, which browsers apply to them too. Where
+   Georgia isn't installed (Android), its own serif stands in, as before. Nothing on the site sets the serif under
+   weight 600; the regular face is there in case something does. */
+@font-face { font-family: 'Fraunces fallback'; font-style: normal; font-weight: 100 500; src: local('Georgia'); size-adjust: 104%; ascent-override: 94.04%; descent-override: 24.52%; line-gap-override: 0%; }
+@font-face { font-family: 'Fraunces fallback'; font-style: normal; font-weight: 600 649; src: local('Georgia Bold'), local('Georgia-Bold'); size-adjust: 91%; ascent-override: 107.47%; descent-override: 28.02%; line-gap-override: 0%; }
+@font-face { font-family: 'Fraunces fallback'; font-style: normal; font-weight: 650 900; src: local('Georgia Bold'), local('Georgia-Bold'); size-adjust: 93%; ascent-override: 105.16%; descent-override: 27.42%; line-gap-override: 0%; }
 
 :root {
   --sky: #120f1f;
@@ -25,7 +35,7 @@
   --familia: #b3d98c;
   --ink-on-ember: #1d0f05;
   --error: #ff9b8a;
-  --serif: "Fraunces", Georgia, serif;
+  --serif: "Fraunces", "Fraunces fallback", Georgia, serif;
   --sans: "Nunito", system-ui, sans-serif;
 }
 

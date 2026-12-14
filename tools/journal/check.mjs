@@ -53,6 +53,10 @@ for (const f of files) {
   if (p.project && !config.projects[p.project]) err(f, `project must be one of: ${Object.keys(config.projects).join(', ')}`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date)) err(f, 'date must look like 2026-11-07');
   if (p.date !== p.fileDate) warn(f, `the file name says ${p.fileDate} but date says ${p.date}`);
+  // A post's campaign name is web_j_<slug> (or web_n_), and Apple reports one only up to 30 characters, so a new post's
+  // slug is 24 characters at most (website SEO plan, decision D10, Andrew 2026-12-14). Older posts keep theirs; the
+  // build shortens their campaign names instead.
+  if (p.slug && p.fileDate >= '2026-12-14' && p.slug.length > 24) err(f, `the slug "${p.slug}" is ${p.slug.length} characters; new posts keep it to 24 or fewer, so its App Store campaign name fits Apple's 30`);
   if (p.title && p.title.length > 70) warn(f, `title is ${p.title.length} characters; search results cut off around 60`);
   if (p.description && (p.description.length < 70 || p.description.length > 165)) warn(f, `description is ${p.description.length} characters; aim for 120–160`);
   if (p.kind === 'guide' && !p.quick_answer) warn(f, 'a guide should start with a quick_answer');

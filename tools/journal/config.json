@@ -5,8 +5,27 @@
     "jobTitle": "Founder"
   },
   "publisher": {
-    "name": "Creatio Aura Ltd.",
-    "logo": "/apple-touch-icon.png"
+    "name": "Creatio Aura",
+    "legalName": "Creatio Aura Ltd.",
+    "logo": "/apple-touch-icon.png",
+    "note": "The same studio as the home page's Organization (its @id is https://creatio-aura.com/#organization): every Article's publisher, and the author's worksFor, point to it."
+  },
+  "topics": {
+    "record": "Record your own sounds",
+    "machine": "Your own sound machine and loops",
+    "spatial": "3D and spatial sound",
+    "timers": "Timers, fades and cues",
+    "more": "Noise, meditation and more"
+  },
+  "llmsTxt": {
+    "projects": ["effugium"],
+    "pages": [
+      ["Effugium Aura", "/effugium/", "what it is, the tour, Free and Pro, and the store links"],
+      ["Effugium Aura user guide", "/effugium/guide/", "every feature, step by step"],
+      ["Support", "/support/", "help and how to reach us"],
+      ["Effugium Aura privacy", "/privacy/effugium/", "what the app keeps and what it sends"]
+    ],
+    "note": "build.mjs writes /llms.txt from this: the studio line, then for each project listed its about, these pages and every post with its summary."
   },
   "shareImage": {
     "url": "/images/share-creatio-aura.png",
@@ -32,6 +51,33 @@
         "href": "/effugium/#tour"
       },
       "appStore": null,
+      "guide": {
+        "path": "/effugium/guide/",
+        "topics": {
+          "start": "Getting started",
+          "flat": "Placing sounds around you in Flat",
+          "gravity": "Moving sounds in Gravity",
+          "orbits": "Orbits and turning your head",
+          "global": "The all-around Global sound",
+          "sounds": "Adding and mixing sounds",
+          "folders": "Sorting sounds into folders",
+          "recorder": "Recording with the field recorder",
+          "loops": "Making loops in Loop Studio",
+          "share": "Sharing sounds and soundscapes",
+          "stars": "Shooting stars",
+          "kicker": "Timed sounds with the Kicker",
+          "visualize": "Visualize",
+          "beats": "Binaural beats",
+          "sleep": "Setting the sleep timer",
+          "lock": "Playing from the lock screen",
+          "watch": "Playing from Apple Watch",
+          "scapes": "Saving soundscapes",
+          "menu": "The menu and settings",
+          "sideways": "iPad and sideways",
+          "pro": "What's in Free and Pro"
+        },
+        "note": "A post's guide_topic is one of these keys (the guide's own: it opens #<key>). The closing box links to it as \"<label>, step by step, in the Effugium Aura user guide\"."
+      },
       "stores": {
         "appStore": "https://apps.apple.com/app/id6831839400",
         "googlePlay": "https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura",

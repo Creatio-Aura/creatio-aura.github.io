@@ -50,7 +50,8 @@ jobs:
           cache-dependency-path: tools/journal/package-lock.json
       - run: npm ci
       - name: Check the posts' wording and details
-        run: node check.mjs
+        # --diff HEAD~1: also the date rule, on the posts this change touches (on a pull request, HEAD~1 is the base).
+        run: node check.mjs --diff HEAD~1
       - name: Build the site with the Journal
         run: node build.mjs --out "$RUNNER_TEMP/site"
       - name: What Bing would hear about (IndexNow, dry run)

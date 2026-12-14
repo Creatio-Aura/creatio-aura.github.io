@@ -8,7 +8,11 @@ export const ROOT = new URL('../../', import.meta.url).pathname;
 export const POSTS = join(ROOT, 'journal/posts');
 export const config = JSON.parse(readFileSync(new URL('./config.json', import.meta.url), 'utf8'));
 
-const FIELDS = ['title', 'description', 'summary', 'date', 'updated', 'kind', 'project', 'featured', 'draft', 'quick_answer', 'image', 'image_alt', 'image_link', 'image_position', 'cta_title', 'cta_text'];
+const FIELDS = ['title', 'description', 'summary', 'date', 'updated', 'kind', 'project', 'featured', 'draft', 'quick_answer', 'image', 'image_alt', 'image_link', 'image_position', 'cta_title', 'cta_text',
+  // Website SEO plan, Dec 2026: topic (one of config.topics; picks "More from the Journal"), related (post slugs,
+  // comma-separated, shown there first), guide_topic (the user guide topic the closing box links to), share_image and
+  // share_image_alt (the post's own picture for link previews and search: a real photo or app screen, no words on it).
+  'topic', 'related', 'guide_topic', 'share_image', 'share_image_alt'];
 
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const slugify = (s) =>

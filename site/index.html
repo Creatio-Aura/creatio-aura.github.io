@@ -123,41 +123,45 @@
 
     <section class="wrap section" id="projects">
       <h2>What's cooking</h2>
+      <!-- Each card is one link. Its name for screen readers is the project's name alone, and the rest is read after
+           it as its description: those words are aria-hidden in the link and named in its aria-describedby, and the
+           arrow line isn't read at all. Before, a screen reader read everything in the card, arrow and all
+           (2026-12-14). -->
       <div class="cards">
-        <a class="card" href="/effugium/">
+        <a class="card" href="/effugium/" aria-describedby="effugium-card-status effugium-card-about effugium-card-for">
           <div class="card-top">
-            <span class="badge">Out now</span>
+            <span class="badge" id="effugium-card-status" aria-hidden="true">Out now</span>
           </div>
-          <span class="project-name effugium">Effugium Aura</span>
-          <span>The sound machine for your own sounds.</span>
-          <span class="chips"><span>iPhone</span><span>iPad</span><span>Android</span></span>
-          <span style="font-weight: 700; color: var(--amber)">Take a look →</span>
+          <h3 class="project-name effugium">Effugium Aura</h3>
+          <span id="effugium-card-about" aria-hidden="true">The sound machine for your own sounds.</span>
+          <span class="chips" id="effugium-card-for" aria-hidden="true"><span>iPhone</span><span>iPad</span><span>Android</span></span>
+          <span style="font-weight: 700; color: var(--amber)" aria-hidden="true">Take a look →</span>
         </a>
-        <a class="card" href="/ignis/">
+        <a class="card" href="/ignis/" aria-describedby="ignis-card-status ignis-card-about ignis-card-for">
           <div class="card-top">
-            <span class="badge quiet">Testing now</span>
+            <span class="badge quiet" id="ignis-card-status" aria-hidden="true">Testing now</span>
           </div>
-          <span class="project-name with-flame"><img class="flame" src="/ignis/flame.svg" alt="" width="56" height="56">Ignis Aura</span>
-          <span>A fantasy tabletop adventure, with a companion app for the whole table.</span>
-          <span class="chips"><span>iPhone</span><span>Android</span><span>Web</span></span>
-          <span style="font-weight: 700; color: var(--amber)">Take a look →</span>
+          <h3 class="project-name with-flame"><img class="flame" src="/ignis/flame.svg" alt="" width="56" height="56">Ignis Aura</h3>
+          <span id="ignis-card-about" aria-hidden="true">A fantasy tabletop adventure, with a companion app for the whole table.</span>
+          <span class="chips" id="ignis-card-for" aria-hidden="true"><span>iPhone</span><span>Android</span><span>Web</span></span>
+          <span style="font-weight: 700; color: var(--amber)" aria-hidden="true">Take a look →</span>
         </a>
         <!-- Projects in the works show only a name and a hint until they're ready to share; each links to its page and waiting list. -->
-        <a class="card" href="/secessio/">
+        <a class="card" href="/secessio/" aria-describedby="secessio-card-status secessio-card-about">
           <div class="card-top">
-            <span class="badge quiet">In the works</span>
+            <span class="badge quiet" id="secessio-card-status" aria-hidden="true">In the works</span>
           </div>
-          <span class="project-name secessio">Secessio Aura</span>
-          <span>Keep in touch with those closest to you while ditching the surveillance.</span>
-          <span style="font-weight: 700; color: var(--amber)">Hear when it's out →</span>
+          <h3 class="project-name secessio">Secessio Aura</h3>
+          <span id="secessio-card-about" aria-hidden="true">Keep in touch with those closest to you while ditching the surveillance.</span>
+          <span style="font-weight: 700; color: var(--amber)" aria-hidden="true">Hear when it's out →</span>
         </a>
-        <a class="card" href="/familia-arbor/">
+        <a class="card" href="/familia-arbor/" aria-describedby="familia-arbor-card-status familia-arbor-card-about">
           <div class="card-top">
-            <span class="badge quiet">In the works</span>
+            <span class="badge quiet" id="familia-arbor-card-status" aria-hidden="true">In the works</span>
           </div>
-          <span class="project-name familia">Familia Arbor Aura</span>
-          <span>An interactive family tree and scrapbook.</span>
-          <span style="font-weight: 700; color: var(--amber)">Hear when it's out →</span>
+          <h3 class="project-name familia">Familia Arbor Aura</h3>
+          <span id="familia-arbor-card-about" aria-hidden="true">An interactive family tree and scrapbook.</span>
+          <span style="font-weight: 700; color: var(--amber)" aria-hidden="true">Hear when it's out →</span>
         </a>
       </div>
     </section>

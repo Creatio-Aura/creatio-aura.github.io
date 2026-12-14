@@ -117,6 +117,41 @@ function tables(html) {
   });
 }
 
+// A picture's size in pixels, read from the file under site/ (src is its path on the site, like
+// /effugium/media/trim-sheet.jpg): { width, height }, or null if the file isn't there or isn't a JPEG, PNG, GIF or
+// WebP. The build writes it on the post's picture, so the page keeps its room before the picture arrives; check.mjs
+// compares it with what a post's own <img> says.
+export function imageSize(src) {
+  let b;
+  try {
+    b = readFileSync(join(ROOT, 'site', decodeURI(String(src).split(/[?#]/)[0])));
+  } catch {
+    return null;
+  }
+  const size = (width, height) => (width > 0 && height > 0 ? { width, height } : null);
+  if (b.length > 24 && b.readUInt32BE(0) === 0x89504e47) return size(b.readUInt32BE(16), b.readUInt32BE(20)); // PNG
+  if (b.length > 10 && b.toString('latin1', 0, 3) === 'GIF') return size(b.readUInt16LE(6), b.readUInt16LE(8));
+  if (b.length > 30 && b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') {
+    const kind = b.toString('latin1', 12, 16);
+    if (kind === 'VP8X') return size(1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3));
+    if (kind === 'VP8L') { const n = b.readUInt32LE(21); return size(1 + (n & 0x3fff), 1 + ((n >> 14) & 0x3fff)); }
+    if (kind === 'VP8 ') return size(b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff);
+    return null;
+  }
+  if (b.length > 4 && b[0] === 0xff && b[1] === 0xd8) {
+    // JPEG: walk the segments to the frame header (SOF0 to SOF15, less the DHT, JPG and DAC markers).
+    for (let i = 2; i + 9 < b.length; ) {
+      if (b[i] !== 0xff) return null;
+      const marker = b[i + 1];
+      if (marker === 0xff) { i++; continue; }
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return size(b.readUInt16BE(i + 7), b.readUInt16BE(i + 5));
+      if (marker === 0xd8 || (marker >= 0xd0 && marker <= 0xd7) || marker === 0x01) { i += 2; continue; }
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  }
+  return null;
+}
+
 export const sectionOf = (kind) => (kind === 'update' ? 'news' : 'journal');
 
 export function readPost(file) {

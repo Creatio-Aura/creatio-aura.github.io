@@ -165,7 +165,7 @@ a.card:hover { border-color: #5b4d78; color: var(--text); }
 
 /* Forms */
 .panel { display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 22px; background: var(--card); border: 2px solid var(--card-line); }
-.panel h3 { font-size: 24px; }
+.panel h2, .panel h3 { font-size: 24px; }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field label, fieldset legend { font-weight: 700; font-size: 15px; }
 .field input { height: 50px; padding: 0 14px; border-radius: 12px; border: 2px solid #3a2f4a; background: var(--sky); color: var(--text); font-size: 16px; font-family: var(--sans); }
@@ -216,6 +216,12 @@ fieldset legend { margin-bottom: 10px; }
 .video-steps button[aria-current="step"] { background: var(--card); color: var(--text); }
 .video-steps button[aria-current="step"] .n { background: var(--effugium); color: #0f2a26; }
 .video-steps button.done .n { background: rgba(127, 212, 198, 0.18); color: var(--effugium); }
+/* High Contrast (forced colors) drops the current step's background, so it gets an edge in the highlight color
+   instead; the others' edges are the page's own color, so every step keeps its size (2026-12-14). */
+@media (forced-colors: active) {
+  .video-steps button { border: 2px solid Canvas; }
+  .video-steps button[aria-current="step"] { border-color: Highlight; }
+}
 .video-toggle { align-self: flex-start; min-height: 44px; padding: 0 20px; font-size: 15px; }
 
 /* The Journal (tools/journal/build.mjs): up to two featured posts, then a dated list; posts in a reading column */
@@ -241,7 +247,7 @@ fieldset legend { margin-bottom: 10px; }
 .journal-row:last-child { border-bottom: 2px solid var(--line); }
 .journal-row:hover .journal-title { color: var(--amber); }
 .journal-row time { flex: 0 0 64px; font-size: 15px; font-weight: 700; color: var(--text-muted); }
-.journal-row > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.journal-row > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .journal-empty { color: var(--text-soft); }
 .journal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
 .journal-card { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 24px; background: var(--card); border: 2px solid var(--card-line); color: var(--text); text-decoration: none; }
@@ -266,7 +272,7 @@ fieldset legend { margin-bottom: 10px; }
 .quick-answer .quick-cta { font-size: 16px; color: var(--text-soft); }
 .text-link { font-weight: 700; }
 .post-figure { margin: 8px 0 0; }
-.post-figure img { display: block; width: min(240px, 60%); border-radius: 26px; border: 8px solid #0b0910; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+.post-figure img { display: block; width: min(240px, 60%); height: auto; border-radius: 26px; border: 8px solid #0b0910; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
 .post-body { display: flex; flex-direction: column; gap: 14px; }
 /* A row of app screens inside a post: short looping clips (or stills), in the same phone frame as .post-figure,
    recorded on the phone with the status bar cropped off (540 x 1096). With reduced motion, each clip's still shows instead. */
@@ -325,7 +331,10 @@ fieldset legend { margin-bottom: 10px; }
    by the badge itself. The gap is a little over the clear space, and so is the space above and below each row
    (its section's own gap, 18 px or more), and stars.js hides any decorative star that would come into it. The
    corner rounding only shapes the keyboard focus ring. The two pages with badges load this file and stars.js with
-   ?v=<date>: change it there when either file changes, so nobody gets the new pages with the old badge sizes. */
+   ?v=<date>: change it there when either file changes, so nobody gets the new pages with the old badge sizes.
+   The Journal's pages load this file with ?v=<date> too (tools/journal/build.mjs, 2026-12-14: they need its new
+   rules, such as .visually-hidden, the table box and the post picture's height): change it there when they need a
+   new rule. */
 .store-badges { --badge-h: 54px; gap: calc(var(--badge-h) / 4 + 2px); align-items: center; }
 .store-badge { display: block; flex: none; border-radius: calc(var(--badge-h) * 0.22); }
 .store-badge img { display: block; width: auto; object-fit: contain; pointer-events: none; }

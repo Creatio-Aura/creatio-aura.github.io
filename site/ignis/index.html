@@ -58,7 +58,7 @@
     </a>
     <nav class="site-nav" aria-label="Main">
       <a href="/">All projects</a>
-      <a href="#tour-title">Take the tour</a>
+      <a href="#tour">Take the tour</a>
       <a href="#beta">Join the beta</a>
     </nav>
   </header>
@@ -73,8 +73,10 @@
     </section>
 
     <!-- The tour, recorded from the app on the iPhone simulator (2026-11-08). Only Andrew's own writing is on
-         screen; the steps follow the video (video-steps.js). What may be shown: handbook decisions.md. -->
-    <section class="wrap tour" aria-labelledby="tour-title">
+         screen; the steps follow the video (video-steps.js). What may be shown: handbook decisions.md. "Take the tour"
+         links land on #tour, the section itself, so on a phone (the recording above its steps) the recording is what's
+         on screen (2026-12-14; #tour-title still works for older links). -->
+    <section class="wrap tour" id="tour" aria-labelledby="tour-title">
       <div class="phone">
         <video id="tour-video" data-steps="tour-steps" src="/ignis/media/tour.mp4" poster="/ignis/media/tour-poster.jpg" muted loop playsinline preload="metadata" aria-label="Ignis Aura recorded on iPhone: setting up a two-player game, a turn with a dice roll, a rune lock, a riddle and nightfall"></video>
       </div>

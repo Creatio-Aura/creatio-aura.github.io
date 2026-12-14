@@ -8,7 +8,7 @@ project: ignis
 featured: true
 image: /ignis/media/tour-poster.jpg
 image_alt: Ignis Aura's start screen on an iPhone, Adventure Awaits written in embers above New Game
-image_link: /ignis/#tour-title
+image_link: /ignis/#tour
 image_position: center 45%
 ---
 
@@ -16,7 +16,7 @@ Ignis Aura is a fantasy tabletop adventure made to be held, with a companion app
 
 ## Take the tour
 
-We recorded a game straight from the app: gathering round, the Keeper of the Flame, a turn with a dice roll, a rune lock, a riddle and nightfall. [Watch it on the Ignis Aura page](/ignis/#tour-title).
+We recorded a game straight from the app: gathering round, the Keeper of the Flame, a turn with a dice roll, a rune lock, a riddle and nightfall. [Watch it on the Ignis Aura page](/ignis/#tour).
 
 ## What this beta is
 

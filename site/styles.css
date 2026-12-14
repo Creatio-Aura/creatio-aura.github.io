@@ -14,10 +14,11 @@
    as wide as Georgia Bold; at weight 650 to 700 (the project names, the brand) it is 93%. The ascent and descent are
    Fraunces' own (0.978 and 0.255 of the size), divided by the size-adjust, which browsers apply to them too. Where
    Georgia isn't installed (Android), its own serif stands in, as before. Nothing on the site sets the serif under
-   weight 600; the regular face is there in case something does. */
-@font-face { font-family: 'Fraunces fallback'; font-style: normal; font-weight: 100 500; src: local('Georgia'); size-adjust: 104%; ascent-override: 94.04%; descent-override: 24.52%; line-gap-override: 0%; }
-@font-face { font-family: 'Fraunces fallback'; font-style: normal; font-weight: 600 649; src: local('Georgia Bold'), local('Georgia-Bold'); size-adjust: 91%; ascent-override: 107.47%; descent-override: 28.02%; line-gap-override: 0%; }
-@font-face { font-family: 'Fraunces fallback'; font-style: normal; font-weight: 650 900; src: local('Georgia Bold'), local('Georgia-Bold'); size-adjust: 93%; ascent-override: 105.16%; descent-override: 27.42%; line-gap-override: 0%; }
+   weight 600; the regular face is there in case something does. The unicode-range is the two Fraunces files' own:
+   a character Fraunces doesn't have (an Ω, say) skips the resized Georgia and shows in plain Georgia, as before. */
+@font-face { font-family: 'Fraunces fallback'; font-style: normal; font-weight: 100 500; src: local('Georgia'); size-adjust: 104%; ascent-override: 94.04%; descent-override: 24.52%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Fraunces fallback'; font-style: normal; font-weight: 600 649; src: local('Georgia Bold'), local('Georgia-Bold'); size-adjust: 91%; ascent-override: 107.47%; descent-override: 28.02%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Fraunces fallback'; font-style: normal; font-weight: 650 900; src: local('Georgia Bold'), local('Georgia-Bold'); size-adjust: 93%; ascent-override: 105.16%; descent-override: 27.42%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 :root {
   --sky: #120f1f;
@@ -142,11 +143,10 @@ a.card:hover { border-color: #5b4d78; color: var(--text); }
 
 /* The Ignis Aura page */
 /* min(100%, ...) in the grids: a column is never wider than the screen, so a 320 px phone doesn't scroll sideways
-   (2026-12-14). From 348 px up the column is 300 px as before. */
+   (2026-12-14). From 348 px up the column is 300 px as before. Still wider there: "Effugium" at 72 px (305 px), which
+   would need a smaller name under 358 px, a visible change left for Andrew to decide. */
 .project-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 64px; }
-/* Under 358 px wide, a project's name shrinks with the screen so its longest word ("Effugium") still fits;
-   from 358 px up it is 72 px and more, as before. */
-.project-hero h1 { font-size: clamp(min(72px, 23.5vw - 12px), 10vw, 120px); line-height: 0.9; color: var(--amber); }
+.project-hero h1 { font-size: clamp(72px, 10vw, 120px); line-height: 0.9; color: var(--amber); }
 .project-hero p { font-size: 19px; color: var(--text-soft); }
 /* The one-line promise under a project page's name. */
 .project-hero p.tagline { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 34px); line-height: 1.2; font-weight: 600; color: var(--text); }
@@ -296,8 +296,10 @@ fieldset legend { margin-bottom: 10px; }
 .post-body strong { color: var(--text); }
 .post-body ul, .post-body ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
 /* Each table is in a box of its own (tools/journal/posts.mjs): a table wider than the screen scrolls sideways inside
-   it, by touch or, once the box has focus, by keyboard, and the page itself never does. */
-.table-wrap { overflow-x: auto; }
+   it, by touch or, once the box has focus, by keyboard, and the page itself never does. The box reaches into the
+   page's side margins (the 24 px of .wrap), so a table that only ran into them before shows just as it did, and
+   only the part past the screen's edge scrolls. */
+.table-wrap { overflow-x: auto; margin-inline: -24px; padding-inline: 24px; }
 .post-body table { width: 100%; border-collapse: collapse; font-size: 16px; }
 .post-body th, .post-body td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .post-body th { background: var(--sky-raised); color: var(--text); }

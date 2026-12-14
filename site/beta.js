@@ -52,7 +52,7 @@
   };
 
   // An email problem is tied to the email box (2026-12-14): screen readers hear that the box is wrong and the
-  // message with it, not only once as the message appears. Both go when the box changes or the message does.
+  // message with it, not only once as the message appears. Both go when the message does.
   const markEmail = (bad) => {
     if (bad) {
       field.setAttribute("aria-invalid", "true");
@@ -113,7 +113,8 @@
     if (issue) showEmailProblem(issue);
     else if (!error.hidden && error.querySelector(".link-button")) hideError();
   });
-  emailField().addEventListener("input", () => markEmail(false));
+  // Typing in the box takes back "wrong", but the box stays tied to the message for as long as it shows.
+  emailField().addEventListener("input", () => field.removeAttribute("aria-invalid"));
 
   // Ticking a box answers "pick one": the message goes (a typo offer stays).
   form.addEventListener("change", (event) => {

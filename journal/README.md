@@ -21,7 +21,7 @@ project: effugium      # effugium, ignis, or studio for the whole company
 quick_answer: The answer in two or three sentences, for people who only want that. Guides should have one.
 image: /effugium/media/tour-poster.jpg    # optional, a picture from the site
 image_alt: What the picture shows
-image_link: /effugium/#tour-title          # optional
+image_link: /effugium/#tour                # optional
 image_position: center 45%                 # optional: which part of the picture a featured card shows
 featured: true         # optional: pins it to the top of its page, the Journal or News (two at most; the newest two win)
 cta_title: Your fan, anywhere              # optional: the closing box's heading, tied to the topic

@@ -169,8 +169,9 @@
     </section>
 
     <!-- The tour, as the app shows it on first launch. The steps follow the video (video-steps.js);
-         the times are where each step starts in tour.mp4. -->
-    <section class="wrap tour" aria-labelledby="tour-title">
+         the times are where each step starts in tour.mp4. "Take the tour" links land on #tour, the section
+         itself, so on a phone (the recording above its steps) the recording is what's on screen. -->
+    <section class="wrap tour" id="tour" aria-labelledby="tour-title">
       <div class="phone">
         <video id="tour-video" data-steps="tour-steps" src="/effugium/media/tour.mp4" poster="/effugium/media/tour-poster.jpg" muted loop playsinline preload="metadata" aria-label="Effugium Aura's opening tour, recorded from the app: the splash and seven steps"></video>
       </div>

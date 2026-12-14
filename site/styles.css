@@ -265,6 +265,11 @@ fieldset legend { margin-bottom: 10px; }
   .post-shots video { display: none; }
   .post-shots .still { display: block; }
 }
+/* The clips load only through lazy-video.js, so with JavaScript off the stills show instead (2026-12-14). */
+@media (scripting: none) {
+  .post-shots video { display: none; }
+  .post-shots .still { display: block; }
+}
 .post-body h2 { font-size: 30px; margin-top: 26px; text-wrap: balance; }
 .post-body h3 { font-size: 21px; margin-top: 14px; }
 .post-body p, .post-body li { color: var(--text-soft); }

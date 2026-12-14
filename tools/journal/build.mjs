@@ -100,7 +100,9 @@ function page({ title, description, canonical, ogType, jsonld, body, current, im
   <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
-  <script src="/stars.js" defer></script>
+  <script src="/stars.js" defer></script>${/<video\b[^>]*\bdata-lazy/.test(body) ? `
+  <!-- The post's clips load and play only near the screen, and never with Reduce Motion on. -->
+  <script src="/lazy-video.js?v=2026-12-14" defer></script>` : ''}
   <script type="application/ld+json">
 ${JSON.stringify(jsonld, null, 2)}
   </script>

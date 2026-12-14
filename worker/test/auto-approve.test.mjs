@@ -78,14 +78,20 @@ test("an Effugium Aura tester is let in as soon as they confirm, on iPhone or An
     assert.match(confirmed.headers.get("location") ?? "", /\/beta\/joined\/$/);
     const mails = await outbox();
     assert.ok(mails.some((e) => e.to_addr === email && e.subject === "You're in the Effugium Aura beta"), `welcome for ${email}`);
-    const note = mails.find((e) => e.to_addr === "studio@example.com" && e.subject.includes(`: ${email} joined`));
-    assert.ok(note, `studio note for ${email}`);
-    assert.match(note.body, /let in automatically/);
+    // Effugium Aura's beta is over, so its sign-ups no longer email the studio (OWNER_EMAILS_FOR, 2026-12-14).
+    assert.ok(!mails.some((e) => e.to_addr === "studio@example.com" && e.subject.includes(`: ${email} joined`)), `no studio note for ${email}`);
     assert.ok(!mails.some((e) => e.to_addr === "studio@example.com" && e.subject.includes(`: ${email} wants in`)));
   }
   // Android's welcome carries the Google Play steps.
   const droid = (await outbox()).find((e) => e.to_addr === "droid@example.com" && e.subject === "You're in the Effugium Aura beta");
   assert.match(droid.body, /OPEN EVERY LINK BELOW IN CHROME/);
+});
+
+test("the morning report doesn't go when only Effugium Aura has news", async () => {
+  const morning = await (await fetch(`${BASE}/admin/report`, { method: "POST", headers: { Authorization: "Bearer test-admin-key", "Content-Type": "application/json" }, body: JSON.stringify({ send: true, morning: true }) })).json();
+  assert.equal(morning.sent, false);
+  assert.ok(morning.skipped);
+  assert.ok(!(await outbox()).some((e) => e.to_addr === "studio@example.com" && e.subject.startsWith("Creatio Aura betas")));
 });
 
 test("a beta not on the list still waits for Andrew's OK", async () => {
@@ -95,4 +101,10 @@ test("a beta not on the list still waits for Andrew's OK", async () => {
   const mails = await outbox();
   assert.ok(mails.some((e) => e.to_addr === "studio@example.com" && e.subject.includes(": waiting@example.com wants in")));
   assert.ok(!mails.some((e) => e.to_addr === "waiting@example.com" && e.subject.startsWith("You're in")));
+});
+
+test("the morning report goes when an Ignis Aura sign-up waits for Andrew's OK", async () => {
+  const morning = await (await fetch(`${BASE}/admin/report`, { method: "POST", headers: { Authorization: "Bearer test-admin-key", "Content-Type": "application/json" }, body: JSON.stringify({ send: true, morning: true }) })).json();
+  assert.equal(morning.sent, true);
+  assert.ok((await outbox()).some((e) => e.to_addr === "studio@example.com" && e.subject.startsWith("Creatio Aura betas")));
 });

@@ -77,7 +77,7 @@ Effugium Aura records, loops and plays your own sounds in one place. In Free, ev
 4. Under **Blend at the join**, pick **Steady level** for rain, wind and fans, or **Exact match** for steady hums and tones. Then tap **Use this loop**.
 
 <div class="post-shots">
-<figure><video src="/effugium/media/loop-studio.mp4" poster="/effugium/media/loop-studio-poster.jpg" autoplay muted loop playsinline aria-label="Loop Studio: a recording shown as a ring, with a new join found and marked"></video><img class="still" src="/effugium/media/loop-studio-poster.jpg" alt="Loop Studio: a recording shown as a ring, with a new join found and marked" loading="lazy"><figcaption>Loop Studio, part of Pro</figcaption></figure>
+<figure><video src="/effugium/media/loop-studio.mp4" data-poster="/effugium/media/loop-studio-poster.jpg" muted loop playsinline preload="none" data-lazy aria-label="Loop Studio: a recording shown as a ring, with a new join found and marked"></video><img class="still" src="/effugium/media/loop-studio-poster.jpg" alt="Loop Studio: a recording shown as a ring, with a new join found and marked" width="720" height="1566" loading="lazy"><figcaption>Loop Studio, part of Pro</figcaption></figure>
 </div>
 
 Loop Studio also points out sudden sounds, like a bark or a car door, and tells you if one would repeat every time round.

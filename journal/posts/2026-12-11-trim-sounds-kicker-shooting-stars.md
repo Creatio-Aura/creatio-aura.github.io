@@ -32,8 +32,8 @@ Trim works on any sound of your own, whether you recorded it in the app or impor
 Nothing changes until you tap Save, so you can try a few cuts first.
 
 <div class="post-shots">
-<figure><img src="/effugium/media/trim-recorder.jpg" alt="Your sounds in Effugium Aura on an iPhone: four sounds of your own, each with Make seamless, edit, Trim (the scissors) and share buttons" loading="lazy"><figcaption>In Your sounds, Trim is the scissors on each sound of your own</figcaption></figure>
-<figure><img src="/effugium/media/trim-sheet.jpg" alt="Effugium Aura's Trim sheet for a rain recording: the peach handles pulled in, Keeps 1:21 of 2:07, and a two-second close-up of the start" loading="lazy"><figcaption>Drag the peach handles; the close-up fine-tunes the start or the end</figcaption></figure>
+<figure><img src="/effugium/media/trim-recorder.jpg" alt="Your sounds in Effugium Aura on an iPhone: four sounds of your own, each with Make seamless, edit, Trim (the scissors) and share buttons" width="540" height="1096" loading="lazy"><figcaption>In Your sounds, Trim is the scissors on each sound of your own</figcaption></figure>
+<figure><img src="/effugium/media/trim-sheet.jpg" alt="Effugium Aura's Trim sheet for a rain recording: the peach handles pulled in, Keeps 1:21 of 2:07, and a two-second close-up of the start" width="540" height="1096" loading="lazy"><figcaption>Drag the peach handles; the close-up fine-tunes the start or the end</figcaption></figure>
 </div>
 
 In the field recorder, the same handles work on a take before you keep it: after **Stop**, drag them to cut the start and the end, then name it and save it. For what's worth recording and where to put the phone, see [record your fan noise](/journal/record-your-fan-noise/) and [record rain and nature sounds](/journal/record-rain-and-nature-sounds/).
@@ -52,7 +52,7 @@ Before 1.0.2, the Kicker could play just part of its sound, set with − and + b
 You'll find it under the Kicker, in **Timing and volume**, whenever the Kicker plays a sound. It makes it easy to take, say, a single strike from a long recording of a singing bowl, or one chime from a few minutes of wind chimes.
 
 <div class="post-shots">
-<figure><img src="/effugium/media/trim-kicker.jpg" alt="The Kicker's Which part plays in Effugium Aura: a singing bowl's whole sound in a strip with a peach box, the handles on the part, Plays 0:03.9 to 0:16.1, and Hear it now" loading="lazy"><figcaption>The Kicker: Which part plays, in Timing and volume</figcaption></figure>
+<figure><img src="/effugium/media/trim-kicker.jpg" alt="The Kicker's Which part plays in Effugium Aura: a singing bowl's whole sound in a strip with a peach box, the handles on the part, Plays 0:03.9 to 0:16.1, and Hear it now" width="540" height="1096" loading="lazy"><figcaption>The Kicker: Which part plays, in Timing and volume</figcaption></figure>
 </div>
 
 ## Shooting stars with part of a sound
@@ -62,7 +62,7 @@ A shooting star is a sound that passes by now and then, like a far-off train in 
 Now **Which part passes**, under Sound, gives each star the same tool. A star still starts with the whole sound, as it did before. Drag the handles, or the box for a long sound, to send it past with just one ship's horn, one wave on the rocks, or a single call from a recording of birds. A time counts above **Hear it pass** while you listen.
 
 <div class="post-shots">
-<figure><img src="/effugium/media/trim-star.jpg" alt="A shooting star's Which part passes in Effugium Aura: a ship's horn in a strip with a peach box, the handles on the part, Passes 0:04.6 to 0:22.0" loading="lazy"><figcaption>A shooting star: Which part passes, under Sound</figcaption></figure>
+<figure><img src="/effugium/media/trim-star.jpg" alt="A shooting star's Which part passes in Effugium Aura: a ship's horn in a strip with a peach box, the handles on the part, Passes 0:04.6 to 0:22.0" width="540" height="1096" loading="lazy"><figcaption>A shooting star: Which part passes, under Sound</figcaption></figure>
 </div>
 
 ## Trim, the Kicker and stars, together

@@ -8,6 +8,17 @@
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/nunito-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/nunito-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
+/* Until Fraunces arrives, headings show in Georgia sized to take Fraunces' room, so they wrap the same way and
+   nothing jumps when it swaps in (2026-12-14: the home heading went from 4 lines to 3 on a phone, moving everything
+   below it). Measured over the site's headings: Fraunces at weight 600 and 42 px, the home heading on a phone, is 91%
+   as wide as Georgia Bold; at weight 650 to 700 (the project names, the brand) it is 93%. The ascent and descent are
+   Fraunces' own (0.978 and 0.255 of the size), divided by the size-adjust, which browsers apply to them too. Where
+   Georgia isn't installed (Android), its own serif stands in, as before. Nothing on the site sets the serif under
+   weight 600; the regular face is there in case something does. The unicode-range is the two Fraunces files' own:
+   a character Fraunces doesn't have (an Ω, say) skips the resized Georgia and shows in plain Georgia, as before. */
+@font-face { font-family: 'Fraunces fallback'; font-style: normal; font-weight: 100 500; src: local('Georgia'); size-adjust: 104%; ascent-override: 94.04%; descent-override: 24.52%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Fraunces fallback'; font-style: normal; font-weight: 600 649; src: local('Georgia Bold'), local('Georgia-Bold'); size-adjust: 91%; ascent-override: 107.47%; descent-override: 28.02%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Fraunces fallback'; font-style: normal; font-weight: 650 900; src: local('Georgia Bold'), local('Georgia-Bold'); size-adjust: 93%; ascent-override: 105.16%; descent-override: 27.42%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 :root {
   --sky: #120f1f;
@@ -25,7 +36,7 @@
   --familia: #b3d98c;
   --ink-on-ember: #1d0f05;
   --error: #ff9b8a;
-  --serif: "Fraunces", Georgia, serif;
+  --serif: "Fraunces", "Fraunces fallback", Georgia, serif;
   --sans: "Nunito", system-ui, sans-serif;
 }
 
@@ -49,6 +60,9 @@ p { margin: 0; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; position: relative; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 12px; z-index: 10; background: var(--card); padding: 8px 12px; border-radius: 8px; }
+/* Words only screen readers hear (a table's empty corner, "opens in a new tab"): out of sight and out of the
+   layout, but still read. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
 /* Stars: fixed in place, each glittering at its own pace. */
 .sky { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -128,7 +142,10 @@ a.card:hover { border-color: #5b4d78; color: var(--text); }
 .closing p { color: var(--text-soft); max-width: 46ch; }
 
 /* The Ignis Aura page */
-.project-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 64px; }
+/* min(100%, ...) in the grids: a column is never wider than the screen, so a 320 px phone doesn't scroll sideways
+   (2026-12-14). From 348 px up the column is 300 px as before. Still wider there: "Effugium" at 72 px (305 px), which
+   would need a smaller name under 358 px, a visible change left for Andrew to decide. */
+.project-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 64px; }
 .project-hero h1 { font-size: clamp(72px, 10vw, 120px); line-height: 0.9; color: var(--amber); }
 .project-hero p { font-size: 19px; color: var(--text-soft); }
 /* The one-line promise under a project page's name. */
@@ -140,7 +157,7 @@ a.card:hover { border-color: #5b4d78; color: var(--text); }
 .idea .lede { font-size: 20px; color: var(--text-soft); max-width: 760px; margin-bottom: 32px; }
 .idea .beta-note { margin-top: 40px; gap: 8px; }
 .idea .beta-note p { color: var(--text-soft); }
-.beta { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; padding-top: 72px; padding-bottom: 88px; }
+.beta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 48px; padding-top: 72px; padding-bottom: 88px; }
 .beta-intro { display: flex; flex-direction: column; gap: 16px; }
 .beta-intro h2 { font-size: 40px; }
 .beta-intro p { color: var(--text-soft); }
@@ -148,7 +165,7 @@ a.card:hover { border-color: #5b4d78; color: var(--text); }
 
 /* Forms */
 .panel { display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 22px; background: var(--card); border: 2px solid var(--card-line); }
-.panel h3 { font-size: 24px; }
+.panel h2, .panel h3 { font-size: 24px; }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field label, fieldset legend { font-weight: 700; font-size: 15px; }
 .field input { height: 50px; padding: 0 14px; border-radius: 12px; border: 2px solid #3a2f4a; background: var(--sky); color: var(--text); font-size: 16px; font-family: var(--sans); }
@@ -199,6 +216,12 @@ fieldset legend { margin-bottom: 10px; }
 .video-steps button[aria-current="step"] { background: var(--card); color: var(--text); }
 .video-steps button[aria-current="step"] .n { background: var(--effugium); color: #0f2a26; }
 .video-steps button.done .n { background: rgba(127, 212, 198, 0.18); color: var(--effugium); }
+/* High Contrast (forced colors) drops the current step's background, so it gets an edge in the highlight color
+   instead; the others' edges are the page's own color, so every step keeps its size (2026-12-14). */
+@media (forced-colors: active) {
+  .video-steps button { border: 2px solid Canvas; }
+  .video-steps button[aria-current="step"] { border-color: Highlight; }
+}
 .video-toggle { align-self: flex-start; min-height: 44px; padding: 0 20px; font-size: 15px; }
 
 /* The Journal (tools/journal/build.mjs): up to two featured posts, then a dated list; posts in a reading column */
@@ -224,7 +247,7 @@ fieldset legend { margin-bottom: 10px; }
 .journal-row:last-child { border-bottom: 2px solid var(--line); }
 .journal-row:hover .journal-title { color: var(--amber); }
 .journal-row time { flex: 0 0 64px; font-size: 15px; font-weight: 700; color: var(--text-muted); }
-.journal-row > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.journal-row > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .journal-empty { color: var(--text-soft); }
 .journal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
 .journal-card { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 24px; background: var(--card); border: 2px solid var(--card-line); color: var(--text); text-decoration: none; }
@@ -249,7 +272,7 @@ fieldset legend { margin-bottom: 10px; }
 .quick-answer .quick-cta { font-size: 16px; color: var(--text-soft); }
 .text-link { font-weight: 700; }
 .post-figure { margin: 8px 0 0; }
-.post-figure img { display: block; width: min(240px, 60%); border-radius: 26px; border: 8px solid #0b0910; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+.post-figure img { display: block; width: min(240px, 60%); height: auto; border-radius: 26px; border: 8px solid #0b0910; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
 .post-body { display: flex; flex-direction: column; gap: 14px; }
 /* A row of app screens inside a post: short looping clips (or stills), in the same phone frame as .post-figure,
    recorded on the phone with the status bar cropped off (540 x 1096). With reduced motion, each clip's still shows instead. */
@@ -262,15 +285,27 @@ fieldset legend { margin-bottom: 10px; }
   .post-shots video { display: none; }
   .post-shots .still { display: block; }
 }
+/* The clips load only through lazy-video.js, so with JavaScript off the stills show instead (2026-12-14). */
+@media (scripting: none) {
+  .post-shots video { display: none; }
+  .post-shots .still { display: block; }
+}
 .post-body h2 { font-size: 30px; margin-top: 26px; text-wrap: balance; }
 .post-body h3 { font-size: 21px; margin-top: 14px; }
 .post-body p, .post-body li { color: var(--text-soft); }
 .post-body strong { color: var(--text); }
 .post-body ul, .post-body ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
+/* Each table is in a box of its own (tools/journal/posts.mjs): a table wider than the screen scrolls sideways inside
+   it, by touch or, once the box has focus, by keyboard, and the page itself never does. The box reaches into the
+   page's side margins (the 24 px of .wrap), so a table that only ran into them before shows just as it did, and
+   only the part past the screen's edge scrolls. */
+.table-wrap { overflow-x: auto; margin-inline: -24px; padding-inline: 24px; }
 .post-body table { width: 100%; border-collapse: collapse; font-size: 16px; }
 .post-body th, .post-body td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .post-body th { background: var(--sky-raised); color: var(--text); }
 .post-body td { color: var(--text-soft); }
+/* A row's first cell heads its row for screen readers (posts.mjs), and looks like the cells beside it. */
+.post-body tbody th { background: none; color: var(--text-soft); font-weight: inherit; }
 .post-body blockquote { margin: 0; padding: 14px 20px; border-radius: 14px; background: var(--sky-raised); color: var(--text-soft); }
 .post-cta { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding: 28px; border-radius: 22px; background: var(--card); border: 2px solid var(--card-line); margin-top: 30px; }
 .post-cta h2 { font-size: 26px; color: var(--effugium); }
@@ -298,7 +333,10 @@ fieldset legend { margin-bottom: 10px; }
    by the badge itself. The gap is a little over the clear space, and so is the space above and below each row
    (its section's own gap, 18 px or more), and stars.js hides any decorative star that would come into it. The
    corner rounding only shapes the keyboard focus ring. The two pages with badges load this file and stars.js with
-   ?v=<date>: change it there when either file changes, so nobody gets the new pages with the old badge sizes. */
+   ?v=<date>: change it there when either file changes, so nobody gets the new pages with the old badge sizes.
+   The Journal's pages load this file with ?v=<date> too (tools/journal/build.mjs, 2026-12-14: they need its new
+   rules, such as .visually-hidden, the table box and the post picture's height): change it there when they need a
+   new rule. */
 .store-badges { --badge-h: 54px; gap: calc(var(--badge-h) / 4 + 2px); align-items: center; }
 .store-badge { display: block; flex: none; border-radius: calc(var(--badge-h) * 0.22); }
 .store-badge img { display: block; width: auto; object-fit: contain; pointer-events: none; }

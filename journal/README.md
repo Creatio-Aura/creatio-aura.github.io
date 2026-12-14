@@ -21,7 +21,7 @@ project: effugium      # effugium, ignis, or studio for the whole company
 quick_answer: The answer in two or three sentences, for people who only want that. Guides should have one.
 image: /effugium/media/tour-poster.jpg    # optional, a picture from the site
 image_alt: What the picture shows
-image_link: /effugium/#tour-title          # optional
+image_link: /effugium/#tour                # optional
 image_position: center 45%                 # optional: which part of the picture a featured card shows
 featured: true         # optional: pins it to the top of its page, the Journal or News (two at most; the newest two win)
 cta_title: Your fan, anywhere              # optional: the closing box's heading, tied to the topic
@@ -57,6 +57,14 @@ The page adds, by itself: the byline and reading time, the quick-answer box, a c
 ## Wording (checked by `tools/journal/check.mjs`)
 
 Say what people can do with the app, never what it does for them: no "relaxing", no better sleep or focus, no anxiety or stress, no medical words, no studies or "research shows". The check stops a pull request that breaks these; read its message, reword, and push again.
+
+## Tables, clips and pictures in a post (also checked)
+
+Since 14 Dec 2026 (the website audit), the check also stops a pull request for these, so every page works with a screen reader and on a small phone:
+
+- **Tables**: every header cell has a word. A Markdown table's empty top-left corner is fine: the build puts a word there that only screen readers hear, wraps the table in a box that scrolls sideways on a phone, and makes each row's first cell its heading.
+- **Clips** (`<video>`): no `autoplay`. Give each one `muted loop playsinline preload="none" data-lazy`, and its first picture as `data-poster="…"`: the page plays it once it's on screen, and never for people who've turned on Reduce Motion (they see its still instead).
+- **Pictures** (`<img>`): alt text (what it shows), and `width` and `height`, the picture's size in pixels (an app screen is `width="540" height="1096"`), so the page doesn't jump when it arrives. The post's own `image:` gets its size from the file.
 
 ## Run it on your Mac
 

@@ -58,16 +58,98 @@ function faqOf(tokens) {
   return out.filter((x) => x.a);
 }
 
-// Markdown to HTML, with an id on each h2 and h3 so sections can be linked.
+// Markdown to HTML, with an id on each h2 and h3 so sections can be linked, and the tables made readable anywhere.
 function render(md) {
   const html = marked.parse(md, { gfm: true });
   const used = new Set();
-  return html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, n, inner) => {
+  const withIds = html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, n, inner) => {
     let id = slugify(inner) || 'section';
     while (used.has(id)) id += '-2';
     used.add(id);
     return `<h${n} id="${id}">${inner}</h${n}>`;
   });
+  return tables(withIds);
+}
+
+// A heading's or caption's words, without tags or character references.
+const textOf = (html) =>
+  html
+    .replace(/<[^>]+>/g, '')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+// The word screen readers hear for a table's empty top-left corner (nothing shows there). The corner heads the
+// first column, the things being compared row by row, so this reads "Compared: Good for", "Compared: Watch for".
+export const TABLE_CORNER = 'Compared';
+
+// Every table in a post (website audit, 2026-12-14): in a box of its own that scrolls sideways when the table is
+// wider than the screen, so the page itself never does. The box takes keyboard focus, so the arrow keys can scroll
+// it, and screen readers name it after the table's caption or the heading above it ("(2)" on a second table under
+// the same heading). Header cells say they head their column, the first cell of each row heads its row (styles.css
+// keeps its look), and an empty top-left corner gets a word only screen readers hear.
+function tables(html) {
+  let heading = '';
+  const seen = new Map();
+  return html.replace(/<h[23] id="[^"]*">([\s\S]*?)<\/h[23]>|<table(\s[^>]*)?>([\s\S]*?)<\/table>/g, (all, h, attrs = '', inner) => {
+    if (h !== undefined) {
+      heading = textOf(h);
+      return all;
+    }
+    const caption = inner.match(/<caption[^>]*>([\s\S]*?)<\/caption>/);
+    let name = (caption && textOf(caption[1])) || heading || 'Table';
+    const n = (seen.get(name) || 0) + 1;
+    seen.set(name, n);
+    if (n > 1) name += ` (${n})`;
+    const cells = inner
+      .replace(/<thead>([\s\S]*?)<\/thead>/, (head) =>
+        head
+          .replace(/^(<thead>\s*<tr>\s*<th(?:\s[^>]*)?>)\s*(<\/th>)/, `$1<span class="visually-hidden">${TABLE_CORNER}</span>$2`)
+          .replace(/<th(?=[\s>])(?![^>]*\sscope=)/g, '<th scope="col"')
+      )
+      .replace(/<tbody>([\s\S]*?)<\/tbody>/, (body) => body.replace(/(<tr>\s*)<td(\s[^>]*)?>([\s\S]*?)<\/td>/g, (_, tr, a = '', cell) => `${tr}<th scope="row"${a}>${cell}</th>`));
+    return `<div class="table-wrap" tabindex="0" role="region" aria-label="${esc(name)}"><table${attrs}>${cells}</table></div>`;
+  });
+}
+
+// A picture's size in pixels, read from the file under site/ (src is its path on the site, like
+// /effugium/media/trim-sheet.jpg): { width, height }, or null if the file isn't there or isn't a JPEG, PNG, GIF or
+// WebP. The build writes it on the post's picture, so the page keeps its room before the picture arrives; check.mjs
+// compares it with what a post's own <img> says.
+export function imageSize(src) {
+  let b;
+  try {
+    b = readFileSync(join(ROOT, 'site', decodeURI(String(src).split(/[?#]/)[0])));
+  } catch {
+    return null;
+  }
+  const size = (width, height) => (width > 0 && height > 0 ? { width, height } : null);
+  if (b.length > 24 && b.readUInt32BE(0) === 0x89504e47) return size(b.readUInt32BE(16), b.readUInt32BE(20)); // PNG
+  if (b.length > 10 && b.toString('latin1', 0, 3) === 'GIF') return size(b.readUInt16LE(6), b.readUInt16LE(8));
+  if (b.length > 30 && b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') {
+    const kind = b.toString('latin1', 12, 16);
+    if (kind === 'VP8X') return size(1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3));
+    if (kind === 'VP8L') { const n = b.readUInt32LE(21); return size(1 + (n & 0x3fff), 1 + ((n >> 14) & 0x3fff)); }
+    if (kind === 'VP8 ') return size(b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff);
+    return null;
+  }
+  if (b.length > 4 && b[0] === 0xff && b[1] === 0xd8) {
+    // JPEG: walk the segments to the frame header (SOF0 to SOF15, less the DHT, JPG and DAC markers).
+    for (let i = 2; i + 9 < b.length; ) {
+      if (b[i] !== 0xff) return null;
+      const marker = b[i + 1];
+      if (marker === 0xff) { i++; continue; }
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return size(b.readUInt16BE(i + 7), b.readUInt16BE(i + 5));
+      if (marker === 0xd8 || (marker >= 0xd0 && marker <= 0xd7) || marker === 0x01) { i += 2; continue; }
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  }
+  return null;
 }
 
 export const sectionOf = (kind) => (kind === 'update' ? 'news' : 'journal');

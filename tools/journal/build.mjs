@@ -5,7 +5,7 @@
 // day's post is one Markdown file in its pull request; the publish workflow runs this before deploying.
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { allPosts, config, esc, longDate, monthOf, rfc822, ROOT, shortDate } from './posts.mjs';
+import { allPosts, config, esc, imageSize, longDate, monthOf, rfc822, ROOT, shortDate } from './posts.mjs';
 
 const args = process.argv.slice(2);
 const outIdx = args.indexOf('--out');
@@ -99,8 +99,10 @@ function page({ title, description, canonical, ogType, jsonld, body, current, im
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/stars.js" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=2026-12-14">
+  <script src="/stars.js" defer></script>${/<video\b[^>]*\bdata-lazy/.test(body) ? `
+  <!-- The post's clips load and play only near the screen, and never with Reduce Motion on. -->
+  <script src="/lazy-video.js?v=2026-12-14" defer></script>` : ''}
   <script type="application/ld+json">
 ${JSON.stringify(jsonld, null, 2)}
   </script>
@@ -143,14 +145,27 @@ const byline = (p) =>
   (p.updated !== p.date ? ` · Updated <time datetime="${p.updated}">${longDate(p.updated)}</time>` : '') +
   ` · ${p.minutes} min read`;
 
+// The post's picture, with its size from the file (2026-12-14), so the page keeps its room before it arrives.
 function figure(p) {
   if (!p.image) return '';
-  const img = `<img src="${esc(p.image)}" alt="${esc(p.image_alt || '')}" loading="lazy">`;
+  const size = imageSize(p.image);
+  const img = `<img src="${esc(p.image)}" alt="${esc(p.image_alt || '')}"${size ? ` width="${size.width}" height="${size.height}"` : ''} loading="lazy">`;
   return `<figure class="post-figure">${p.image_link ? `<a href="${esc(p.image_link)}">${img}</a>` : img}</figure>`;
 }
 
+// A post's card, row or featured card is one link. Screen readers used to name it by everything in it, in a row:
+// the kind, the project and the minutes before the title (website audit, 2026-12-14). Now its name is the title
+// alone, and the rest is read after it as its description: those words are aria-hidden in the link and named in
+// its aria-describedby. (Not aria-label: a name that leaves out words on show fails axe's
+// label-content-name-mismatch, WCAG 2.5.3.) Each title is a heading, so screen reader users can move from post to
+// post; it looks the same as before. The ids carry where the link is, since one post can be in two places on a page.
+const said = (where, p) => (part) => `${where}-${part}-${p.slug}`;
+const tagOf = (p, id, text) => `<span class="journal-tag ${p.kind} project-${p.project}" id="${id}" aria-hidden="true">${text}</span>`;
+const summaryOf = (p, id) => `<span class="journal-summary" id="${id}" aria-hidden="true">${esc(p.summary)}</span>`;
+
 function card(p, cls = 'journal-card') {
-  return `<a class="${cls}" href="${p.url}"><span class="journal-tag ${p.kind} project-${p.project}">${meta(p)} · ${p.minutes} min</span><span class="journal-title">${esc(p.title)}</span><span class="journal-summary">${esc(p.summary)}</span></a>`;
+  const id = said('card', p);
+  return `<a class="${cls}" href="${p.url}" aria-describedby="${id('tag')} ${id('summary')}">${tagOf(p, id('tag'), `${meta(p)} · ${p.minutes} min`)}<h3 class="journal-title">${esc(p.title)}</h3>${summaryOf(p, id('summary'))}</a>`;
 }
 
 // ---------- one page per post ----------
@@ -160,7 +175,7 @@ for (const p of posts) {
   const S = sec(p);
   const more = posts.filter((x) => x !== p && x.section === p.section).sort((a, b) => (a.project === p.project ? -1 : 0) - (b.project === p.project ? -1 : 0)).slice(0, 3);
   const quick = p.quick_answer
-    ? `<aside class="quick-answer" aria-labelledby="qa"><h2 id="qa">Quick answer</h2><p>${esc(p.quick_answer)}</p>${p.kind === 'guide' && proj.primary ? `<p class="quick-cta">${esc(proj.name)} is ours. ${cta(proj, 'primary', `web_j_${ct}`, 'text-link')}</p>` : ''}</aside>`
+    ? `<section class="quick-answer" aria-labelledby="qa"><h2 id="qa">Quick answer</h2><p>${esc(p.quick_answer)}</p>${p.kind === 'guide' && proj.primary ? `<p class="quick-cta">${esc(proj.name)} is ours. ${cta(proj, 'primary', `web_j_${ct}`, 'text-link')}</p>` : ''}</section>`
     : '';
   // At the end: the store badges with the tour beside them, for an app in the stores; otherwise the project's buttons.
   const endActions = proj.stores
@@ -243,13 +258,21 @@ for (const [key, S] of Object.entries(SECTIONS)) {
       </div>
 ${featured
   .map(
-    (f) => `      <a class="journal-featured" href="${f.url}">${f.image ? `<img src="${esc(f.image)}" alt="${esc(f.image_alt || '')}"${f.image_position ? ` style="object-position: ${esc(f.image_position)}"` : ''}>` : ''}<span class="journal-featured-text"><span class="journal-tag ${f.kind} project-${f.project}">Featured · ${meta(f)}</span><span class="journal-title">${esc(f.title)}</span><span class="journal-summary">${esc(f.summary)}</span><span class="journal-date">${longDate(f.date)} · ${f.minutes} min read · By ${esc(config.author.name)}</span></span></a>`
+    // The featured title is an h2: it comes before the months, straight under the page's h1. Its picture is part of
+    // the link, so it has no words of its own (alt=""); the post's page describes it.
+    (f) => {
+      const id = said('featured', f);
+      return `      <a class="journal-featured" href="${f.url}" aria-describedby="${id('tag')} ${id('summary')} ${id('date')}">${f.image ? `<img src="${esc(f.image)}" alt=""${f.image_position ? ` style="object-position: ${esc(f.image_position)}"` : ''}>` : ''}<div class="journal-featured-text">${tagOf(f, id('tag'), `Featured · ${meta(f)}`)}<h2 class="journal-title">${esc(f.title)}</h2>${summaryOf(f, id('summary'))}<span class="journal-date" id="${id('date')}" aria-hidden="true">${longDate(f.date)} · ${f.minutes} min read · By ${esc(config.author.name)}</span></div></a>`;
+    }
   )
   .join('\n')}
 ${months
   .map(
     (m, i) => `      <section class="journal-month" aria-labelledby="m${i}"><h2 id="m${i}">${m.name}</h2>
-${m.posts.map((p) => `        <a class="journal-row" href="${p.url}"><time datetime="${p.date}">${shortDate(p.date)}</time><span><span class="journal-tag ${p.kind} project-${p.project}">${meta(p)} · ${p.minutes} min</span><span class="journal-title">${esc(p.title)}</span><span class="journal-summary">${esc(p.summary)}</span></span></a>`).join('\n')}
+${m.posts.map((p) => {
+  const id = said('row', p);
+  return `        <a class="journal-row" href="${p.url}" aria-describedby="${id('date')} ${id('tag')} ${id('summary')}"><time id="${id('date')}" datetime="${p.date}" aria-hidden="true">${shortDate(p.date)}</time><div>${tagOf(p, id('tag'), `${meta(p)} · ${p.minutes} min`)}<h3 class="journal-title">${esc(p.title)}</h3>${summaryOf(p, id('summary'))}</div></a>`;
+}).join('\n')}
       </section>`
   )
   .join('\n')}

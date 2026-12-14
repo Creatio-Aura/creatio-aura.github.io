@@ -29,7 +29,7 @@
       },
       "secondary": {
         "label": "Take the tour",
-        "href": "/effugium/#tour-title"
+        "href": "/effugium/#tour"
       },
       "appStore": null,
       "stores": {
@@ -55,7 +55,7 @@
       },
       "secondary": {
         "label": "Take the tour",
-        "href": "/ignis/#tour-title"
+        "href": "/ignis/#tour"
       },
       "appStore": null,
       "note": "Apple, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android and Google Play are trademarks of Google LLC.",

@@ -9,7 +9,7 @@ project: effugium
 featured: true
 image: /effugium/media/tour-poster.jpg
 image_alt: The first step of Effugium Aura's tour on an iPhone, sounds orbiting around you
-image_link: /effugium/#tour-title
+image_link: /effugium/#tour
 ---
 
 **Update, December 7:** Effugium Aura 1.0 is out now: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. The rest of this post is as we wrote it on November 7, while it was in testing, apart from how to join and what came next: testing ended at launch.
@@ -18,7 +18,7 @@ Effugium Aura is an audio player for your own sounds. Friends and family are tes
 
 ## Take the tour
 
-The app opens with a short tour, six steps from bringing in your own sounds to helping them loop more seamlessly. We recorded it straight from the app: [watch it on the Effugium Aura page](/effugium/#tour-title).
+The app opens with a short tour, six steps from bringing in your own sounds to helping them loop more seamlessly. We recorded it straight from the app: [watch it on the Effugium Aura page](/effugium/#tour).
 
 ## What's in this test
 

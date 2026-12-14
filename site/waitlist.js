@@ -7,6 +7,7 @@
   const form = document.getElementById("waitlist-form");
   const done = document.getElementById("waitlist-done");
   const error = document.getElementById("waitlist-error");
+  const field = form.email;
   let widget = null;
 
   const MESSAGES = {
@@ -20,6 +21,23 @@
   const say = (code) => {
     error.textContent = MESSAGES[code] || "Something went wrong. Try again in a minute.";
     error.hidden = false;
+    markEmail(false);
+  };
+
+  // An email problem is tied to the email box (2026-12-14): screen readers hear that the box is wrong and the
+  // message with it, not only once as the message appears. Both go when the message does.
+  const markEmail = (bad) => {
+    if (bad) {
+      field.setAttribute("aria-invalid", "true");
+      field.setAttribute("aria-describedby", error.id);
+    } else {
+      field.removeAttribute("aria-invalid");
+      field.removeAttribute("aria-describedby");
+    }
+  };
+  const hideError = () => {
+    error.hidden = true;
+    markEmail(false);
   };
 
   // An email that looks like a typo ("gmail.con"): offer the likely address, one tap to use it.
@@ -30,7 +48,7 @@
     use.textContent = `Use ${suggestion}`;
     use.addEventListener("click", () => {
       form.email.value = suggestion;
-      error.hidden = true;
+      hideError();
       form.email.focus();
     });
     error.replaceChildren(`Did you mean ${suggestion}? `, use);
@@ -43,7 +61,11 @@
       : /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)
         ? null
         : { error: "bad-email" };
-  const showEmailProblem = (problem) => (problem.error === "email-typo" ? offerFix(problem.suggestion) : say(problem.error));
+  const showEmailProblem = (problem) => {
+    if (problem.error === "email-typo") offerFix(problem.suggestion);
+    else say(problem.error);
+    markEmail(true);
+  };
 
   // The human check, drawn once its script has loaded.
   const drawCheck = () => {
@@ -60,12 +82,14 @@
     const value = form.email.value.trim();
     const issue = value ? emailProblem(value) : null;
     if (issue) showEmailProblem(issue);
-    else if (!error.hidden && error.querySelector(".link-button")) error.hidden = true;
+    else if (!error.hidden && error.querySelector(".link-button")) hideError();
   });
+  // Typing in the box takes back "wrong", but the box stays tied to the message for as long as it shows.
+  form.email.addEventListener("input", () => field.removeAttribute("aria-invalid"));
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    error.hidden = true;
+    hideError();
     const email = form.email.value.trim();
     const issue = emailProblem(email);
     if (issue) return showEmailProblem(issue);
@@ -88,6 +112,8 @@
       document.getElementById("waitlist-done-email").textContent = email;
       form.hidden = true;
       done.hidden = false;
+      // The form had focus, and it's gone: focus goes to "Check your email" (tabindex="-1"), as in beta.js.
+      done.focus();
     } catch {
       say("server");
     } finally {

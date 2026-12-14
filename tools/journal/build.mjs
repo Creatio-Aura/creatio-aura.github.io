@@ -35,7 +35,8 @@ const sec = (p) => SECTIONS[p.section] || SECTIONS.journal;
 // A call to action: today the project's own page, with the spot as ?from= for the beta sign-up there; once the app
 // is in the App Store, the App Store link with a campaign name (ct) for the spot it's in, so App Store Connect shows
 // which post and spot brought a download.
-function cta(proj, which, ct, cls) {
+function cta(proj, which, ctLong, cls) {
+  const ct = shortCampaign(ctLong);
   const app = proj.appStore;
   if (which === 'primary' && app && app.id) {
     const href = `https://apps.apple.com/app/apple-store/id${app.id}?pt=${encodeURIComponent(app.pt || '')}&ct=${ct}&mt=8`;
@@ -403,8 +404,17 @@ const campaignFor = (rel) => {
     : path.startsWith('news/') ? `web_n_${path.slice(5)}`
     : path === 'effugium/testers' ? 'web_testers'
     : `web_${path}`;
-  return name.replace(/[^a-z0-9]+/gi, '_').toLowerCase().slice(0, 40); // Apple allows 40 characters
+  return shortCampaign(name.replace(/[^a-z0-9]+/gi, '_').toLowerCase());
 };
+// Apple reports a web campaign only if its name is 30 characters or fewer (website SEO plan, decision D10, Andrew
+// 2026-12-14: yes). A longer one is cut at its last whole word under 30, so App Store Connect shows readable words.
+function shortCampaign(name) {
+  if (name.length <= 30) return name;
+  const cut = name.slice(0, 31);
+  const end = cut.lastIndexOf('_');
+  return (end > 6 ? cut.slice(0, end) : name.slice(0, 30)).replace(/_+$/, '');
+}
+const campaignsSeen = new Map(); // campaign name -> page, so two pages never share one
 const appStoreRe = STORE.appStoreId ? new RegExp(`href="https://apps\\.apple\\.com/app/id${STORE.appStoreId}"`, 'g') : null;
 const playRe = STORE.playId ? new RegExp(`href="https://play\\.google\\.com/store/apps/details\\?id=${STORE.playId.replace(/\./g, '\\.')}"`, 'g') : null;
 const beacon = CF ? `<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: CF })}'></script>\n` : '';
@@ -413,6 +423,10 @@ for (const rel of readdirSync(OUT, { recursive: true })) {
   const file = join(OUT, rel);
   const html = readFileSync(file, 'utf8');
   const ct = campaignFor(rel);
+  if (/(apps\.apple\.com|play\.google\.com)/.test(html)) {
+    if (campaignsSeen.has(ct)) throw new Error(`${rel} and ${campaignsSeen.get(ct)} would share the campaign name ${ct}: shorten one slug`);
+    campaignsSeen.set(ct, rel);
+  }
   let out = html;
   if (appStoreRe && STORE.appStorePt) {
     out = out.replace(appStoreRe, `href="https://apps.apple.com/app/apple-store/id${STORE.appStoreId}?pt=${encodeURIComponent(STORE.appStorePt)}&amp;ct=${ct}&amp;mt=8"`);

@@ -58,6 +58,10 @@ The page adds, by itself: the byline and reading time, the quick-answer box, a c
 
 Say what people can do with the app, never what it does for them: no "relaxing", no better sleep or focus, no anxiety or stress, no medical words, no studies or "research shows". The check stops a pull request that breaks these; read its message, reword, and push again.
 
+## Short slugs (also checked)
+
+Since 14 Dec 2026, a new post's slug (the part of the file name after the date) is 24 characters or fewer. Its App Store campaign name is `web_j_` plus the slug with underscores, and Apple only reports campaign names up to 30 characters. Older posts keep their slugs; the build cuts their campaign names to 30 at a whole word.
+
 ## Tables, clips and pictures in a post (also checked)
 
 Since 14 Dec 2026 (the website audit), the check also stops a pull request for these, so every page works with a screen reader and on a small phone:

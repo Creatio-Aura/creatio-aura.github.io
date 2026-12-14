@@ -141,8 +141,12 @@ a.card:hover { border-color: #5b4d78; color: var(--text); }
 .closing p { color: var(--text-soft); max-width: 46ch; }
 
 /* The Ignis Aura page */
-.project-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 64px; }
-.project-hero h1 { font-size: clamp(72px, 10vw, 120px); line-height: 0.9; color: var(--amber); }
+/* min(100%, ...) in the grids: a column is never wider than the screen, so a 320 px phone doesn't scroll sideways
+   (2026-12-14). From 348 px up the column is 300 px as before. */
+.project-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 64px; }
+/* Under 358 px wide, a project's name shrinks with the screen so its longest word ("Effugium") still fits;
+   from 358 px up it is 72 px and more, as before. */
+.project-hero h1 { font-size: clamp(min(72px, 23.5vw - 12px), 10vw, 120px); line-height: 0.9; color: var(--amber); }
 .project-hero p { font-size: 19px; color: var(--text-soft); }
 /* The one-line promise under a project page's name. */
 .project-hero p.tagline { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 34px); line-height: 1.2; font-weight: 600; color: var(--text); }
@@ -153,7 +157,7 @@ a.card:hover { border-color: #5b4d78; color: var(--text); }
 .idea .lede { font-size: 20px; color: var(--text-soft); max-width: 760px; margin-bottom: 32px; }
 .idea .beta-note { margin-top: 40px; gap: 8px; }
 .idea .beta-note p { color: var(--text-soft); }
-.beta { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; padding-top: 72px; padding-bottom: 88px; }
+.beta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 48px; padding-top: 72px; padding-bottom: 88px; }
 .beta-intro { display: flex; flex-direction: column; gap: 16px; }
 .beta-intro h2 { font-size: 40px; }
 .beta-intro p { color: var(--text-soft); }

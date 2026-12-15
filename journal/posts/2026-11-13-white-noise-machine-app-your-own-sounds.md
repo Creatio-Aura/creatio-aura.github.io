@@ -6,6 +6,8 @@ date: 2026-11-13
 updated: 2026-12-13
 kind: guide
 project: effugium
+topic: machine
+guide_topic: sounds
 quick_answer: A white noise machine app turns your phone into a sound machine. Pick a steady sound, set the volume, and choose whether it plays all night or stops on a timer. To use a sound you know, like your own fan or the rain outside, record or import it into an app that loops it without a click and keeps playing with the screen off. You can do that in Effugium Aura.
 cta_title: The sound you know, on your phone
 ---

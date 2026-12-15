@@ -6,6 +6,8 @@ date: 2026-11-28
 updated: 2026-12-13
 kind: guide
 project: effugium
+topic: record
+guide_topic: recorder
 quick_answer: Set your phone down near the sound, under cover and out of the wind, and turn off any setting that filters out background sound (on iPhone, choose Wide Spectrum rather than Voice Isolation for Voice Memos). Check the level with a short test, record five to ten minutes of rain, a creek or the sea, and cut out anything that happens only once. You can do this in Effugium Aura, whose field recorder shows the level as you go and can take out the low rumble of wind.
 image: /effugium/media/recorder-record.jpg
 image_alt: Effugium Aura's field recorder on an iPhone, recording, with the meter reading a good level, Wind cut set to Light and a Mark button

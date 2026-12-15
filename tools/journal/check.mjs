@@ -1,11 +1,28 @@
-// Checks every Journal post before it's published: node check.mjs [file ...]
+// Checks every Journal post before it's published: node check.mjs [--diff <base>[..<head>]] [file ...]
+// --diff also runs the date rule on the posts changed since <base> (CI: --diff HEAD~1).
 // Errors stop the pull request; warnings are printed for a person to look at. The wording rules are the ones
 // for Effugium Aura's store listing, app and website (2026-11-06): say what people can do with it, never
 // what it does for them; no medical claims; no studies cited.
+import { execFileSync } from 'node:child_process';
 import { readdirSync } from 'node:fs';
-import { config, imageSize, POSTS, readPost } from './posts.mjs';
+import { config, imageSize, POSTS, readPost, ROOT } from './posts.mjs';
 
-const files = process.argv.slice(2).length ? process.argv.slice(2).map((f) => f.split('/').pop()) : readdirSync(POSTS).filter((f) => f.endsWith('.md'));
+const args = process.argv.slice(2);
+const diffAt = args.indexOf('--diff');
+const diffRange = diffAt >= 0 ? args.splice(diffAt, 2)[1] : null;
+if (diffAt >= 0 && !diffRange) {
+  console.error('Usage: node check.mjs [--diff <base>[..<head>]] [file ...]');
+  process.exit(2);
+}
+const allFiles = readdirSync(POSTS).filter((f) => f.endsWith('.md'));
+const files = args.length ? args.map((f) => f.split('/').pop()) : allFiles;
+// Every post's slug, for related: (a post may pin one that isn't being checked this time).
+const slugs = new Set(allFiles.map((f) => f.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '')));
+// Link words that say nothing about where they go.
+const GENERIC = /^(here|click here|read more|more|learn more|this|this post|this page|link|see more)$/i;
+// Page titles: " · Creatio Aura" is added to each. Posts from NEW_FROM on are warned when the whole title is long.
+const SUFFIX = ' · Creatio Aura';
+const NEW_FROM = '2026-12-15';
 
 // Outcomes and health claims. Each is a pattern and why it's out.
 const BANNED = [
@@ -102,6 +119,54 @@ for (const f of files) {
   }
   // The post's own picture (image:) gets its width and height from the file when the site is built.
   if (p.image && !/^https?:/.test(p.image) && !imageSize(p.image)) err(f, `can't read the size of image ${p.image} (is it in site/?)`);
+
+  // Website SEO plan, Dec 2026: topic, guide link, pinned related posts, the share picture, links in the text, titles.
+  if (p.topic && !config.topics?.[p.topic]) err(f, `topic must be one of: ${Object.keys(config.topics || {}).join(', ')}`);
+  const guide = config.projects[p.project]?.guide;
+  if (p.guide_topic && !guide?.topics?.[p.guide_topic]) err(f, `guide_topic must be one of: ${Object.keys(guide?.topics || {}).join(', ')}`);
+  for (const s of String(p.related || '').split(',').map((s) => s.trim()).filter(Boolean)) if (!slugs.has(s)) err(f, `related: there's no post "${s}"`);
+  if (p.project === 'effugium' && p.kind === 'guide' && !p.topic) warn(f, 'no topic: the posts under it ("More from the Journal") are then picked by words alone');
+  if (p.share_image) {
+    const size = /^https?:/.test(p.share_image) ? null : imageSize(p.share_image);
+    if (!size) err(f, `share_image ${p.share_image} isn't in site/ (or isn't a PNG, JPEG, GIF or WebP)`);
+    else {
+      if (size.width < 1200) err(f, `share_image is ${size.width} wide; Google Discover needs at least 1200`);
+      if (Math.abs(size.width / size.height - 16 / 9) > 0.03) warn(f, `share_image is ${size.width}x${size.height}; 16:9 (for example 1600x900) suits Discover and link previews`);
+    }
+    if (!p.share_image_alt) err(f, 'share_image needs share_image_alt');
+  }
+  const inText = [...p.body.matchAll(/\]\((?:https:\/\/creatio-aura\.com)?\/(journal|news)\/[a-z0-9-]+\/?(#[^)\s]*)?\)/g)].length;
+  if (p.kind === 'guide' && inText < 2) warn(f, `${inText} link(s) in the text to other posts; aim for 2 or more, worded by what the reader gets there`);
+  for (const m of p.body.matchAll(/\[([^\]]+)\]\(/g)) if (GENERIC.test(m[1].trim())) warn(f, `link words "${m[1]}" say nothing about where they go`);
+  const full = (p.title || '') + SUFFIX;
+  if (p.date >= NEW_FROM && p.title && p.title.length <= 70 && full.length > 65) warn(f, `the page title with "${SUFFIX.trim()}" is ${full.length} characters; Google may cut it or drop the site name`);
+}
+
+// The date rule (--diff): Google, 10 Dec 2026: "Avoid changing a page's date unless the content has substantially
+// changed". A post's updated: moving for a change of 3 lines or fewer, with no new ## section or media, is warned; so is
+// a change of 20 lines or more, a new section or new media without updated: moving.
+if (diffRange) {
+  const git = (...a) => execFileSync('git', ['-C', ROOT, ...a], { encoding: 'utf8' });
+  const base = diffRange.split('..')[0];
+  let changedPosts = [];
+  try {
+    changedPosts = git('diff', '--name-only', '--diff-filter=M', diffRange, '--', 'journal/posts').split('\n').filter((f) => f.endsWith('.md'));
+  } catch (e) {
+    warn('--diff', `couldn't compare with ${diffRange} (${e.message.split('\n')[0]}), so the date rule was skipped`);
+  }
+  for (const path of changedPosts) {
+    const f = path.split('/').pop();
+    const lines = git('diff', '--unified=0', diffRange, '--', path).split('\n').filter((l) => /^[-+](?![-+]{2})/.test(l));
+    const moved = lines.some((l) => /^\+updated:/.test(l));
+    const body = lines.filter((l) => !/^[-+]updated:/.test(l));
+    const size = Math.max(body.filter((l) => l[0] === '+').length, body.filter((l) => l[0] === '-').length);
+    const removed = new Set(body.filter((l) => l[0] === '-').map((l) => l.slice(1)));
+    const added = body.filter((l) => l[0] === '+' && !removed.has(l.slice(1))).map((l) => l.slice(1));
+    const section = added.some((l) => /^##\s/.test(l));
+    const media = added.some((l) => /<(img|video)\b|!\[|^image:/.test(l));
+    if (moved && size <= 3 && !section && !media) warn(f, `updated moved for a ${size}-line change since ${base}: keep the old date for small fixes`);
+    if (!moved && (size >= 20 || section || media)) warn(f, `${size} lines${section ? ', a new section' : ''}${media ? ', new media' : ''} since ${base} and updated didn't move: if the content really changed, set updated`);
+  }
 }
 
 console.log(`\n${files.length} post(s) checked: ${errors} error(s), ${warnings} warning(s).`);

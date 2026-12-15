@@ -6,6 +6,8 @@ date: 2026-11-08
 updated: 2026-12-13
 kind: guide
 project: effugium
+topic: record
+guide_topic: loops
 quick_answer: Record two or three minutes of your fan at home, with your phone set down an arm's length away and Do Not Disturb on. Trim the ends and blend the end into the start so the join doesn't click, then play it in an app that repeats it and keeps going with the screen off. Effugium Aura does all of that in one place, on iPhone and Android.
 cta_title: Your fan, anywhere
 ---

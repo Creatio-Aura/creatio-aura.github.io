@@ -6,6 +6,8 @@ date: 2026-12-04
 updated: 2026-12-08
 kind: guide
 project: effugium
+topic: more
+guide_topic: pro
 quick_answer: The most common complaints about sleep sound and white noise apps are sounds or saved mixes moved behind a paywall, free trials that turn into a year's charge, sound that stops in the night, ads that wake people, loops you can hear, and accounts nobody needed. Effugium Aura, out now on iPhone and Android, is built around your own sounds: the sounds that come with it are free, Free keeps as many of your own sounds as you like and plays as long as you like, and there's no account, no ads and no trial to forget.
 cta_title: Your sounds, your way
 ---

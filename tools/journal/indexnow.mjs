@@ -1,5 +1,7 @@
-// Tells Bing (and the other search engines that share IndexNow) about Journal posts a push added or
-// changed, right after the site is published, so they show up there in days rather than weeks.
+// Tells Bing (and the other search engines that share IndexNow) about Journal posts and site pages a push added or
+// changed, right after the site is published, so they show up there in days rather than weeks. Hand-made pages
+// (site/**/index.html) are sent too, never a noindex one (website SEO plan, Dec 2026); commits with [no lastmod] in
+// their message are left out, so a sweep that changes nothing people read isn't sent.
 // Google doesn't use IndexNow; it finds new posts through the sitemap.
 //
 //     node indexnow.mjs <commit before the push> <commit after it>
@@ -31,23 +33,35 @@ if (!before || /^0+$/.test(before)) warn('no earlier commit to compare with, so 
 
 let changed = [];
 try {
-  changed = execFileSync('git', ['-C', root, 'diff', '--name-only', '--diff-filter=AMR', before, after, '--', 'journal/posts'], { encoding: 'utf8' })
+  changed = execFileSync('git', ['-C', root, 'log', '--format=', '--name-only', '--diff-filter=AMR', '--invert-grep', '--fixed-strings', '--grep=[no lastmod]', `${before}..${after}`, '--', 'journal/posts', 'site'], { encoding: 'utf8' })
     .split('\n')
-    .filter((f) => f.endsWith('.md'))
-    .map((f) => basename(f));
+    .filter(Boolean);
 } catch (error) {
   warn(`couldn't compare ${before} with ${after} (${error.message.split('\n')[0]}).`);
 }
+changed = [...new Set(changed)];
 
-// Only posts that are actually published (drafts are left out of the site).
+// Only posts that are actually published (drafts are left out of the site), and the list each is on: the Journal's,
+// News' or both (News since 2026-12-12).
 const published = new Map(allPosts().map((p) => [p.file, p]));
-const urls = changed.filter((f) => published.has(f)).map((f) => site + published.get(f).url);
+const posts = changed.filter((f) => f.startsWith('journal/posts/') && f.endsWith('.md')).map((f) => published.get(basename(f))).filter(Boolean);
+const urls = posts.map((p) => site + p.url);
+for (const path of new Set(posts.map((p) => p.url.split('/')[1]))) urls.push(`${site}/${path}/`);
+// Changed hand-made pages, except the ones search engines are told not to index.
+for (const f of changed.filter((f) => /^site\/(.+\/)?index\.html$/.test(f))) {
+  let html = '';
+  try {
+    html = readFileSync(join(root, f), 'utf8');
+  } catch {
+    continue;
+  }
+  if (/<meta[^>]+name="robots"[^>]+noindex/i.test(html)) continue;
+  urls.push(site + f.slice('site'.length).replace(/index\.html$/, ''));
+}
 if (urls.length === 0) {
-  console.log('IndexNow: no new or changed Journal posts in this push.');
+  console.log('IndexNow: no new or changed pages in this push.');
   process.exit(0);
 }
-// The list each changed post is on: the Journal's, News' or both (News since 2026-12-12).
-for (const path of new Set(changed.filter((f) => published.has(f)).map((f) => published.get(f).url.split('/')[1]))) urls.push(`${site}/${path}/`);
 
 const body = { host: new URL(site).host, key, keyLocation: `${site}/${keyFile}`, urlList: urls };
 if (process.env.DRY_RUN === '1') {

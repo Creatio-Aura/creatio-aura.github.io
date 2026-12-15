@@ -6,6 +6,8 @@ date: 2026-11-20
 updated: 2026-12-13
 kind: guide
 project: effugium
+topic: more
+guide_topic: visualize
 image: /effugium/media/visualize-campfire.jpg
 image_alt: Effugium Aura's Campfire scene, recorded on an iPhone: a fire at night by a river, under the stars
 quick_answer: A music visualizer turns sound into moving pictures that follow it as it plays, such as bars, waves or stars. An animated scene is a place to watch, like a fire at night, while your sounds play over it. Pick a dark, slow one for the evening, turn the brightness down, and use a fade to black so the screen doesn't stay on all night. Effugium Aura has both kinds, with your own sounds.

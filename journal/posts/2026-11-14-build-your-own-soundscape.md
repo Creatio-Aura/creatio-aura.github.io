@@ -6,6 +6,8 @@ date: 2026-11-14
 updated: 2026-12-13
 kind: guide
 project: effugium
+topic: machine
+guide_topic: scapes
 quick_answer: To build your own soundscape, start with one steady sound as a base, add one or two quieter layers on top, and set each one's volume so nothing jumps out. A custom soundscape app that plays your own recordings lets you use the sounds you know, and one that places each sound around you keeps the layers apart. You can do that in Effugium Aura.
 cta_title: Your soundscape, your sounds
 ---

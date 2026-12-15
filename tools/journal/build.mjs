@@ -3,6 +3,7 @@
 // Andrew 2026-12-12), each with its list, one page per post and feed.xml, adds the posts to sitemap.xml, and fills
 // each project page's "From the journal" spot. site/ itself is never changed, so a
 // day's post is one Markdown file in its pull request; the publish workflow runs this before deploying.
+import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { allPosts, config, esc, imageSize, longDate, monthOf, rfc822, ROOT, shortDate } from './posts.mjs';
@@ -32,9 +33,10 @@ const SECTIONS = {
 };
 const sec = (p) => SECTIONS[p.section] || SECTIONS.journal;
 
-// A call to action: today the project's own page, with the spot as ?from= for the beta sign-up there; once the app
-// is in the App Store, the App Store link with a campaign name (ct) for the spot it's in, so App Store Connect shows
-// which post and spot brought a download.
+// A call to action: the project's own page, with the spot as ?from= for the beta sign-up there (not for a project in
+// the stores: nothing on its page reads it, and the extra parameter splits one page into several addresses in
+// reports; website SEO plan, Dec 2026); once the app is in the App Store, the App Store link with a campaign name (ct)
+// for the spot it's in, so App Store Connect shows which post and spot brought a download.
 function cta(proj, which, ctLong, cls) {
   const ct = shortCampaign(ctLong);
   const app = proj.appStore;
@@ -45,9 +47,9 @@ function cta(proj, which, ctLong, cls) {
   const link = proj[which];
   if (!link) return '';
   // On our own pages, the spot goes along as ?from=, so the beta sign-up there records which post and
-  // button brought someone (site/beta.js); no analytics.
+  // button brought someone (site/beta.js); no analytics. A project in the stores has no sign-up, so its links stay plain.
   let href = link.href;
-  if (href.startsWith('/')) {
+  if (href.startsWith('/') && !proj.stores) {
     const [path, hash] = href.split('#');
     href = `${path}${path.includes('?') ? '&' : '?'}from=${ct}${hash ? '#' + hash : ''}`;
   }
@@ -152,13 +154,16 @@ ${body}
 `;
 }
 
-const authorLd = { '@type': 'Person', name: config.author.name, jobTitle: config.author.jobTitle, worksFor: { '@type': 'Organization', name: config.publisher.name, url: SITE + '/' } };
-const publisherLd = { '@type': 'Organization', name: config.publisher.name, url: SITE + '/', logo: { '@type': 'ImageObject', url: abs(config.publisher.logo) } };
+// One studio in the markup (website SEO plan, Dec 2026): every Article's publisher is the home page's Organization, with
+// its @id and its name, and the author works for it. config.author.url, once set, links the byline to an author page.
+const ORG = { '@type': 'Organization', '@id': SITE + '/#organization', name: config.publisher.name, ...(config.publisher.legalName ? { legalName: config.publisher.legalName } : {}), url: SITE + '/', logo: { '@type': 'ImageObject', url: abs(config.publisher.logo) } };
+const authorLd = { '@type': 'Person', name: config.author.name, jobTitle: config.author.jobTitle, ...(config.author.url ? { url: abs(config.author.url) } : {}), worksFor: { '@id': ORG['@id'] } };
+const publisherLd = ORG;
 const crumbs = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(url ? { item: SITE + url } : {}) })) });
 
 const meta = (p) => `${kindName(p)} · ${esc(project(p).name)}`;
 const byline = (p) =>
-  `By ${esc(config.author.name)}, ${esc(config.author.jobTitle)} · <time datetime="${p.date}">${longDate(p.date)}</time>` +
+  `By ${config.author.url ? `<a href="${esc(config.author.url)}">${esc(config.author.name)}</a>` : esc(config.author.name)}, ${esc(config.author.jobTitle)} · <time datetime="${p.date}">${longDate(p.date)}</time>` +
   (p.updated !== p.date ? ` · Updated <time datetime="${p.updated}">${longDate(p.updated)}</time>` : '') +
   ` · ${p.minutes} min read`;
 
@@ -185,12 +190,51 @@ function card(p, cls = 'journal-card') {
   return `<a class="${cls}" href="${p.url}" aria-describedby="${id('tag')} ${id('summary')}">${tagOf(p, id('tag'), `${meta(p)} · ${p.minutes} min`)}<h3 class="journal-title">${esc(p.title)}</h3>${summaryOf(p, id('summary'))}</a>`;
 }
 
+// ---------- "More from the Journal", the post's picture and its user guide link (website SEO plan, Dec 2026) ----------
+// The three posts under a post: the ones it pins (related:) first, then the same topic (config.topics), then the same
+// project, then the most shared words in the title and description. Each pick counts against that post, so the
+// links spread out over every post instead of piling onto the newest.
+const bySlug = new Map(posts.map((x) => [x.slug, x]));
+const STOP = new Set(['your', 'with', 'from', 'that', 'this', 'what', 'when', 'them', 'they', 'into', 'more', 'just', 'like', 'have', 'about', 'sound', 'sounds', 'sleep', 'effugium', 'aura', 'phone', 'own']);
+const WORDS = new Map(posts.map((x) => [x, new Set((`${x.title} ${x.description || ''}`.toLowerCase().match(/[a-z]{4,}/g) || []).filter((w) => !STOP.has(w)))]));
+const shared = (a, b) => [...WORDS.get(a)].filter((w) => WORDS.get(b).has(w)).length;
+const shown = new Map(); // how often each post is already in another post's box
+function relatedTo(p, n = 3) {
+  const pinned = String(p.related || '').split(',').map((s) => bySlug.get(s.trim())).filter((x) => x && x !== p && x.section === p.section);
+  const score = (x) => (p.topic && x.topic === p.topic ? 100 : 0) + (x.project === p.project ? 10 : 0) + shared(p, x) - 2 * (shown.get(x) || 0);
+  const rest = posts.filter((x) => x !== p && x.section === p.section && !pinned.includes(x)).sort((a, b) => score(b) - score(a) || b.date.localeCompare(a.date));
+  const picked = [...pinned, ...rest].slice(0, n);
+  for (const x of picked) shown.set(x, (shown.get(x) || 0) + 1);
+  return picked;
+}
+
+// og:image and the Article image are always the same picture, with its real size: share_image, else the post's
+// image, else its project's card (else the studio's).
+function shareOf(p) {
+  const own = p.share_image ? [p.share_image, p.share_image_alt] : p.image ? [p.image, p.image_alt] : null;
+  if (!own) return config.projects[p.project]?.shareImage || config.shareImage;
+  const size = imageSize(own[0]);
+  if (!size) throw new Error(`${p.file}: ${own[0]} isn't a PNG, JPEG, GIF or WebP in site/`);
+  return { url: own[0], width: size.width, height: size.height, alt: own[1] || p.title };
+}
+
+// One line in the closing box to the post's topic in its project's user guide (guide_topic: a key of
+// config.projects.<project>.guide.topics).
+function guideLink(p, proj) {
+  const g = proj.guide;
+  if (!p.guide_topic || !g) return '';
+  const label = g.topics?.[p.guide_topic];
+  if (!label) throw new Error(`${p.file}: guide_topic "${p.guide_topic}" isn't one of: ${Object.keys(g.topics || {}).join(', ')}`);
+  return `<p class="guide-link"><a href="${esc(g.path)}#${esc(p.guide_topic)}">${esc(label)}, step by step, in the ${esc(proj.name)} user guide</a></p>`;
+}
+
 // ---------- one page per post ----------
 for (const p of posts) {
   const proj = project(p);
   const ct = ctName(p.slug);
   const S = sec(p);
-  const more = posts.filter((x) => x !== p && x.section === p.section).sort((a, b) => (a.project === p.project ? -1 : 0) - (b.project === p.project ? -1 : 0)).slice(0, 3);
+  const more = relatedTo(p);
+  const share = shareOf(p);
   const quick = p.quick_answer
     ? `<section class="quick-answer" aria-labelledby="qa"><h2 id="qa">Quick answer</h2><p>${esc(p.quick_answer)}</p>${p.kind === 'guide' && proj.primary ? `<p class="quick-cta">${esc(proj.name)} is ours. ${cta(proj, 'primary', `web_j_${ct}`, 'text-link')}</p>` : ''}</section>`
     : '';
@@ -198,7 +242,7 @@ for (const p of posts) {
   const endActions = proj.stores
     ? storeBadges(proj, cta(proj, 'secondary', `web_jb2_${ct}`, 'button ghost'))
     : `<div class="actions-left">${cta(proj, 'primary', `web_jb_${ct}`, 'button')}${cta(proj, 'secondary', `web_jb2_${ct}`, 'button ghost')}</div>`;
-  const ctaBlock = `<aside class="post-cta" aria-labelledby="post-cta-title"><h2 id="post-cta-title">${esc(p.cta_title || 'About ' + proj.name)}</h2><p>${esc(p.cta_text || proj.about)}</p>${endActions}${ratingLine(proj)}</aside>`;
+  const ctaBlock = `<aside class="post-cta" aria-labelledby="post-cta-title"><h2 id="post-cta-title">${esc(p.cta_title || 'About ' + proj.name)}</h2><p>${esc(p.cta_text || proj.about)}</p>${guideLink(p, proj)}${endActions}${ratingLine(proj)}</aside>`;
   const body = `    <article class="wrap post">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="${S.path}">${S.name}</a> <span aria-hidden="true">/</span> <a href="${esc(proj.page)}">${esc(proj.name)}</a> <span aria-hidden="true">/</span> ${kindName(p)}</nav>
       <p class="eyebrow project-${p.project}">${meta(p)}</p>
@@ -226,8 +270,8 @@ ${p.html}
         dateModified: p.updated,
         author: authorLd,
         publisher: publisherLd,
-        // The same picture as the post's link preview: its project's own, if it has one.
-        image: abs(p.image || (config.projects[p.project]?.shareImage || config.shareImage).url),
+        // The same picture as the post's link preview (shareOf).
+        image: abs(share.url),
         mainEntityOfPage: SITE + p.url,
         articleSection: kindName(p),
         wordCount: p.words,
@@ -242,7 +286,7 @@ ${p.html}
   };
   const dir = join(OUT, p.section, p.slug);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), page({ title: `${p.title} · Creatio Aura`, description: p.description, canonical: SITE + p.url, ogType: 'article', jsonld: ld, body, current: p.section, image: config.projects[p.project]?.shareImage, appId: appStoreIdOf(proj) }));
+  writeFileSync(join(dir, 'index.html'), page({ title: `${p.title} · Creatio Aura`, description: p.description, canonical: SITE + p.url, ogType: 'article', jsonld: ld, body, current: p.section, image: share, appId: appStoreIdOf(proj) }));
   // News posts were in the Journal until 12 Dec 2026: their old address forwards to the new one.
   if (p.section !== 'journal') {
     const old = join(OUT, 'journal', p.slug);
@@ -358,19 +402,56 @@ for (const [key, pagePath, list] of spots) {
   if (list.length) spotDates[pagePath] = list.map((p) => p.updated).sort().at(-1);
 }
 
+// ---------- llms.txt ----------
+// /llms.txt (website SEO plan, Dec 2026): the studio line, then for each project in config.llmsTxt its about, its
+// main pages and every post with its summary. Google ignores it; other AI tools may read it.
+if (config.llmsTxt) {
+  const L = config.llmsTxt;
+  const item = (name, url, about) => `- [${name}](${SITE}${url})${about ? `: ${about}` : ''}`;
+  const lines = [`# ${config.publisher.name}`, '', `> ${config.projects.studio.about}`, ''];
+  for (const k of L.projects) {
+    const pr = config.projects[k];
+    lines.push(`## ${pr.name}`, '', pr.about, '', ...L.pages.map(([n, u, a]) => item(n, u, a)), '');
+    for (const key of Object.keys(SECTIONS)) {
+      const list = posts.filter((p) => p.section === key && p.project === k);
+      if (list.length) lines.push(`### ${SECTIONS[key].name}`, '', ...list.map((p) => item(p.title, p.url, p.summary)), '');
+    }
+  }
+  writeFileSync(join(OUT, 'llms.txt'), lines.join('\n'));
+}
+
 // ---------- sitemap ----------
-// The Journal's pages go at the end. A page with a spot changes whenever its posts do, so its lastmod moves up to
-// the newest of them, and search engines know to look at it again; its own date in site/sitemap.xml is for
-// changes to the page itself.
+// The Journal's pages go at the end. Each page's lastmod is the latest of (website SEO plan, Dec 2026): its own date
+// in site/sitemap.xml; for a page with a spot, the newest post in it; and the last commit that changed its file. A
+// post's is the latest of its updated: and its file's last commit. Commits with [no lastmod] in their message don't
+// count (for a sweep that changes nothing people read). A shallow clone (CI's checks) uses the written dates only,
+// since every file there would look new. The date on show, and dateModified, stay on updated:.
+const fullHistory = (() => {
+  try {
+    return execFileSync('git', ['-C', ROOT, 'rev-parse', '--is-shallow-repository'], { encoding: 'utf8' }).trim() === 'false';
+  } catch {
+    return false;
+  }
+})();
+const gitDay = (rel) => {
+  if (!fullHistory) return '';
+  try {
+    return execFileSync('git', ['-C', ROOT, 'log', '-1', '--format=%cs', '--invert-grep', '--fixed-strings', '--grep=[no lastmod]', '--', rel], { encoding: 'utf8' }).trim();
+  } catch {
+    return '';
+  }
+};
+const latest = (...days) => days.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '')).sort().at(-1);
 const smPath = join(OUT, 'sitemap.xml');
 if (existsSync(smPath)) {
   const today = new Date().toISOString().slice(0, 10);
   const newestOf = (key) => posts.filter((p) => p.section === key).map((p) => p.updated).sort().at(-1) || today;
-  const urls = [...Object.entries(SECTIONS).map(([key, S]) => `  <url><loc>${SITE}${S.path}</loc><lastmod>${newestOf(key)}</lastmod></url>`), ...posts.map((p) => `  <url><loc>${SITE}${p.url}</loc><lastmod>${p.updated}</lastmod></url>`)];
+  const urls = [...Object.entries(SECTIONS).map(([key, S]) => `  <url><loc>${SITE}${S.path}</loc><lastmod>${newestOf(key)}</lastmod></url>`), ...posts.map((p) => `  <url><loc>${SITE}${p.url}</loc><lastmod>${latest(p.updated, gitDay(`journal/posts/${p.file}`))}</lastmod></url>`)];
   const sm = readFileSync(smPath, 'utf8')
     .replace(/<url><loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod><\/url>/g, (all, loc, mod) => {
-      const d = spotDates[loc.replace(SITE, '')];
-      return d && d > mod ? `<url><loc>${loc}</loc><lastmod>${d}</lastmod></url>` : all;
+      const path = loc.replace(SITE, '');
+      const best = latest(mod, spotDates[path], gitDay(`site${path}index.html`));
+      return best && best !== mod ? `<url><loc>${loc}</loc><lastmod>${best}</lastmod></url>` : all;
     })
     .replace('</urlset>', `  <!-- The Journal and News, added by tools/journal/build.mjs -->\n${urls.join('\n')}\n</urlset>`);
   writeFileSync(smPath, sm);
@@ -428,6 +509,12 @@ for (const rel of readdirSync(OUT, { recursive: true })) {
     campaignsSeen.set(ct, rel);
   }
   let out = html;
+  // Every local picture gets its real width and height (website SEO plan, Dec 2026), so the page keeps its room
+  // before it arrives. CSS sets the size on show; these give the shape.
+  out = out.replace(/<img (?![^>]*\bwidth=)([^>]*?)src="(\/[^"]+\.(?:jpe?g|png|gif|webp))"/g, (m, pre, src) => {
+    const size = imageSize(src);
+    return size ? `<img ${pre}src="${src}" width="${size.width}" height="${size.height}"` : m;
+  });
   if (appStoreRe && STORE.appStorePt) {
     out = out.replace(appStoreRe, `href="https://apps.apple.com/app/apple-store/id${STORE.appStoreId}?pt=${encodeURIComponent(STORE.appStorePt)}&amp;ct=${ct}&amp;mt=8"`);
   }

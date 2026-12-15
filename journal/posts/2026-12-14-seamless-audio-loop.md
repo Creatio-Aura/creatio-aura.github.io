@@ -5,6 +5,8 @@ summary: Why a loop clicks or gaps, how to fix the join by hand in any editor, a
 date: 2026-12-14
 kind: guide
 project: effugium
+topic: machine
+guide_topic: loops
 quick_answer: Trim the silence from both ends, pick a steady stretch of the sound, and blend the end into the start over a second or so, so the loudness doesn't jump where it repeats. Cut where the sound is steady, never in the middle of a gust or a bump, then listen across the join before you keep it. Effugium Aura can find and blend the join for you with Make it seamless and Loop Studio, which are part of Pro.
 image: /effugium/media/loop-studio-poster.jpg
 image_alt: Loop Studio in Effugium Aura, showing a recording as a ring with its new join marked, and the choices Smoothest join, Longer, Longest and The whole sound

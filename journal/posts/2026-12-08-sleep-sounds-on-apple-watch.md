@@ -5,6 +5,8 @@ summary: Play, pause, the volume and a sleep timer from your wrist, without pick
 date: 2026-12-08
 kind: guide
 project: effugium
+topic: timers
+guide_topic: watch
 quick_answer: Your iPhone plays the sound and your Apple Watch controls it. For any app, open Now Playing on the watch to play, pause and turn the Digital Crown for the volume. A sleep sounds app with its own watch app can do more from your wrist, like a sleep timer and a complication on your watch face. Effugium Aura's watch app does both.
 cta_title: Your sounds, from your wrist
 ---

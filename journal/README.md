@@ -18,11 +18,16 @@ summary: A shorter line for the Journal list (defaults to the description).
 date: 2026-11-08
 kind: guide            # guide (the Journal) or update (News)
 project: effugium      # effugium, ignis, or studio for the whole company
+topic: timers          # a guide's topic (config.json "topics"): picks the posts in "More from the Journal"
+guide_topic: sleep     # optional: the user guide topic the closing box links to (config.json projects.<project>.guide.topics)
+related: lucid-dreaming-cues   # optional: post slugs, comma-separated, always shown first in "More from the Journal"
 quick_answer: The answer in two or three sentences, for people who only want that. Guides should have one.
 image: /effugium/media/tour-poster.jpg    # optional, a picture from the site
 image_alt: What the picture shows
 image_link: /effugium/#tour                # optional
 image_position: center 45%                 # optional: which part of the picture a featured card shows
+share_image: /images/share/the-slug.jpg     # optional: the picture for link previews and search, 1200 px wide or more, 16:9, no words on it
+share_image_alt: What it shows             # needed with share_image
 featured: true         # optional: pins it to the top of its page, the Journal or News (two at most; the newest two win)
 cta_title: Your fan, anywhere              # optional: the closing box's heading, tied to the topic
 cta_text: One line on how the app helps with exactly this.
@@ -70,6 +75,16 @@ Since 14 Dec 2026 (the website audit), the check also stops a pull request for t
 - **Clips** (`<video>`): no `autoplay`. Give each one `muted loop playsinline preload="none" data-lazy`, and its first picture as `data-poster="…"`: the page plays it once it's on screen, and never for people who've turned on Reduce Motion (they see its still instead).
 - **Pictures** (`<img>`): alt text (what it shows), and `width` and `height`, the picture's size in pixels (an app screen is `width="540" height="1096"`), so the page doesn't jump when it arrives. The post's own `image:` gets its size from the file.
 
+## Topics, the guide link, the share picture and dates (also checked)
+
+Since Dec 2026 (website SEO plan):
+
+- **"More from the Journal"** shows three posts: the ones in `related:` first, then the same `topic:`, then the same project, then the most shared words. Each pick counts against that post, so the links spread out. The topics are in `config.json` (`topics`); an unknown topic or `related:` slug stops the check.
+- **The guide link**: with `guide_topic:`, the closing box links to that topic in the user guide, for example "Setting the sleep timer, step by step, in the Effugium Aura user guide".
+- **The picture**: link previews (`og:image`) and the Article markup use the same one: `share_image`, else `image`, else the project's card.
+- **Dates**: the date on show stays on `updated:`. Move it only when the content really changed: `node check.mjs --diff HEAD~1` warns when it moved for a change of 3 lines or fewer, or didn't move for 20 lines or more, a new `##` section or new media. The sitemap's dates also follow the last commit that changed each file; put `[no lastmod]` in a commit's message for a sweep that changes nothing people read.
+- The build writes `/llms.txt` from `config.json` (`llmsTxt`).
+
 ## Run it on your Mac
 
 ```sh
@@ -88,7 +103,8 @@ In `tools/journal/config.json`, give the project its `appStore` (`id` and `pt`, 
 ## Bing hears about new posts (IndexNow)
 
 After each publish, `tools/journal/indexnow.mjs` sends the addresses of any post the push added or changed
-(plus `/journal/`) to IndexNow, which Bing and a few other search engines share. Google doesn't use it and
+(plus `/journal/` or `/news/`), and of any hand-made page under `site/` it changed (never a noindex one), to IndexNow.
+Commits with `[no lastmod]` in their message are left out. IndexNow is shared by Bing and a few other search engines. Google doesn't use it and
 finds posts through the sitemap. The key is `site/<key>.txt`: public on purpose, since IndexNow checks the
 site hosts it. A failure only shows a warning on the publish run; it never stops the site going live.
 Try it without sending anything: `DRY_RUN=1 node tools/journal/indexnow.mjs HEAD~1 HEAD`.

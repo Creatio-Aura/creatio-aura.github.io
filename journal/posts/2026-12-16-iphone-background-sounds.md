@@ -27,7 +27,7 @@ What you can do is play your own recording in an app that works the same way: it
 
 Go to **Settings** > **Accessibility** > **Audio & Visual** > **Background Sounds**, then turn on **Background Sounds**. You can also start it from Control Center: touch and hold the Background Sounds button (Apple's help page shows how to add it), then tap a sound.
 
-<figure><img src="/images/journal/iphone-background-sounds-settings.jpg" alt="The Background Sounds screen in iPhone Settings: Sound set to Steam, Steam Volume at 60, Use When Media Is Playing turned on with Volume with Media at 20, Play Sample, Equalizer off, Stop Sounds with a Timer off, and Stop Sounds When Locked" width="540" height="1174" loading="lazy"><figcaption>Background Sounds in Settings, on iOS 27.2</figcaption></figure>
+<figure><img src="/images/journal/iphone-background-sounds-settings.jpg" alt="The Background Sounds screen in iPhone Settings: Sound set to Steam, Steam Volume at 60, Use When Media Is Playing turned on with Volume with Media at 20, Play Sample, Equalizer off, Stop Sounds with a Timer off, and Stop Sounds When Locked" width="540" height="1098" loading="lazy"><figcaption>Background Sounds in Settings, on iOS 27.2</figcaption></figure>
 
 | Setting | What it does |
 |---|---|
@@ -40,7 +40,7 @@ Go to **Settings** > **Accessibility** > **Audio & Visual** > **Background Sound
 
 Two things we noticed. The timer stops the sound all at once, with no fade. And on the sound list, **Edit** let us delete only some of the sounds (Rain, Steam, Bus and Rain On Roof on our iPhone), to free up space; the others can't be removed.
 
-<figure><img src="/images/journal/iphone-background-sounds-timer.jpg" alt="The Stop Sounds with a Timer screen: a Timer switch, the choices At a specific time and After an amount of time, a Stop after setting of 1 minute on hours-and-minutes wheels, and Always use these settings" width="540" height="1174" loading="lazy"><figcaption>Stop Sounds with a Timer: it stops the sound, it doesn't fade it</figcaption></figure>
+<figure><img src="/images/journal/iphone-background-sounds-timer.jpg" alt="The Stop Sounds with a Timer screen: a Timer switch, the choices At a specific time and After an amount of time, a Stop after setting of 1 minute on hours-and-minutes wheels, and Always use these settings" width="540" height="1098" loading="lazy"><figcaption>Stop Sounds with a Timer: it stops the sound, it doesn't fade it</figcaption></figure>
 
 ## The sounds in Background Sounds on iOS 27
 

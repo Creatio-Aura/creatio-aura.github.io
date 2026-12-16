@@ -47,7 +47,7 @@ Use the lowest volume that covers the snoring, not the loudest you can stand. St
 2. **Keep it playing with the screen locked.** Most sleep sound apps do; check yours by locking the phone for a minute before bed.
 3. **Decide how it ends:** all night, or a [timer that fades it out](/journal/sleep-sounds-that-fade-out/). If the snoring goes on all night, all night may suit you better.
 4. **Turn on Do Not Disturb,** so a message doesn't sound or light up the screen in the night.
-5. **No app?** On iPhone, Background Sounds can play steady sounds on their own: Settings > Accessibility > Audio & Visual > Background Sounds.
+5. **No app?** On iPhone, [Background Sounds](/journal/iphone-background-sounds/) can play steady sounds on their own: Settings > Accessibility > Audio & Visual > Background Sounds.
 
 ## How to choose
 

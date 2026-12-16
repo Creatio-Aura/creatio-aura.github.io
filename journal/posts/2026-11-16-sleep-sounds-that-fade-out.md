@@ -28,7 +28,7 @@ Some people like their white noise all night. Others only want it while they fal
 2. **Tap When Timer Ends**, then tap **Stop Playing** at the bottom of the list of sounds.
 3. **Set how long** and start the timer. When it runs out, whatever is playing stops: music, a podcast or a sleep sounds app.
 
-**Using Background Sounds**, Apple's built-in sleep sounds? In iOS 26 and later it has its own timer: in Settings, go to **Accessibility** > **Audio & Visual** > **Background Sounds**, then tap **Stop Sounds with a Timer**.
+**Using Background Sounds**, Apple's built-in sleep sounds? In iOS 26 and later it has its own timer: in Settings, go to **Accessibility** > **Audio & Visual** > **Background Sounds**, then tap **Stop Sounds with a Timer**. It can't play your own recordings, though: see [Can you add your own sounds to iPhone Background Sounds?](/journal/iphone-background-sounds/)
 
 Both end the same way: the sound is there, and then it isn't.
 

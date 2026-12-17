@@ -464,3 +464,6 @@ fieldset legend { margin-bottom: 10px; }
 .eff-page .idea .post-shots figcaption { font-size: 16px; }
 .eff-page .idea .features { text-align: center; max-width: 1100px; margin-left: auto; margin-right: auto; }
 @media (max-width: 560px) { .eff-page .idea .post-shots figure { flex-basis: 44%; } }
+
+/* The Effugium page's link to the comparisons (2026-12-17), under the chips. */
+.eff-page .project-hero .eff-compare-btn { align-self: flex-start; }

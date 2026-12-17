@@ -1,0 +1,428 @@
+{
+ "note": "Every fact about another app is from its own US App Store page, checked on the date given. Andrew 2026-12-17: plain text, no other app's icon, logo, screenshots or colours; prices as large as ours; Lifetime $60 until 31 Jan, then $80.",
+ "ourVersion": "1.0.3",
+ "ourPrice": [
+  [
+   "Free",
+   "$0",
+   [
+    "The 20 sounds that come with it",
+    "Your own sounds, up to 3 minutes each",
+    "Five places, plays as long as you like",
+    "No ads"
+   ]
+  ],
+  [
+   "Pro, monthly",
+   "$8 a month",
+   [
+    "Every place, above and below",
+    "Recordings up to 10 minutes"
+   ]
+  ],
+  [
+   "Pro, Lifetime",
+   "$60 once",
+   [
+    "Launch price until 31 January",
+    "Everything in Pro, yours to keep"
+   ],
+   "$80 from 1 February"
+  ]
+ ],
+ "complaints": [
+  [
+   "Playback stops in the night",
+   "Effugium Aura plays with the screen off, and Free plays as long as you like: no time limit."
+  ],
+  [
+   "A timer that cuts off at once",
+   "Its sleep timer fades the mix out when it ends."
+  ],
+  [
+   "\"It used to be free\"",
+   "The 20 sounds that come with it are free, in Free and in Pro. There's no free trial that turns into a charge."
+  ],
+  [
+   "Ads at night",
+   "There are no ads, in Free or Pro."
+  ]
+ ],
+ "apps": [
+  {
+   "id": "white-noise-lite",
+   "name": "White Noise Lite",
+   "by": "TMSOFT",
+   "rating": "4.8 · 281K ratings",
+   "checked": "17 Dec 2026",
+   "url": "https://apps.apple.com/us/app/white-noise-lite/id292987597",
+   "card": "Both record your own sounds. White Noise Lite layers up to 5 on its Mix Pad and shows ads in its free version; Effugium Aura places yours around you in 3D, with no ads.",
+   "lead": "White Noise Lite comes with fifty sounds, a Mix Pad and a recorder, free with ads. Effugium Aura is built round your own recordings, placed around you in 3D. Here's how they compare, from White Noise Lite's own App Store page.",
+   "rows": [
+    [
+     "Record your own sounds",
+     "In the app",
+     "y",
+     "y",
+     "\"Record your own sounds and loop them seamlessly\""
+    ],
+    [
+     "Bring in sounds you have",
+     "From Files and other apps",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Place sounds around you in 3D",
+     "In front, behind, to the sides, above, below",
+     "y",
+     "p",
+     "Mix Pad sets \"each sound's position\""
+    ],
+    [
+     "Head tracking with AirPods",
+     "Sounds stay put as you turn",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Mix several sounds",
+     "",
+     "y",
+     "y",
+     "\"layer up to 5 sounds\""
+    ],
+    [
+     "Timer that fades out",
+     "",
+     "y",
+     "y",
+     "\"timers that slowly fade sound in and out\""
+    ],
+    [
+     "Works offline",
+     "",
+     "y",
+     "y",
+     "\"no downloading or streaming required\""
+    ],
+    [
+     "Apple Watch app",
+     "",
+     "y",
+     "n",
+     "In its full version, says its listing"
+    ],
+    [
+     "No ads",
+     "",
+     "y",
+     "n",
+     "\"Contains Advertising\""
+    ],
+    [
+     "Not used to track you",
+     "App Store privacy label",
+     "y",
+     "n",
+     "Lists Identifiers used to track you"
+    ]
+   ],
+   "price": [
+    [
+     "Free",
+     "$0",
+     [
+      "Fifty built-in sounds, with ads",
+      "Mix Pad, recorder, timers"
+     ]
+    ],
+    [
+     "Full version",
+     "Price not listed",
+     [
+      "Removes ads, says its listing",
+      "Its page lists no in-app purchase prices"
+     ]
+    ]
+   ],
+   "priceNote": "From its US App Store page, checked 17 Dec 2026: free, contains ads; it mentions a paid full version and a \"Generator\" in-app purchase without prices.",
+   "diff": [
+    [
+     "Where your sounds sit",
+     "White Noise Lite's Mix Pad sets each sound's position, volume, pitch and speed. Its listing doesn't say whether that's left and right or all around you.",
+     "Effugium Aura puts each sound in one of 15 places around you in 3D: in front, behind, to either side, above and below, and Low tones underneath. With AirPods on iPhone, head tracking keeps them where you put them as you turn your head."
+    ],
+    [
+     "The free version and ads",
+     "White Noise Lite is free with ads (\"Contains Advertising\"), and its privacy label lists identifiers used to track you. The paid full version removes the ads.",
+     "Effugium Aura's Free has no ads, plays as long as you like, and its privacy label says it isn't used to track you. Pro adds places and longer recordings; it doesn't remove ads, because there are none."
+    ]
+   ]
+  },
+  {
+   "id": "rain-rain",
+   "name": "Rain Rain Sleep Sounds",
+   "by": "Tim Gostony",
+   "rating": "4.8 · 138K ratings",
+   "checked": "17 Dec 2026",
+   "url": "https://apps.apple.com/us/app/rain-rain-sleep-sounds/id478687481",
+   "card": "A big library of ready-made sounds with a fade-out timer and a banner ad. Effugium Aura is for your own recordings, placed around you, with no ads.",
+   "lead": "Rain Rain is a large library of rain, nature and white noise sounds to mix. Effugium Aura is built for sounds you record or bring in, placed around you in 3D.",
+   "rows": [
+    [
+     "Record your own sounds",
+     "",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Place sounds around you in 3D",
+     "",
+     "y",
+     "n",
+     "Has a sound called \"Rain Rain 3D\""
+    ],
+    [
+     "Mix several sounds",
+     "",
+     "y",
+     "y",
+     "\"Mix and match any combination of sounds\""
+    ],
+    [
+     "Timer that fades out",
+     "",
+     "y",
+     "y",
+     "\"FADE-OUT TIMER\""
+    ],
+    [
+     "Apple Watch app",
+     "",
+     "y",
+     "n",
+     "Not in its compatibility list"
+    ],
+    [
+     "No ads",
+     "",
+     "y",
+     "n",
+     "\"a small image banner ad at the bottom\""
+    ],
+    [
+     "Not used to track you",
+     "App Store privacy label",
+     "y",
+     "n",
+     "Lists Identifiers used to track you"
+    ]
+   ],
+   "price": [
+    [
+     "Free",
+     "$0",
+     [
+      "Free sounds and mixing, with a small banner ad"
+     ]
+    ],
+    [
+     "Premium, monthly",
+     "$9.99 a month",
+     [
+      "More sounds and no ads, with a free trial"
+     ]
+    ],
+    [
+     "Premium, annual",
+     "$29.99 to $35.99 a year",
+     [
+      "Its listing shows both prices"
+     ]
+    ],
+    [
+     "Sound packs",
+     "$4.99 each",
+     [
+      "Weather, Nature, Memories of Home; one sound token $1.99"
+     ]
+    ]
+   ],
+   "priceNote": "In-app purchases on its US App Store page, checked 17 Dec 2026: Premium $3.99, Premium (Annual) $29.99, Premium $5.99, Premium Monthly $9.99, Weather Sounds Pack $4.99, Premium Annual $29.99, Premium (Annual) $35.99, Nature Sounds Pack $4.99, One Sound Token $1.99, Memories of Home $4.99.",
+   "diff": [
+    [
+     "Ready-made sounds, or your own",
+     "Rain Rain gives you its library and lets you mix it and save your favourite mixes.",
+     "Effugium Aura comes with 20 sounds, free in Free and Pro, but it's built for yours: the fan you're used to, the rain on your porch, recorded in the app or brought in."
+    ]
+   ]
+  },
+  {
+   "id": "bettersleep",
+   "name": "BetterSleep",
+   "by": "Ipnos Software",
+   "rating": "4.7 · 391K ratings",
+   "checked": "17 Dec 2026",
+   "url": "https://apps.apple.com/us/app/bettersleep-relax-and-sleep/id314498713",
+   "card": "Sounds, stories and a sleep tracker, by subscription. Its recorder records you while you sleep; Effugium Aura's records sounds for your mix, and Pro can be bought once.",
+   "lead": "BetterSleep does much more than sounds: stories, meditations and a sleep tracker. This page compares only the sounds.",
+   "rows": [
+    [
+     "Record sounds for your mix",
+     "",
+     "y",
+     "n",
+     "Its recorder records \"the sounds you make while you sleep\""
+    ],
+    [
+     "Place sounds around you in 3D",
+     "",
+     "y",
+     "p",
+     "Lists \"3D sounds\" among its sounds"
+    ],
+    [
+     "Mix several sounds",
+     "",
+     "y",
+     "y",
+     "\"Mix white, brown and pink noise\""
+    ],
+    [
+     "Timer that fades out",
+     "",
+     "y",
+     "p",
+     "\"Stop the app after a set amount of time\""
+    ],
+    [
+     "Pay once",
+     "A one-time Lifetime purchase",
+     "y",
+     "n",
+     "Lists auto-renewable subscriptions"
+    ],
+    [
+     "Not used to track you",
+     "App Store privacy label",
+     "y",
+     "n",
+     "Lists Purchases, Identifiers, Usage Data and Other Data"
+    ]
+   ],
+   "price": [
+    [
+     "Free",
+     "$0",
+     [
+      "Free to download, with in-app purchases"
+     ]
+    ],
+    [
+     "Premium",
+     "$11.99 to $99.99",
+     [
+      "Eight Premium prices on its listing; it doesn't say which is monthly or yearly"
+     ]
+    ],
+    [
+     "Premium-Tracker",
+     "$52.99 to $69.99",
+     [
+      "Premium with its sleep tracker"
+     ]
+    ]
+   ],
+   "priceNote": "In-app purchases on its US App Store page, checked 17 Dec 2026: $59.99, $39.99, $69.99 (Tracker), $69.99, $52.99 (Tracker), $99.99, $69.99, $11.99, $39.99, $23.99.",
+   "diff": [
+    [
+     "Recording",
+     "BetterSleep's recorder records the sounds you make while you sleep, for its sleep tracker.",
+     "Effugium Aura's recorder records sounds to play: the rain on your porch, a creek, your fan. Then you trim them, loop them and place them around you."
+    ]
+   ]
+  },
+  {
+   "id": "calm",
+   "name": "Calm",
+   "by": "Calm.com",
+   "rating": "4.8 · 2M ratings",
+   "checked": "17 Dec 2026",
+   "url": "https://apps.apple.com/us/app/calm/id571800810",
+   "card": "Meditation, sleep stories and music, by subscription. Effugium Aura plays your own sounds around you; Calm's listing doesn't mention mixing or recording your own.",
+   "lead": "Calm is mainly guided meditation, sleep stories and music. This page compares only playing sounds at night.",
+   "rows": [
+    [
+     "Record your own sounds",
+     "",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Place sounds around you in 3D",
+     "",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Mix several sounds",
+     "",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Apple Watch app",
+     "",
+     "y",
+     "y",
+     "\"check out our Apple Watch app\""
+    ],
+    [
+     "No ads",
+     "",
+     "y",
+     "y",
+     "\"There are never any ads\""
+    ],
+    [
+     "Not used to track you",
+     "App Store privacy label",
+     "y",
+     "n",
+     "Lists Purchases, Identifiers and Usage Data"
+    ]
+   ],
+   "price": [
+    [
+     "Free",
+     "$0",
+     [
+      "Free to download, with in-app purchases"
+     ]
+    ],
+    [
+     "Calm Premium",
+     "$14.99 to $79.99",
+     [
+      "Ten Premium prices on its listing; it doesn't say which is monthly or yearly"
+     ]
+    ]
+   ],
+   "priceNote": "In-app purchases on its US App Store page, checked 17 Dec 2026: Calm Premium $79.99, $16.99, $69.99, $69.99, $79.99, $14.99, $79.99, $69.99, Calm Subscription $14.99, Calm Premium $16.99.",
+   "diff": [
+    [
+     "What it's for",
+     "Calm is built round guided sessions, stories and music made for it.",
+     "Effugium Aura is built round your own sounds and where they sit around you. Use both if you like: one for a story, one for the rain outside your window."
+    ]
+   ]
+  }
+ ]
+}

@@ -577,8 +577,12 @@ for (const rel of readdirSync(OUT, { recursive: true })) {
   const NAMES = { effugium: 'Effugium Aura', ignis: 'Ignis Aura', secessio: 'Secessio Aura', 'familia-arbor': 'Familia Arbor Aura', guide: 'User guide', testers: 'Testers', journal: 'Journal', news: 'News', privacy: 'Privacy', terms: 'Terms', support: 'Support', beta: 'Beta', waitlist: 'Waiting list', 'ignis-aura-web': 'Ignis Aura on the web', 'sign-in': 'Sign in', compare: 'Compare' };
   const homeHtml = readFileSync(join(OUT, 'index.html'), 'utf8');
   const logo = (homeHtml.match(/<a class="brand" href="\/">\s*(<svg[\s\S]*?<\/svg>)/) || [])[1] || '';
-  const NAV = [['/#projects', 'Projects'], ['/journal/', 'Journal'], ['/news/', 'News'], ['/#about', 'About'], ['/#contact', 'Contact']];
-  const header = (path) => `<header class="ca-head"><div class="ca-head-in"><a class="ca-brand" href="/">${logo}<span>Creatio Aura</span></a><nav class="ca-nav" aria-label="Main">${NAV.map(([u, n]) => `<a href="${u}"${u !== '/' && !u.startsWith('/#') && path.startsWith(u) ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav></div></header>`;
+  // Effugium Aura, its User guide and Compare are always in view (Andrew, 2026-12-17: "I am having trouble finding
+  // things"; the guide had lost its only link when this header replaced the Effugium page's own).
+  const NAV = [['/#projects', 'Projects'], ['/effugium/', 'Effugium Aura'], ['/effugium/guide/', 'User guide'], ['/compare/', 'Compare'], ['/journal/', 'Journal'], ['/news/', 'News'], ['/#about', 'About'], ['/#contact', 'Contact']];
+  // The current section is the longest item the page's path starts with (so the guide marks User guide, not Effugium Aura).
+  const currentOf = (path) => NAV.map(([u]) => u).filter((u) => !u.startsWith('/#') && path.startsWith(u)).sort((a, b) => b.length - a.length)[0];
+  const header = (path) => `<header class="ca-head"><div class="ca-head-in"><a class="ca-brand" href="/">${logo}<span>Creatio Aura</span></a><nav class="ca-nav" aria-label="Main">${NAV.map(([u, n]) => `<a href="${u}"${u === currentOf(path) ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav></div></header>`;
   const titleOf = (html) => esc(((html.match(/<title>([^<]*)<\/title>/) || [])[1] || '').split(' · ')[0].trim());
   const crumbsFor = (path, html) => {
     const segs = path.split('/').filter(Boolean);

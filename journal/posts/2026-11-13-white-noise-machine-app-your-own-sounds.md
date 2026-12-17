@@ -3,6 +3,7 @@ title: "Your own white noise machine: an app for your own sounds"
 description: Turn your phone into a white noise machine that plays the sounds you know, like your own fan or rain, and how it compares with a machine on the nightstand.
 summary: A machine, an app, or your own recordings? How to set up a white noise machine that plays the sounds you're used to.
 date: 2026-11-13
+related: white-noise-for-snoring-partner, sleep-sounds-on-apple-watch
 updated: 2026-12-13
 kind: guide
 project: effugium

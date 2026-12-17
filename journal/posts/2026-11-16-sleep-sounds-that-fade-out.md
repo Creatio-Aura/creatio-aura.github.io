@@ -3,6 +3,7 @@ title: "Sleep sounds that fade out instead of stopping (2026)"
 description: How to make white noise or sleep sounds stop on a timer on iPhone and Android, and how to get a slow fade to silence instead of a sudden stop.
 summary: All night, a timer, or a slow fade: how to make your sleep sounds stop after you fall asleep, on iPhone and Android.
 date: 2026-11-16
+related: sleep-sounds-on-apple-watch, white-noise-for-snoring-partner
 updated: 2026-12-13
 kind: guide
 project: effugium

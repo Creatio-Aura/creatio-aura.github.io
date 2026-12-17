@@ -458,14 +458,28 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
 .pager a:hover { border-color: var(--effugium); }
 .view > .wrap > .note { margin-top: 28px; font-size: 14px; }
 
+
+/* Topics as a menu (Andrew, 2026-12-17: "more of a hamburger menu or clean directory", set apart from the breadcrumbs) */
+.top { border-top: 2px solid var(--line); }
+.top .wrap { flex-direction: row; align-items: center; }
+.topics-menu { width: 100%; }
+.topics-menu summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 99px; background: var(--card); border: 2px solid var(--card-line); font-weight: 700; font-size: 17px; }
+.topics-menu summary::-webkit-details-marker { display: none; }
+.topics-menu summary:hover, .topics-menu[open] summary { border-color: var(--effugium); }
+.topics-now:not(:empty)::before { content: "·"; margin-right: 8px; color: var(--text-muted, #b9a8d6); }
+.topics-now { color: var(--effugium); }
+.top .topics-menu nav { display: none; }
+.top .topics-menu[open] nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 14px 0 4px; padding: 0; overflow: visible; mask-image: none; -webkit-mask-image: none; }
+.top .topics-menu[open] nav a { text-align: left; border-radius: 14px; padding: 10px 14px; }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <div class="sky" aria-hidden="true"></div>
 <div class="top"><div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Creatio Aura</a><span aria-hidden="true">›</span><a href="/effugium/">Effugium Aura</a><span aria-hidden="true">›</span><span aria-current="page">User guide</span></nav>
+  <details class="topics-menu"><summary><span aria-hidden="true">☰</span> Topics<span class="topics-now"></span></summary>
   <nav aria-label="Topics"><a href="#start">Start</a><a href="#flat">Flat</a><a href="#gravity">Gravity</a><a href="#orbits">Orbits and turning</a><a href="#global">The Global sound</a><a href="#sounds">Sounds</a><a href="#folders">Folders</a><a href="#recorder">Field recorder</a><a href="#loops">Loop Studio</a><a href="#share">Sharing</a><a href="#stars">Shooting stars</a><a href="#kicker">Kicker</a><a href="#visualize">Visualize</a><a href="#beats">Binaural beats</a><a href="#sleep">Sleep timer</a><a href="#lock">Lock screen</a><a href="#watch">Apple Watch</a><a href="#scapes">Soundscapes</a><a href="#menu">Menu and settings</a><a href="#sideways">iPad and sideways</a><a href="#pro">Free and Pro</a></nav>
+  </details>
 </div></div>
 <main id="main"><section class="view" id="view-start" data-view="start" aria-label="Start"><div class="wrap guide">
 <header class="guide-head">
@@ -1116,6 +1130,17 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
   };
   addEventListener("hashchange", show);
   show();
+})();
+</script>
+<script>
+// The Topics menu: shows the open topic beside its name, and closes when one is picked (2026-12-17).
+(function () {
+  var menu = document.querySelector(".topics-menu"); if (!menu) return;
+  var now = menu.querySelector(".topics-now");
+  function mark() { var a = menu.querySelector('nav a[aria-current="page"]'); now.textContent = a && a.textContent !== "Start" ? a.textContent : ""; }
+  menu.querySelectorAll("nav a").forEach(function (a) { a.addEventListener("click", function () { menu.open = false; setTimeout(mark, 0); }); });
+  addEventListener("hashchange", function () { setTimeout(mark, 0); });
+  setTimeout(mark, 0);
 })();
 </script>
 </body>

@@ -1,0 +1,22 @@
+/* The header on every page, with breadcrumbs (2026-12-17). Stamped into each page by tools/journal/build.mjs.
+   Self-contained, so pages with their own styles (the user guide) look the same. */
+.ca-head { position: relative; z-index: 5; }
+.ca-head-in { max-width: 1160px; margin: 0 auto; padding: 22px 20px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
+.ca-brand { display: flex; align-items: center; gap: 12px; color: #f4eadb; text-decoration: none; font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100; font-weight: 650; font-size: 24px; }
+.ca-brand svg { flex: none; }
+.ca-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.ca-nav a { color: #e8dcc8; text-decoration: none; padding: 10px 14px; border-radius: 99px; font-family: "Nunito", system-ui, sans-serif; font-weight: 700; font-size: 16px; }
+.ca-nav a:hover, .ca-nav a[aria-current="page"] { background: #1d1830; color: #f4eadb; }
+.ca-crumbs { max-width: 1160px; margin: 0 auto; padding: 0 20px 8px; font-family: "Nunito", system-ui, sans-serif; font-size: 15px; }
+.ca-crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; }
+.ca-crumbs li { display: flex; align-items: center; color: #b9a8d6; }
+.ca-crumbs li + li::before { content: "›"; margin: 0 10px; color: #8d7fae; }
+.ca-crumbs a { color: #ffb35c; text-decoration: none; font-weight: 700; }
+.ca-crumbs a:hover { text-decoration: underline; }
+.ca-crumbs [aria-current] { color: #f4eadb; font-weight: 700; }
+@media (max-width: 560px) {
+  .ca-head-in { justify-content: center; padding: 16px 14px; }
+  .ca-nav { justify-content: center; }
+  .ca-nav a { padding: 8px 10px; font-size: 15px; }
+  .ca-crumbs { padding: 0 14px 8px; font-size: 14px; }
+}

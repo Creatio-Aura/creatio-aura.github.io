@@ -244,7 +244,7 @@ for (const p of posts) {
     : `<div class="actions-left">${cta(proj, 'primary', `web_jb_${ct}`, 'button')}${cta(proj, 'secondary', `web_jb2_${ct}`, 'button ghost')}</div>`;
   const ctaBlock = `<aside class="post-cta" aria-labelledby="post-cta-title"><h2 id="post-cta-title">${esc(p.cta_title || 'About ' + proj.name)}</h2><p>${esc(p.cta_text || proj.about)}</p>${guideLink(p, proj)}${endActions}${ratingLine(proj)}</aside>`;
   const body = `    <article class="wrap post">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="${S.path}">${S.name}</a> <span aria-hidden="true">/</span> <a href="${esc(proj.page)}">${esc(proj.name)}</a> <span aria-hidden="true">/</span> ${kindName(p)}</nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="${S.path}">${S.name}</a> <span aria-hidden="true">›</span> <a href="${esc(proj.page)}">${esc(proj.name)}</a> <span aria-hidden="true">›</span> ${kindName(p)}</nav>
       <p class="eyebrow project-${p.project}">${meta(p)}</p>
       <h1>${esc(p.title)}</h1>
       ${p.description ? `<p class="lede">${esc(p.description)}</p>` : ''}
@@ -568,6 +568,43 @@ for (const rel of readdirSync(OUT, { recursive: true })) {
     need(rel, readFileSync(join(OUT, rel), 'utf8'), '<section class="journal-month"', '</section>');
   }
   if (bad.length) throw new Error(`Store badges missing or untracked:\n  ${bad.join('\n  ')}`);
+}
+
+// ---------- One header on every page, with breadcrumbs (Andrew, 2026-12-17) ----------
+// His asks: the same header everywhere, always showing every option, and breadcrumbs under it on every page but the
+// home page. Each page's own header (or none) is swapped for this one here, at build time, so there's one source.
+{
+  const NAMES = { effugium: 'Effugium Aura', ignis: 'Ignis Aura', secessio: 'Secessio Aura', 'familia-arbor': 'Familia Arbor Aura', guide: 'User guide', testers: 'Testers', journal: 'Journal', news: 'News', privacy: 'Privacy', terms: 'Terms', support: 'Support', beta: 'Beta', waitlist: 'Waiting list', 'ignis-aura-web': 'Ignis Aura on the web', 'sign-in': 'Sign in', compare: 'Compare' };
+  const homeHtml = readFileSync(join(OUT, 'index.html'), 'utf8');
+  const logo = (homeHtml.match(/<a class="brand" href="\/">\s*(<svg[\s\S]*?<\/svg>)/) || [])[1] || '';
+  const NAV = [['/#projects', 'Projects'], ['/journal/', 'Journal'], ['/news/', 'News'], ['/#about', 'About'], ['/#contact', 'Contact']];
+  const header = (path) => `<header class="ca-head"><div class="ca-head-in"><a class="ca-brand" href="/">${logo}<span>Creatio Aura</span></a><nav class="ca-nav" aria-label="Main">${NAV.map(([u, n]) => `<a href="${u}"${u !== '/' && !u.startsWith('/#') && path.startsWith(u) ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav></div></header>`;
+  const titleOf = (html) => esc(((html.match(/<title>([^<]*)<\/title>/) || [])[1] || '').split(' · ')[0].trim());
+  const crumbsFor = (path, html) => {
+    const segs = path.split('/').filter(Boolean);
+    const items = [['/', 'Home']];
+    segs.forEach((seg, i) => {
+      const url = '/' + segs.slice(0, i + 1).join('/') + '/';
+      const last = i === segs.length - 1;
+      const name = NAMES[seg] || (last ? titleOf(html) : seg);
+      items.push([last || !existsSync(join(OUT, url, 'index.html')) ? null : url, name]);
+    });
+    return `<nav class="ca-crumbs" aria-label="Breadcrumb"><ol>${items.map(([u, n], i) => `<li>${u && i < items.length - 1 ? `<a href="${u}">${n}</a>` : `<span${i === items.length - 1 ? ' aria-current="page"' : ''}>${n}</span>`}</li>`).join('')}</ol></nav>`;
+  };
+  const SKIP = new Set(['ignis-aura-web/index.html']); // the web app itself
+  for (const rel of readdirSync(OUT, { recursive: true })) {
+    if (!String(rel).endsWith('.html') || SKIP.has(String(rel))) continue;
+    const file = join(OUT, String(rel));
+    let html = readFileSync(file, 'utf8');
+    if (!/<body[\s>]/.test(html) || html.includes('class="ca-head"')) continue;
+    const path = '/' + String(rel).replace(/index\.html$/, '').replace(/\\/g, '/');
+    const isPost = html.includes('class="crumbs"') && /^\/(journal|news)\/[^/]+\/$/.test(path);
+    const block = header(path) + (path === '/' || path === '/404.html' || isPost ? '' : crumbsFor(path, html));
+    if (/<header class="wrap site-header">[\s\S]*?<\/header>/.test(html)) html = html.replace(/<header class="wrap site-header">[\s\S]*?<\/header>/, block);
+    else html = html.replace(/(<body[^>]*>\s*(?:<a class="skip"[^>]*>[^<]*<\/a>\s*)?)/, `$1${block}\n`);
+    html = html.replace('</head>', '<link rel="stylesheet" href="/site-header.css?v=2026-12-17">\n</head>');
+    writeFileSync(file, html);
+  }
 }
 
 console.log(`Journal and News: ${posts.length} post(s) built into ${OUT}${withDrafts ? ' (drafts included)' : ''}`);

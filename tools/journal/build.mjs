@@ -118,7 +118,7 @@ function page({ title, description, canonical, ogType, jsonld, body, current, im
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=2026-12-17-3">
+  <link rel="stylesheet" href="/styles.css?v=2026-12-17-4">
   <script src="/stars.js" defer></script>${/<video\b[^>]*\bdata-lazy/.test(body) ? `
   <!-- The post's clips load and play only near the screen, and never with Reduce Motion on. -->
   <script src="/lazy-video.js?v=2026-12-14" defer></script>` : ''}

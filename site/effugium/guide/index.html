@@ -423,6 +423,12 @@ fieldset legend { margin-bottom: 10px; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sky-raised); }
 .top .wrap { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; padding-bottom: 12px; }
 .top .brand { font-size: 18px; color: inherit; text-decoration: none; }
+/* Breadcrumb back to the website (Andrew, 2026-12-17) */
+.top .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; }
+.top .crumbs a { color: var(--amber); text-decoration: none; }
+.top .crumbs a:hover { text-decoration: underline; }
+.top .crumbs span[aria-hidden] { color: var(--text-muted, #b9a8d6); font-weight: 400; }
+.top .crumbs [aria-current] { color: inherit; }
 .top nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0 -16px; padding: 2px 16px; scroll-padding: 0 16px;
   mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%); }
 .top nav::-webkit-scrollbar { display: none; }
@@ -458,7 +464,7 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
 <a class="skip" href="#main">Skip to the content</a>
 <div class="sky" aria-hidden="true"></div>
 <div class="top"><div class="wrap">
-  <a class="brand" href="/effugium/">Effugium Aura · User guide</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Creatio Aura</a><span aria-hidden="true">›</span><a href="/effugium/">Effugium Aura</a><span aria-hidden="true">›</span><span aria-current="page">User guide</span></nav>
   <nav aria-label="Topics"><a href="#start">Start</a><a href="#flat">Flat</a><a href="#gravity">Gravity</a><a href="#orbits">Orbits and turning</a><a href="#global">The Global sound</a><a href="#sounds">Sounds</a><a href="#folders">Folders</a><a href="#recorder">Field recorder</a><a href="#loops">Loop Studio</a><a href="#share">Sharing</a><a href="#stars">Shooting stars</a><a href="#kicker">Kicker</a><a href="#visualize">Visualize</a><a href="#beats">Binaural beats</a><a href="#sleep">Sleep timer</a><a href="#lock">Lock screen</a><a href="#watch">Apple Watch</a><a href="#scapes">Soundscapes</a><a href="#menu">Menu and settings</a><a href="#sideways">iPad and sideways</a><a href="#pro">Free and Pro</a></nav>
 </div></div>
 <main id="main"><section class="view" id="view-start" data-view="start" aria-label="Start"><div class="wrap guide">

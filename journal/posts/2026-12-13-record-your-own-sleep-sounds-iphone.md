@@ -3,6 +3,7 @@ title: How to record your own sleep sounds on iPhone (2026)
 description: Record white noise, a fan, rain or the hum of your own home on your iPhone. What's worth recording, where to put the phone, and how to play it all night.
 summary: What's worth recording, where to put your iPhone for each sound, how long to record, and how to trim it and play it on repeat.
 date: 2026-12-13
+related: sleep-sounds-on-apple-watch
 kind: guide
 project: effugium
 topic: record

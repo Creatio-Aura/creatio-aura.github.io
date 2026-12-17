@@ -1,9 +1,9 @@
 ---
-title: "White noise for a snoring partner: what to play, and how (2026)"
-description: Brown, pink or white noise for a partner's snoring, earbuds or a speaker, how loud, and how to keep it playing all night on your iPhone or Android phone.
+title: "White noise for snoring: what to play, and how (2026)"
+description: The best noise to drown out a partner's snoring: brown, pink or white noise, earbuds or a speaker, how loud, and how to keep it playing all night on your phone.
 summary: Which noise to try for a partner's snoring, earbuds or a speaker, how loud, and how to set your phone up for the night.
 date: 2026-11-27
-updated: 2026-12-13
+updated: 2026-12-17
 kind: guide
 project: effugium
 topic: more

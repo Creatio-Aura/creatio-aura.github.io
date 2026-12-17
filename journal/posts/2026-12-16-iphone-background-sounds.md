@@ -7,7 +7,7 @@ kind: guide
 project: effugium
 topic: machine
 guide_topic: sounds
-related: sleep-sounds-that-fade-out, white-noise-machine-app-your-own-sounds
+related: sleep-sounds-that-fade-out, white-noise-machine-app-your-own-sounds, sleep-sounds-on-apple-watch
 quick_answer: No. Background Sounds on iPhone plays only Apple's own 16 sounds, and there's no way to add a recording of your own or download more. To play your own sound the same way, all night or on a timer, save it to Files and open it in an app that repeats a sound with the screen locked, ideally one whose sleep timer fades out. Effugium Aura is one.
 image: /images/journal/iphone-background-sounds-settings.jpg
 image_alt: The Background Sounds screen in iPhone Settings, showing Sound, the volume, Use When Media Is Playing, Equalizer, Stop Sounds with a Timer and Stop Sounds When Locked

@@ -447,3 +447,10 @@ fieldset legend { margin-bottom: 10px; }
 @media (prefers-reduced-motion: reduce) {
   .eff-phone { transition: none; }
 }
+
+/* The Effugium page's guide links (2026-12-17) */
+.guide-links-section { padding-top: 24px; padding-bottom: 48px; text-align: center; }
+.guide-links-section h2 { font-size: 36px; margin-bottom: 20px; }
+.guide-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.guide-links a { display: inline-block; padding: 10px 18px; border-radius: 99px; background: var(--card); border: 2px solid var(--card-line); color: var(--text); font-weight: 700; text-decoration: none; }
+.guide-links a:hover { border-color: var(--effugium); color: var(--text); }

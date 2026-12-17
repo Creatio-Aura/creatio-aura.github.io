@@ -3,6 +3,8 @@ title: "Sleep sounds on Apple Watch, from your wrist (2026)"
 description: How to control white noise and sleep sounds from your Apple Watch at night, put them on your watch face, and set Focus so the watch stays quiet.
 summary: Play, pause, the volume and a sleep timer from your wrist, without picking up your phone: how sleep sounds work with an Apple Watch.
 date: 2026-12-08
+related: sleep-sounds-that-fade-out, white-noise-for-snoring-partner
+updated: 2026-12-17
 kind: guide
 project: effugium
 topic: timers

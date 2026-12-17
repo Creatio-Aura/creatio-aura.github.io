@@ -1,9 +1,10 @@
 ---
-title: "White vs pink vs brown noise: what's the difference?"
-description: White, pink and brown noise side by side, what each one sounds like, which sounds each covers, and how to pick and mix yours on your phone.
+title: "Brown vs white vs pink noise: what's the difference?"
+description: Brown noise vs white noise vs pink, side by side: what each one sounds like, which sounds each covers, and how to pick and mix yours on your phone.
 summary: Hiss, rain or rumble. What the noise colors mean, and a simple way to pick yours.
 date: 2026-11-12
-updated: 2026-12-13
+related: white-noise-for-snoring-partner
+updated: 2026-12-17
 kind: guide
 project: effugium
 topic: more

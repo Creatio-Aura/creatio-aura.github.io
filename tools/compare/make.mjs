@@ -1,0 +1,130 @@
+// Effugium Aura compared with other sleep sound apps (Andrew, 2026-12-17: "do it now"). Writes the static pages
+// site/compare/index.html and site/compare/<app>/index.html from compare-data.json. Run it after changing the data,
+// then commit what it writes; the Journal build adds the header, breadcrumbs and store-link campaign names.
+//
+// His rules for these pages: plain text, no other app's icon, logo, screenshots or colours; every fact about another
+// app from its own App Store page, linked and dated; a feature its page doesn't mention shows "–" ("Not on its
+// listing"), never "No"; their prices as large as ours; our Lifetime price says $60 until 31 January, then $80.
+//
+//   node tools/compare/make.mjs
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const SITE = join(HERE, '..', '..', 'site');
+const D = JSON.parse(readFileSync(join(HERE, 'compare-data.json'), 'utf8'));
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const eff = readFileSync(join(SITE, 'effugium', 'index.html'), 'utf8');
+const footer = eff.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0];
+const BADGES = '<div class="store-badges"><a class="store-badge app-store" href="https://apps.apple.com/app/id6831839400"><img src="/images/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a><a class="store-badge google-play" href="https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura"><img src="/images/badges/google-play.png" alt="Get it on Google Play" width="646" height="250"></a></div>';
+
+const page = ({ path, title, description, body }) => `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="https://creatio-aura.com${path}">
+  <meta name="theme-color" content="#120f1f">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Creatio Aura">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="https://creatio-aura.com${path}">
+  <meta property="og:image" content="https://creatio-aura.com/images/share-effugium-aura-launch.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Effugium Aura: an audio player for your own sounds, placed all around you. Out now on iPhone and Android.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=2026-12-17-4">
+  <link rel="stylesheet" href="/compare/compare.css?v=2026-12-17">
+  <script src="/stars.js?v=2026-12-07" defer></script>
+</head>
+<body class="cmp-page">
+  <a class="skip" href="#main">Skip to the content</a>
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="wrap site-header"></header>
+
+  <main id="main" class="wrap">
+${body}
+  </main>
+
+  ${footer}
+</body>
+</html>
+`;
+
+const about = `<div class="cmp-about"><b>About these comparisons.</b> Effugium Aura is ours. The other apps here aren't, and their makers haven't reviewed these pages. Every detail about them comes from their own App Store pages in the US store, checked on the date shown and linked where it's used. Apps change. If anything here is out of date or wrong, email <a href="mailto:contact@creatio-aura.com">contact@creatio-aura.com</a> and we'll fix it. The apps' names are trademarks of their owners; we're not affiliated with them.</div>`;
+const band = (h, p) => `    <div class="cmp-band"><h2>${h}</h2><p>${p}</p>${BADGES}</div>`;
+
+// ---------- the list ----------
+writeFileSync(join(SITE, 'compare', 'index.html'), (mkdirSync(join(SITE, 'compare'), { recursive: true }), page({
+  path: '/compare/',
+  title: 'Effugium Aura vs other sleep sound apps · Creatio Aura',
+  description: 'How Effugium Aura compares with White Noise Lite, Rain Rain, BetterSleep and Calm: features and prices, from each app\'s own App Store page.',
+  body: `    <div class="cmp-hero">
+      <h1>Effugium Aura vs the others</h1>
+      <p>Most sleep sound apps give you their sounds. Effugium Aura is built for yours: record them or bring them in, place each one around you in 3D, and play them all night. Here's how it compares with apps people often try first.</p>
+      ${BADGES}
+    </div>
+    <div class="cmp-grid">
+${D.apps.map((a) => `      <a class="cmp-card" href="/compare/${a.id}/"><h2>Effugium Aura<em>vs</em>${esc(a.name)}</h2><span class="by">by ${esc(a.by)}</span><p>${esc(a.card)}</p><span class="go">Full comparison →</span></a>`).join('\n')}
+    </div>
+${band('Your sounds. All around you.', 'No ads. The 20 sounds that come with it are free, in Free and in Pro.')}
+    ${about}`,
+})));
+
+// ---------- one page per app ----------
+const mark = (v) => v === 'y' ? '<span class="tick" aria-label="Yes">✓</span>'
+  : v === 'p' ? '<span class="part">Partly</span>'
+  : '<span class="dash" aria-label="Not on its listing">–</span>';
+const tiers = (list) => list.map(([n, amt, ul, then]) => `<div class="tier"><b>${esc(n)}</b><span class="amt">${esc(amt)}</span>${then ? `<span class="then">${esc(then)}</span>` : ''}<ul>${ul.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+for (const a of D.apps) {
+  const [stars, count] = a.rating.split(' · ');
+  const store = `<a href="${esc(a.url)}" rel="noopener">${esc(a.name)}'s App Store page ↗</a>`;
+  mkdirSync(join(SITE, 'compare', a.id), { recursive: true });
+  writeFileSync(join(SITE, 'compare', a.id, 'index.html'), page({
+    path: `/compare/${a.id}/`,
+    title: `Effugium Aura vs ${a.name} · Creatio Aura`,
+    description: `Effugium Aura and ${a.name} side by side: features, how you pay, and where they differ. Details from ${a.name}'s own App Store page, checked ${a.checked}.`,
+    body: `    <div class="cmp-hero">
+      <div class="vs-names"><span class="us">Effugium Aura</span><i>VS</i><span>${esc(a.name)}</span></div>
+      <h1>Effugium Aura vs ${esc(a.name)}</h1>
+      <p>${esc(a.lead)}</p>
+      ${BADGES}
+    </div>
+    <section class="cmp-sec">
+      <h2>Feature comparison</h2>
+      <p class="sub">${esc(a.name)} by ${esc(a.by)} has ${esc(count)} and a ${esc(stars)} average on the US App Store.</p>
+      <div class="ct-scroll"><table class="ct"><thead><tr><th scope="col">Feature</th><th scope="col">Effugium Aura</th><th scope="col">${esc(a.name)}</th></tr></thead><tbody>
+${a.rows.map(([f, sub, us, them, q]) => `        <tr><th scope="row"><b>${esc(f)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${q ? `<small class="q">${esc(a.name)}: ${esc(q)}</small>` : ''}</th><td>${mark(us)}</td><td>${mark(them)}</td></tr>`).join('\n')}
+      </tbody></table></div>
+      <p class="legend">✓ yes · – not on its listing · Partly: see the note under the feature. ${store}</p>
+    </section>
+    <section class="cmp-sec">
+      <h2>How you pay</h2>
+      <div class="prices"><div class="us"><h3>Effugium Aura</h3>${tiers(D.ourPrice)}</div><div><h3>${esc(a.name)}</h3>${tiers(a.price)}<p class="from">${esc(a.priceNote)}</p></div></div>
+    </section>
+    <section class="cmp-sec diff">
+      <h2>Where they differ</h2>
+${a.diff.map(([h, them, us]) => `      <h3>${esc(h)}</h3><p>${esc(them)}</p><p>${esc(us)}</p>`).join('\n')}
+    </section>
+    <section class="cmp-sec">
+      <h2>What people complain about in sleep sound apps</h2>
+      <p class="sub">From our study of App Store reviews of sleep sound apps (December 2026). These aren't about ${esc(a.name)} in particular.</p>
+${D.complaints.map(([c, u]) => `      <div class="comp"><b>${esc(c)}</b><p><strong>Effugium Aura:</strong> ${esc(u)}</p></div>`).join('\n')}
+    </section>
+${band('Try Effugium Aura', 'Free to download on iPhone and Android.')}
+    <p class="checked">${esc(a.name)}'s details are from ${store}, checked ${esc(a.checked)}. Effugium Aura's are from version ${esc(D.ourVersion)}. ${esc(a.name)} is a trademark of its owner; we're not affiliated with ${esc(a.by)}. Something wrong? Email <a href="mailto:contact@creatio-aura.com">contact@creatio-aura.com</a>.</p>
+    <p class="cmp-more"><a href="/compare/">← All comparisons</a></p>`,
+  }));
+}
+console.log(`compare: ${D.apps.length + 1} pages written`);

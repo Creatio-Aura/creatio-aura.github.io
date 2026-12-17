@@ -577,7 +577,7 @@ for (const rel of readdirSync(OUT, { recursive: true })) {
   const NAMES = { effugium: 'Effugium Aura', ignis: 'Ignis Aura', secessio: 'Secessio Aura', 'familia-arbor': 'Familia Arbor Aura', guide: 'User guide', testers: 'Testers', journal: 'Journal', news: 'News', privacy: 'Privacy', terms: 'Terms', support: 'Support', beta: 'Beta', waitlist: 'Waiting list', 'ignis-aura-web': 'Ignis Aura on the web', 'sign-in': 'Sign in', compare: 'Compare' };
   const homeHtml = readFileSync(join(OUT, 'index.html'), 'utf8');
   const logo = (homeHtml.match(/<a class="brand" href="\/">\s*(<svg[\s\S]*?<\/svg>)/) || [])[1] || '';
-  const NAV = [['/#projects', 'Projects'], ['/journal/', 'Journal'], ['/news/', 'News'], ['/#about', 'About'], ['/#contact', 'Contact']];
+  const NAV = [['/#projects', 'Projects'], ['/journal/', 'Journal'], ['/news/', 'News'], ['/compare/', 'Compare'], ['/#about', 'About'], ['/#contact', 'Contact']];
   const header = (path) => `<header class="ca-head"><div class="ca-head-in"><a class="ca-brand" href="/">${logo}<span>Creatio Aura</span></a><nav class="ca-nav" aria-label="Main">${NAV.map(([u, n]) => `<a href="${u}"${u !== '/' && !u.startsWith('/#') && path.startsWith(u) ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav></div></header>`;
   const titleOf = (html) => esc(((html.match(/<title>([^<]*)<\/title>/) || [])[1] || '').split(' · ')[0].trim());
   const crumbsFor = (path, html) => {

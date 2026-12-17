@@ -230,6 +230,10 @@ fieldset legend { margin-bottom: 10px; }
 .journal-head h1 { font-size: clamp(48px, 7vw, 76px); line-height: 1; }
 .journal-head .lede { font-size: 20px; color: var(--text-soft); }
 .journal-head .lede a { font-weight: 700; }
+/* The store badges on the Journal and News lists, under the heading and after the last post (2026-12-17). */
+.journal-get { display: flex; flex-direction: column; gap: 10px; }
+.journal-get-label { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-soft); }
+.journal-get-end { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
 .journal-tag { display: block; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); }
 .journal-tag.update { color: var(--effugium); }
 .journal-tag.update.project-ignis { color: var(--amber); }

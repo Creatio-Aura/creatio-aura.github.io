@@ -118,7 +118,7 @@ function page({ title, description, canonical, ogType, jsonld, body, current, im
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=2026-12-14">
+  <link rel="stylesheet" href="/styles.css?v=2026-12-17">
   <script src="/stars.js" defer></script>${/<video\b[^>]*\bdata-lazy/.test(body) ? `
   <!-- The post's clips load and play only near the screen, and never with Reduce Motion on. -->
   <script src="/lazy-video.js?v=2026-12-14" defer></script>` : ''}
@@ -301,6 +301,11 @@ ${p.html}
 // ---------- the Journal and News: up to two featured posts on top (newest first), then everything else by month ----------
 // Two since 2026-11-09 (Andrew), so both "in testing" posts, Effugium Aura's and Ignis Aura's, stay on top for now.
 const FEATURED_MAX = 2;
+// The app in the stores, whose badges the lists show at their top and bottom too (Andrew, 2026-12-17: "beginning and
+// end of every journal/guide should always include the official apple and google play badges ... and they should def
+// have the campaign tracking info"). The store links pass below gives each list its own campaign name.
+const storeProj = Object.values(config.projects).find((x) => x.stores && (x.stores.appStore || x.stores.googlePlay));
+const listBadges = (where) => (storeProj ? `<div class="journal-get journal-get-${where}"><p class="journal-get-label">Get ${esc(storeProj.name)}</p>${storeBadges(storeProj)}</div>` : '');
 for (const [key, S] of Object.entries(SECTIONS)) {
   const list = posts.filter((p) => p.section === key);
   const featured = list.filter((p) => p.featured).slice(0, FEATURED_MAX);
@@ -316,6 +321,7 @@ for (const [key, S] of Object.entries(SECTIONS)) {
       <div class="journal-head">
         <h1>${S.name}</h1>
         <p class="lede">${S.lede} <a href="${S.path}feed.xml">Follow by RSS</a> · ${other}</p>
+        ${listBadges('top')}
       </div>
 ${featured
   .map(
@@ -338,6 +344,7 @@ ${m.posts.map((p) => {
   )
   .join('\n')}
 ${list.length ? '' : '      <p class="journal-empty">The first posts are on their way.</p>'}
+      ${listBadges('end')}
     </div>`;
   const indexLd = {
     '@context': 'https://schema.org',
@@ -529,6 +536,38 @@ for (const rel of readdirSync(OUT, { recursive: true })) {
     out = out.replace(/<\/body>/i, `${beacon}</body>`);
   }
   if (out !== html) writeFileSync(file, out);
+}
+
+// Every post of an app in the stores, and the Journal and News lists, must carry both official badges at the top and
+// again at the end, each with its campaign name (ct for Apple, utm_campaign + referrer for Google Play). A page that
+// doesn't stops the build, so no post can go out without them (Andrew, 2026-12-17).
+{
+  const tracked = (html) => {
+    const apple = [...html.matchAll(/class="store-badge app-store" href="([^"]*)"/g)].map((m) => ({ at: m.index, ok: /[?&](amp;)?ct=web_/.test(m[1]) }));
+    const play = [...html.matchAll(/class="store-badge google-play" href="([^"]*)"/g)].map((m) => ({ at: m.index, ok: /utm_campaign=web_/.test(m[1]) && /referrer=/.test(m[1]) }));
+    return { apple, play };
+  };
+  const bad = [];
+  const need = (rel, html, topBefore, endAfter) => {
+    const { apple, play } = tracked(html);
+    for (const [name, list] of [['App Store', apple], ['Google Play', play]]) {
+      if (list.length < 2) { bad.push(`${rel}: ${list.length} ${name} badge(s), needs one at the top and one at the end`); continue; }
+      if (list.some((x) => !x.ok)) bad.push(`${rel}: a ${name} badge without its campaign name`);
+      const top = html.indexOf(topBefore), end = html.indexOf(endAfter);
+      if (top >= 0 && !(list[0].at < top)) bad.push(`${rel}: no ${name} badge at the top`);
+      if (end >= 0 && !(list[list.length - 1].at > end)) bad.push(`${rel}: no ${name} badge at the end`);
+    }
+  };
+  for (const p of posts) {
+    if (!project(p).stores) continue;
+    const rel = p.url.replace(/^\//, '') + 'index.html';
+    need(rel, readFileSync(join(OUT, rel), 'utf8'), '<div class="post-body">', '<div class="post-body">');
+  }
+  if (storeProj) for (const S of Object.values(SECTIONS)) {
+    const rel = S.path.replace(/^\//, '') + 'index.html';
+    need(rel, readFileSync(join(OUT, rel), 'utf8'), '<section class="journal-month"', '</section>');
+  }
+  if (bad.length) throw new Error(`Store badges missing or untracked:\n  ${bad.join('\n  ')}`);
 }
 
 console.log(`Journal and News: ${posts.length} post(s) built into ${OUT}${withDrafts ? ' (drafts included)' : ''}`);

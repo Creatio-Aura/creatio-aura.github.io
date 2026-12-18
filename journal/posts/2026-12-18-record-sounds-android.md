@@ -1,6 +1,6 @@
 ---
 title: How to record sleep sounds on Android (2026)
-description: Record white noise, a fan or rain on your Android phone, keep it recording with the screen off, and trim it to play all night. Steps for Pixel, Samsung and more.
+description: Record white noise, a fan or rain on your Android phone, keep it recording with the screen off, and trim it to play all night. Steps for Pixel and other Android phones.
 summary: Which recorder your Android phone already has, how to keep it recording with the screen off, where to put the phone, and how to trim it and play it on repeat.
 date: 2026-12-18
 related: record-your-own-sleep-sounds-iphone, record-your-fan-noise
@@ -8,7 +8,7 @@ kind: guide
 project: effugium
 topic: record
 guide_topic: recorder
-quick_answer: Open the recorder that came with your phone, such as Recorder on a Pixel or Voice Recorder on a Samsung Galaxy, turn on Do Not Disturb, and set the phone down near a steady sound like a fan or rain. Record two or three minutes of a fan, or five to ten of rain, with the screen locked, then trim the ends. Make a one-minute test with the screen locked first, since phones and apps differ. Effugium Aura records with the screen locked, trims and plays your own sounds on Android.
+quick_answer: Open the recorder that came with your phone, such as Recorder on a Pixel, turn on Do Not Disturb, and set the phone down near a steady sound like a fan or rain. Record two or three minutes of a fan, or five to ten of rain, with the screen locked, then trim the ends. Make a one-minute test with the screen locked first, since phones and apps differ. Effugium Aura records with the screen locked, trims and plays your own sounds on Android.
 cta_title: Your own sounds, on Android
 cta_text: Record a fan, rain or the hum of your own home with the field recorder, trim it, and play it all night.
 ---
@@ -24,8 +24,7 @@ Android phones don't all come with the same recorder. Look in your apps for one 
 | Phone | Its own recorder | Good to know |
 | --- | --- | --- |
 | **Google Pixel** | Recorder | Google says it keeps recording when the screen goes to sleep, for up to 18 hours |
-| **Samsung Galaxy** | Voice Recorder | Search your apps for "recorder" if it isn't on your home screen |
-| **Other phones** | Often called Recorder, Sound Recorder or Voice Recorder | Names and settings differ from one maker to the next |
+| **Other phones** | Often called Recorder, Sound Recorder or Voice Recorder | Names and settings differ from one maker to the next. Search your apps for "recorder" if it isn't on your home screen |
 
 If your phone has none, any recorder from Google Play will do, as long as it records with the screen off.
 
@@ -109,7 +108,7 @@ Record a steady sound you have at home, like a fan, an air conditioner or a heat
 Usually, yes. Google says the Recorder app on Pixel phones keeps recording when the screen goes to sleep. Other recorders differ, so make a one-minute test with the screen locked first. Effugium Aura keeps recording with the screen locked.
 
 ### Where is the voice recorder on my Android phone?
-It depends on the maker. On a Pixel it's called Recorder; on a Samsung Galaxy, Voice Recorder. Search your apps for "recorder", or get one from Google Play.
+It depends on the maker. On a Pixel it's called Recorder; other makers name theirs differently. Search your apps for "recorder", or get one from Google Play.
 
 ### Why does my recording sound thin or muffled?
 Often a voice or noise-reduction setting, which counts the fan or the rain as noise. Turn it off in your recorder's settings. A case or a pocket over the mic muffles it too.

@@ -115,7 +115,7 @@ Often a voice filter. In Voice Memos, open Control Center while you record and c
 Yes. When you've trimmed it, choose Save as New Recording, and the original stays as it was.
 
 ### Can I do this on Android?
-Yes, the same tips work on any phone. Effugium Aura's field recorder is on Android too, and it keeps recording with the screen locked.
+Yes, the same tips work on any phone. Effugium Aura's field recorder is on Android too, and it keeps recording with the screen locked. [How to record sleep sounds on Android](/journal/record-sounds-android/) covers Pixel's Recorder and the others step by step.
 
 ## Bottom line
 

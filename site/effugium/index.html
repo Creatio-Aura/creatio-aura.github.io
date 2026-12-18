@@ -28,7 +28,10 @@
        laptop) the words above it are, so it waits its turn and doesn't hold them up (2026-12-14). -->
   <link rel="preload" href="/effugium/media/tour-poster.jpg" as="image" fetchpriority="high" media="(min-width: 700px)">
   <link rel="stylesheet" href="/styles.css?v=2026-12-17-4">
-  <!-- What the app is, for search engines and AI answers (2026-11-07). No price or rating until it's in the stores. -->
+  <link rel="stylesheet" href="/compare/compare.css?v=2026-12-18">
+  <!-- What the app is, for search engines and AI answers (2026-11-07). Prices since 2026-12-18: Lifetime is $60 until
+       31 January 2027; on 1 February change it to 80.00 and drop priceValidUntil. No rating until the stores show
+       reviews publicly (Andrew, 2026-12-17). -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,7 +42,11 @@
   "url": "https://creatio-aura.com/effugium/",
   "operatingSystem": "iOS, Android",
   "installUrl": "https://apps.apple.com/app/id6831839400",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "offers": [
+    { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Pro, monthly", "price": "8.00", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Pro, Lifetime (launch price)", "price": "60.00", "priceCurrency": "USD", "priceValidUntil": "2027-01-31" }
+  ],
   "applicationCategory": "MultimediaApplication",
   "screenshot": "https://creatio-aura.com/effugium/media/tour-poster.jpg",
   "publisher": {
@@ -132,6 +139,29 @@
   }
  ]
 }
+  </script>
+  <!-- The two main recordings of the app, so they can show in video results (2026-12-18). -->
+  <script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Effugium Aura: a tour of the app",
+  "description": "A recording of Effugium Aura on iPhone: choosing sounds, placing each one around you in 3D, and playing the mix.",
+  "thumbnailUrl": "https://creatio-aura.com/effugium/media/tour-poster.jpg",
+  "contentUrl": "https://creatio-aura.com/effugium/media/tour.mp4",
+  "uploadDate": "2026-12-16"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Effugium Aura: the mixer",
+  "description": "A recording of Effugium Aura's mixer on iPhone: each sound's volume and its place around you.",
+  "thumbnailUrl": "https://creatio-aura.com/effugium/media/mixer-poster.jpg",
+  "contentUrl": "https://creatio-aura.com/effugium/media/mixer.mp4",
+  "uploadDate": "2026-12-16"
+ }
+]
   </script>
   <script src="/stars.js?v=2026-12-07" defer></script>
   <script src="/video-steps.js" defer></script>
@@ -294,15 +324,18 @@
     </section>
 
     <!-- Compared with other apps (Andrew, 2026-12-17: the comparisons should be prominent here). -->
-    <section class="wrap guide-links-section" aria-labelledby="eff-compare">
+    <section class="wrap eff-compare" aria-labelledby="eff-compare">
       <h2 id="eff-compare">How it compares</h2>
-      <ul class="guide-links">
-        <li><a href="/compare/white-noise-lite/">vs White Noise Lite</a></li>
-        <li><a href="/compare/rain-rain/">vs Rain Rain</a></li>
-        <li><a href="/compare/bettersleep/">vs BetterSleep</a></li>
-        <li><a href="/compare/calm/">vs Calm</a></li>
-        <li><a href="/compare/">All comparisons</a></li>
-      </ul>
+      <p class="eff-compare-lead">Side by side with sleep sound apps people often try first: what each one does, and how you pay. Every detail about them is from their own App Store pages.</p>
+      <!-- compare:cards (written by tools/compare/make.mjs) -->
+      <div class="cmp-grid">
+      <a class="cmp-card" href="/compare/white-noise-lite/"><h3>Effugium Aura<em>vs</em>White Noise Lite</h3><span class="by">by TMSOFT</span><p>Both record your own sounds. White Noise Lite layers up to 5 on its Mix Pad and shows ads in its free version; Effugium Aura places yours around you in 3D, with no ads.</p><span class="go">Full comparison →</span></a>
+      <a class="cmp-card" href="/compare/rain-rain/"><h3>Effugium Aura<em>vs</em>Rain Rain Sleep Sounds</h3><span class="by">by Tim Gostony</span><p>A big library of ready-made sounds with a fade-out timer and a banner ad. Effugium Aura is for your own recordings, placed around you, with no ads.</p><span class="go">Full comparison →</span></a>
+      <a class="cmp-card" href="/compare/bettersleep/"><h3>Effugium Aura<em>vs</em>BetterSleep</h3><span class="by">by Ipnos Software</span><p>Sounds, stories and a sleep tracker, by subscription. Its recorder records you while you sleep; Effugium Aura's records sounds for your mix, and Pro can be bought once.</p><span class="go">Full comparison →</span></a>
+      <a class="cmp-card" href="/compare/calm/"><h3>Effugium Aura<em>vs</em>Calm</h3><span class="by">by Calm.com</span><p>Meditation, sleep stories and music, by subscription. Effugium Aura plays your own sounds around you; Calm's listing doesn't mention mixing or recording your own.</p><span class="go">Full comparison →</span></a>
+      </div>
+      <!-- /compare:cards -->
+      <a class="button ghost" href="/compare/">See all comparisons →</a>
     </section>
 
     <!-- Guides (2026-12-17, SEO: the Effugium page links to the guides people search for, so they rank). -->

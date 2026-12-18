@@ -574,7 +574,7 @@ for (const rel of readdirSync(OUT, { recursive: true })) {
 // His asks: the same header everywhere, always showing every option, and breadcrumbs under it on every page but the
 // home page. Each page's own header (or none) is swapped for this one here, at build time, so there's one source.
 {
-  const NAMES = { effugium: 'Effugium Aura', ignis: 'Ignis Aura', secessio: 'Secessio Aura', 'familia-arbor': 'Familia Arbor Aura', guide: 'User guide', testers: 'Testers', journal: 'Journal', news: 'News', privacy: 'Privacy', terms: 'Terms', support: 'Support', beta: 'Beta', waitlist: 'Waiting list', 'ignis-aura-web': 'Ignis Aura on the web', 'sign-in': 'Sign in', compare: 'Compare' };
+  const NAMES = { effugium: 'Effugium Aura', ignis: 'Ignis Aura', secessio: 'Secessio Aura', 'familia-arbor': 'Familia Arbor Aura', guide: 'User guide', testers: 'Testers', journal: 'Journal', news: 'News', privacy: 'Privacy', terms: 'Terms', support: 'Support', beta: 'Beta', waitlist: 'Waiting list', 'ignis-aura-web': 'Ignis Aura on the web', 'sign-in': 'Sign in', compare: 'Compare', 'white-noise-lite': 'White Noise Lite', 'rain-rain': 'Rain Rain', bettersleep: 'BetterSleep', calm: 'Calm' };
   const homeHtml = readFileSync(join(OUT, 'index.html'), 'utf8');
   const logo = (homeHtml.match(/<a class="brand" href="\/">\s*(<svg[\s\S]*?<\/svg>)/) || [])[1] || '';
   // Effugium Aura, its User guide and Compare are always in view (Andrew, 2026-12-17: "I am having trouble finding

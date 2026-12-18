@@ -43,7 +43,7 @@ Choose a sound you like hearing. Many people pick a singing bowl, a soft bell or
 
 ## A silent bell: a tap on your wrist
 
-A sound isn't always welcome. You might share a room, sit on a train, or simply prefer silence. A vibration is a silent cue: a tap on your Apple Watch, or a buzz from your phone on your lap. Some apps let you choose one tap or a few in a row, so a bell is easy to tell from a message.
+A sound isn't always welcome. You might share a room, sit on a train, or simply prefer silence. A vibration is a silent cue: a tap on your Apple Watch, or a buzz from your phone on your lap. Some apps let you choose one tap or a few in a row, so a bell is easy to tell from a message. If you play sounds from your iPhone at night too, [Sleep sounds on Apple Watch](/journal/sleep-sounds-on-apple-watch/) shows how to control them from your wrist.
 
 ## Before you sit: set up your phone and watch
 

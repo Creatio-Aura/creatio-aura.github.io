@@ -75,7 +75,7 @@ To play the recording on repeat without a click where it joins, see [how to loop
 
 ## Recording with the screen locked
 
-You'll likely want to lock the phone and leave it. Google says the Recorder app on Pixel phones keeps recording when the screen goes to sleep, for up to 18 hours. Apple's guide for Voice Memos says it stops recording if another app starts playing audio. Phones and apps differ, so before you leave the phone by a creek, make a one-minute test with the screen locked and check it kept going.
+You'll likely want to lock the phone and leave it. Google says the Recorder app on Pixel phones keeps recording when the screen goes to sleep, for up to 18 hours. Apple's guide for Voice Memos says it stops recording if another app starts playing audio. Phones and apps differ, so before you leave the phone by a creek, make a one-minute test with the screen locked and check it kept going. On Android, [How to record sleep sounds on Android](/journal/record-sounds-android/) shows how.
 
 In a park or on someone else's property, follow local rules, and ask people before you record them, as Google's guide reminds you.
 

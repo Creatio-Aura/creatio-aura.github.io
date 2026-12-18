@@ -43,7 +43,7 @@ const page = ({ path, title, description, body }) => `<!doctype html>
   <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=2026-12-17-4">
-  <link rel="stylesheet" href="/compare/compare.css?v=2026-12-17">
+  <link rel="stylesheet" href="/compare/compare.css?v=2026-12-18">
   <script src="/stars.js?v=2026-12-07" defer></script>
 </head>
 <body class="cmp-page">
@@ -67,8 +67,8 @@ const band = (h, p) => `    <div class="cmp-band"><h2>${h}</h2><p>${p}</p>${BADG
 // ---------- the list ----------
 writeFileSync(join(SITE, 'compare', 'index.html'), (mkdirSync(join(SITE, 'compare'), { recursive: true }), page({
   path: '/compare/',
-  title: 'Effugium Aura vs other sleep sound apps · Creatio Aura',
-  description: 'How Effugium Aura compares with White Noise Lite, Rain Rain, BetterSleep and Calm: features and prices, from each app\'s own App Store page.',
+  title: 'Sleep sound app alternatives: Effugium Aura compared · Creatio Aura',
+  description: 'Looking for an alternative to White Noise Lite, Rain Rain, BetterSleep or Calm? How Effugium Aura compares on features and price, from each app\'s own App Store page.',
   body: `    <div class="cmp-hero">
       <h1>Effugium Aura vs the others</h1>
       <p>Most sleep sound apps give you their sounds. Effugium Aura is built for yours: record them or bring them in, place each one around you in 3D, and play them all night. Here's how it compares with apps people often try first.</p>
@@ -93,12 +93,14 @@ for (const a of D.apps) {
   mkdirSync(join(SITE, 'compare', a.id), { recursive: true });
   writeFileSync(join(SITE, 'compare', a.id, 'index.html'), page({
     path: `/compare/${a.id}/`,
-    title: `Effugium Aura vs ${a.name} · Creatio Aura`,
-    description: `Effugium Aura and ${a.name} side by side: features, how you pay, and where they differ. Details from ${a.name}'s own App Store page, checked ${a.checked}.`,
+    // "<app> alternative" is searched more than "<us> vs <app>" (Andrew, 2026-12-18: SEO item 3).
+    title: `${a.short || a.name} alternative: Effugium Aura vs ${a.short || a.name} · Creatio Aura`,
+    description: `Looking for a ${a.name} alternative? Effugium Aura and ${a.name} side by side: features, how you pay, and where they differ, from ${a.name}'s own App Store page (checked ${a.checked}).`,
     body: `    <div class="cmp-hero">
       <div class="vs-names"><span class="us">Effugium Aura</span><i>VS</i><span>${esc(a.name)}</span></div>
       <h1>Effugium Aura vs ${esc(a.name)}</h1>
       <p>${esc(a.lead)}</p>
+      <p class="cmp-alt">Looking for a ${esc(a.name)} alternative for the sounds you play at night? Here’s how Effugium Aura compares.</p>
       ${BADGES}
     </div>
     <section class="cmp-sec">
@@ -126,5 +128,14 @@ ${band('Try Effugium Aura', 'Free to download on iPhone and Android.')}
     <p class="checked">${esc(a.name)}'s details are from ${store}, checked ${esc(a.checked)}. Effugium Aura's are from version ${esc(D.ourVersion)}. ${esc(a.name)} is a trademark of its owner; we're not affiliated with ${esc(a.by)}. Something wrong? Email <a href="mailto:contact@creatio-aura.com">contact@creatio-aura.com</a>.</p>
     <p class="cmp-more"><a href="/compare/">← All comparisons</a></p>`,
   }));
+}
+// The cards on the Effugium page (Andrew, 2026-12-18: "larger ... more of a card style with a short description").
+{
+  const file = join(SITE, 'effugium', 'index.html');
+  const html = readFileSync(file, 'utf8');
+  const cards = D.apps.map((a) => `      <a class="cmp-card" href="/compare/${a.id}/"><h3>Effugium Aura<em>vs</em>${esc(a.name)}</h3><span class="by">by ${esc(a.by)}</span><p>${esc(a.card)}</p><span class="go">Full comparison →</span></a>`).join('\n');
+  const out = html.replace(/(<!-- compare:cards[^>]*-->)[\s\S]*?(<!-- \/compare:cards -->)/, `$1\n      <div class="cmp-grid">\n${cards}\n      </div>\n      $2`);
+  if (out === html && !html.includes('class="cmp-grid"')) throw new Error('compare:cards markers not found on the Effugium page');
+  writeFileSync(file, out);
 }
 console.log(`compare: ${D.apps.length + 1} pages written`);

@@ -467,3 +467,10 @@ fieldset legend { margin-bottom: 10px; }
 
 /* The Effugium page's link to the comparisons (2026-12-17), under the chips. */
 .eff-page .project-hero .eff-compare-btn { align-self: flex-start; }
+
+/* "How it compares" on the Effugium page: big cards, one per app (Andrew, 2026-12-18). Card look in compare.css. */
+.eff-compare { padding-top: 40px; padding-bottom: 56px; text-align: center; max-width: 980px; }
+.eff-compare h2 { font-size: clamp(32px, 4.6vw, 48px); }
+.eff-compare-lead { color: var(--text-soft); max-width: 640px; margin: 12px auto 0; }
+.eff-compare .cmp-grid { margin-top: 28px; }
+.eff-compare .button { margin-top: 26px; }

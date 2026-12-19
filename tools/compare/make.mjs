@@ -46,7 +46,7 @@ const page = ({ path, title, description, body }) => `<!doctype html>
   <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=2026-12-18-2">
-  <link rel="stylesheet" href="/compare/compare.css?v=2026-12-18">
+  <link rel="stylesheet" href="/compare/compare.css?v=2026-12-19">
   <script src="/stars.js?v=2026-12-07" defer></script>
 </head>
 <body class="cmp-page">

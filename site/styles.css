@@ -488,3 +488,6 @@ fieldset legend { margin-bottom: 10px; }
 .eff-compare-lead { color: var(--text-soft); max-width: 640px; margin: 12px auto 0; }
 .eff-compare .cmp-grid { margin-top: 28px; }
 .eff-compare .button { margin-top: 26px; }
+
+/* How we use AI (/ai/): room above the Credits sub-headings */
+.page h3 { margin: 30px 0 8px; }

@@ -147,7 +147,7 @@ ${body}
   <footer class="site-footer">
     <div class="wrap">
       <span>© 2026 Creatio Aura Ltd.</span>
-      <nav aria-label="Footer"><a href="/">Home</a><a href="/journal/">Journal</a><a href="/news/">News</a><a href="/journal/feed.xml">RSS</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="https://www.linkedin.com/company/creatio-aura/">LinkedIn</a><a href="https://www.facebook.com/creatioaura">Facebook</a><a href="https://www.instagram.com/creatioaura/">Instagram</a><a href="https://www.youtube.com/@CreatioAura">YouTube</a><a href="mailto:contact@creatio-aura.com">contact@creatio-aura.com</a></nav>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/journal/">Journal</a><a href="/news/">News</a><a href="/journal/feed.xml">RSS</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/ai/">How we use AI</a><a href="https://www.linkedin.com/company/creatio-aura/">LinkedIn</a><a href="https://www.facebook.com/creatioaura">Facebook</a><a href="https://www.instagram.com/creatioaura/">Instagram</a><a href="https://www.youtube.com/@CreatioAura">YouTube</a><a href="mailto:contact@creatio-aura.com">contact@creatio-aura.com</a></nav>
     </div>
   </footer>
 </body>
@@ -664,7 +664,7 @@ for (const rel of readdirSync(OUT, { recursive: true })) {
 // His asks: the same header everywhere, always showing every option, and breadcrumbs under it on every page but the
 // home page. Each page's own header (or none) is swapped for this one here, at build time, so there's one source.
 {
-  const NAMES = { effugium: 'Effugium Aura', ignis: 'Ignis Aura', secessio: 'Secessio Aura', 'familia-arbor': 'Familia Arbor Aura', guide: 'User guide', testers: 'Testers', journal: 'Journal', news: 'News', privacy: 'Privacy', terms: 'Terms', support: 'Support', beta: 'Beta', waitlist: 'Waiting list', 'ignis-aura-web': 'Ignis Aura on the web', 'sign-in': 'Sign in', compare: 'Compare', 'white-noise-lite': 'White Noise Lite', 'rain-rain': 'Rain Rain', bettersleep: 'BetterSleep', calm: 'Calm' };
+  const NAMES = { effugium: 'Effugium Aura', ignis: 'Ignis Aura', secessio: 'Secessio Aura', 'familia-arbor': 'Familia Arbor Aura', guide: 'User guide', testers: 'Testers', journal: 'Journal', news: 'News', privacy: 'Privacy', terms: 'Terms', support: 'Support', beta: 'Beta', waitlist: 'Waiting list', 'ignis-aura-web': 'Ignis Aura on the web', 'sign-in': 'Sign in', compare: 'Compare', 'white-noise-lite': 'White Noise Lite', 'rain-rain': 'Rain Rain', bettersleep: 'BetterSleep', calm: 'Calm', ai: 'How we use AI' };
   const homeHtml = readFileSync(join(OUT, 'index.html'), 'utf8');
   const logo = (homeHtml.match(/<a class="brand" href="\/">\s*(<svg[\s\S]*?<\/svg>)/) || [])[1] || '';
   // Effugium Aura, its User guide and Compare are always in view (Andrew, 2026-12-17: "I am having trouble finding

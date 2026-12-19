@@ -350,6 +350,20 @@ fieldset legend { margin-bottom: 10px; }
 .store-badge.google-play img { height: calc(var(--badge-h) * 250 / 168 + 0.1px); aspect-ratio: 646 / 250; margin: calc(var(--badge-h) * -41 / 168); }
 /* A button in a badge row (the home hero's "See our projects") takes the badges' height, phones included. */
 .store-badges .button { min-height: var(--badge-h); }
+
+/* Store QR (2026-12-18, Andrew's pick A of notes/1.0.4/mocks-qr): beside every set of store badges, a code to scan
+   with a phone, on computers only (a phone can't scan its own screen; an iPad held sideways with no mouse shows the
+   badges alone). tools/journal/build.mjs puts it in and draws it; the app icon sits in the code's clear middle. */
+.store-qr { display: none; }
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .store-qr { display: flex; align-items: center; gap: 14px; width: fit-content; max-width: 440px; padding: 10px 16px 10px 10px;
+    background: var(--card); border: 1px solid var(--card-line); border-radius: 16px; text-align: start; }
+}
+.store-qr-code { position: relative; flex: none; width: 112px; height: 112px; }
+.store-qr-code img { display: block; width: 112px; height: 112px; border-radius: 10px; }
+.store-qr-code .store-qr-icon { position: absolute; inset: 0; margin: auto; width: 24px; height: 24px; border-radius: 6px; }
+.store-qr-text b { display: block; color: var(--text); font-size: 1rem; }
+.store-qr-text small { display: block; color: var(--text-soft); font-size: 0.9rem; line-height: 1.4; margin-top: 2px; }
 /* On phones a little smaller, still over Apple's 40 px, so the two fit side by side from 360 px wide. */
 @media (max-width: 560px) {
   .store-badges { --badge-h: 46px; }

@@ -119,7 +119,7 @@ function page({ title, description, canonical, ogType, jsonld, body, current, im
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=2026-12-18-1">
+  <link rel="stylesheet" href="/styles.css?v=2026-12-18-2">
   <script src="/stars.js" defer></script>${/<video\b[^>]*\bdata-lazy/.test(body) ? `
   <!-- The post's clips load and play only near the screen, and never with Reduce Motion on. -->
   <script src="/lazy-video.js?v=2026-12-14" defer></script>` : ''}
@@ -512,7 +512,7 @@ function qrBlock(ct) {
     writeFileSync(join(QR_DIR, `${name}.svg`), qrSvg(`${SITE}/effugium/get/?c=${name}`));
     qrMade.add(name);
   }
-  return `<div class="store-qr"><span class="store-qr-code"><img src="/images/qr/${name}.svg" alt="QR code: scan it with your phone's camera to get Effugium Aura" width="112" height="112"><img class="store-qr-icon" src="/images/effugium-icon.png" alt="" width="24" height="24"></span><span class="store-qr-text"><b>Scan with your phone's camera</b><small>It opens Effugium Aura in the App Store or on Google Play, whichever your phone uses.</small></span></div>`;
+  return `<div class="store-qr"><span class="store-qr-code"><img src="/images/qr/${name}.svg" alt="QR code: scan it with your phone's camera to get Effugium Aura" width="224" height="224"><img class="store-qr-icon" src="/images/effugium-icon.png" alt="" width="48" height="48"></span><span class="store-qr-text"><b>Scan with your phone's camera</b><small>It opens Effugium Aura in the App Store or on Google Play, whichever your phone uses.</small></span></div>`;
 }
 // The page the codes open: straight on to the phone's own store; anything else (or no JavaScript) sees both badges.
 {
@@ -524,7 +524,7 @@ function qrBlock(ct) {
   <title>Get Effugium Aura · Creatio Aura</title>
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="/styles.css?v=2026-12-18-1">
+  <link rel="stylesheet" href="/styles.css?v=2026-12-18-2">
   <script>
   (function () {
     var c = (new URLSearchParams(location.search).get('c') || 'qr').replace(/[^a-z0-9_]/gi, '').slice(0, 30) || 'qr';

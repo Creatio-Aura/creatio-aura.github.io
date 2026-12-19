@@ -33,6 +33,8 @@ Some people like their white noise all night. Others only want it while they fal
 
 Both end the same way: the sound is there, and then it isn't.
 
+Phone out of reach on the nightstand? [Sleep sounds on Apple Watch](/journal/sleep-sounds-on-apple-watch/) shows how to pause or turn the sound down from your wrist, and set a sleep timer there with an app that has its own watch app.
+
 ## Stop sleep sounds on a timer on Android
 
 On Android, the simplest way is a sleep timer in the app that's playing:

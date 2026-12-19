@@ -50,7 +50,7 @@ Any editor that can cut and fade will do, on a computer or a phone.
 4. **Cut where the wave crosses zero.** If your editor has a "snap to zero crossings" option, turn it on. A cut where the wave is at its middle line doesn't click.
 5. **Listen across the join.** Set the editor to loop and listen to the moment it starts again, three or four times. If you can still hear it, blend over a longer time, or pick another stretch.
 
-Save it as a new file, so your original recording stays as it was.
+Save it as a new file, so your original recording stays as it was. Once the loop is clean, you can layer it with others, like rain over your fan, each at its own volume: see [Build your own soundscape](/journal/build-your-own-soundscape/).
 
 ## How long should a loop be?
 

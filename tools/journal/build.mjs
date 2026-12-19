@@ -6,6 +6,7 @@
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { createRequire } from 'node:module';
 import { allPosts, config, esc, imageSize, longDate, monthOf, rfc822, ROOT, shortDate } from './posts.mjs';
 
 const args = process.argv.slice(2);
@@ -118,7 +119,7 @@ function page({ title, description, canonical, ogType, jsonld, body, current, im
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=2026-12-17-4">
+  <link rel="stylesheet" href="/styles.css?v=2026-12-18-1">
   <script src="/stars.js" defer></script>${/<video\b[^>]*\bdata-lazy/.test(body) ? `
   <!-- The post's clips load and play only near the screen, and never with Reduce Motion on. -->
   <script src="/lazy-video.js?v=2026-12-14" defer></script>` : ''}
@@ -477,6 +478,91 @@ for (const rel of readdirSync(OUT, { recursive: true })) {
   writeFileSync(file, withPreview);
 }
 
+const STORE_CFG = config.storeLinks || {};
+// ---------- QR codes beside the store badges ----------
+// Andrew, 2026-12-18 (mockups notes/1.0.4/mocks-qr, his pick A, then "it would also be displayed along all the other
+// badges on computers where we have them"): beside every set of store badges, a QR code to scan with a phone. It opens
+// /effugium/get/?c=<campaign>, which sends an iPhone or iPad to the App Store and an Android phone to Google Play, each
+// with the page it was scanned from as the campaign name (qr_<page>, the page's own web_<page> with qr_ in front of
+// it), so App Store Connect and Play Console count scans by page. Shown on computers only (styles.css "Store QR").
+const qrcode = createRequire(import.meta.url)('./vendor/qrcode.cjs');
+const QR_DIR = join(OUT, 'images', 'qr');
+const qrMade = new Set();
+// The code as an SVG: dark squares on a light tile (cameras read dark on light best), 3 modules of quiet room, and the
+// middle left clear for the app's icon (laid over it in the page). High error correction reads it with the middle gone.
+function qrSvg(text) {
+  const q = qrcode(0, 'H');
+  q.addData(text);
+  q.make();
+  const n = q.getModuleCount(), m = 3, size = n + m * 2;
+  let hole = Math.round(n * 0.24); if (hole % 2 !== n % 2) hole++;
+  const lo = (n - hole) / 2, hi = lo + hole;
+  let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    if (!q.isDark(r, c) || (r >= lo && r < hi && c >= lo && c < hi)) continue;
+    d += `M${c + m} ${r + m}h1v1h-1z`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges"><rect width="${size}" height="${size}" rx="2" fill="#fbf6ee"/><path fill="#1a1530" d="${d}"/></svg>\n`;
+}
+const qrCampaign = (ct) => `qr_${ct.replace(/^web_/, '')}`.slice(0, 30);
+function qrBlock(ct) {
+  const name = qrCampaign(ct);
+  if (!qrMade.has(name)) {
+    mkdirSync(QR_DIR, { recursive: true });
+    writeFileSync(join(QR_DIR, `${name}.svg`), qrSvg(`${SITE}/effugium/get/?c=${name}`));
+    qrMade.add(name);
+  }
+  return `<div class="store-qr"><span class="store-qr-code"><img src="/images/qr/${name}.svg" alt="QR code: scan it with your phone's camera to get Effugium Aura" width="112" height="112"><img class="store-qr-icon" src="/images/effugium-icon.png" alt="" width="24" height="24"></span><span class="store-qr-text"><b>Scan with your phone's camera</b><small>It opens Effugium Aura in the App Store or on Google Play, whichever your phone uses.</small></span></div>`;
+}
+// The page the codes open: straight on to the phone's own store; anything else (or no JavaScript) sees both badges.
+{
+  const id = STORE_CFG.appStoreId, pt = STORE_CFG.appStorePt || '', play = STORE_CFG.playId, src = STORE_CFG.utmSource || 'creatio-aura.com';
+  const page = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Get Effugium Aura · Creatio Aura</title>
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/styles.css?v=2026-12-18-1">
+  <script>
+  (function () {
+    var c = (new URLSearchParams(location.search).get('c') || 'qr').replace(/[^a-z0-9_]/gi, '').slice(0, 30) || 'qr';
+    var ua = navigator.userAgent;
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var android = /Android/.test(ua);
+    var apple = 'https://apps.apple.com/app/apple-store/id${id}?' + (${JSON.stringify(pt)} ? 'pt=' + ${JSON.stringify(pt)} + '&ct=' + c + '&' : '') + 'mt=8';
+    var tags = 'utm_source=${src}&utm_medium=qr&utm_campaign=' + c;
+    var google = 'https://play.google.com/store/apps/details?id=${play}&' + tags + '&referrer=' + encodeURIComponent(tags);
+    if (ios) location.replace(apple);
+    else if (android) location.replace(google);
+    window.storeLinks = { apple: apple, google: google };
+  })();
+  </script>
+</head>
+<body>
+  <main class="wrap project-hero" style="padding-top:48px">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <h1 class="project-title effugium">Effugium Aura</h1>
+      <p class="tagline">Opening your phone's store…</p>
+      <p>If nothing happens, pick your store:</p>
+      <div class="actions-left store-badges" data-qr="no"><a class="store-badge app-store" href="https://apps.apple.com/app/id${id}"><img src="/images/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a><a class="store-badge google-play" href="https://play.google.com/store/apps/details?id=${play}"><img src="/images/badges/google-play.png" alt="Get it on Google Play" width="646" height="250"></a></div>
+      <p><a href="/effugium/">More about Effugium Aura</a></p>
+    </div>
+  </main>
+  <script>
+  if (window.storeLinks) {
+    document.querySelector('.store-badge.app-store').href = window.storeLinks.apple;
+    document.querySelector('.store-badge.google-play').href = window.storeLinks.google;
+  }
+  </script>
+</body>
+</html>
+`;
+  mkdirSync(join(OUT, 'effugium', 'get'), { recursive: true });
+  writeFileSync(join(OUT, 'effugium', 'get', 'index.html'), page);
+}
+
 // ---------- store links and visit counts ----------
 // Andrew, 2026-12-09: "do it 1 and 2". (1) Every App Store and Google Play link on the site gets the page it's on as
 // a campaign name, so App Store Connect (pt + ct) and Play Console (utm_source + utm_campaign) show which page sent
@@ -516,6 +602,10 @@ for (const rel of readdirSync(OUT, { recursive: true })) {
     campaignsSeen.set(ct, rel);
   }
   let out = html;
+  // A QR code after each set of store badges (above), except on the page the codes open.
+  if (STORE_CFG.appStoreId && rel.replace(/\\/g, '/') !== 'effugium/get/index.html') {
+    out = out.replace(/(<div class="[^"]*\bstore-badges\b[^"]*"(?![^>]*data-qr="no")[^>]*>[\s\S]*?<\/div>)(?!<div class="store-qr")/g, (m) => m + qrBlock(ct));
+  }
   // Every local picture gets its real width and height (website SEO plan, Dec 2026), so the page keeps its room
   // before it arrives. CSS sets the size on show; these give the shape.
   out = out.replace(/<img (?![^>]*\bwidth=)([^>]*?)src="(\/[^"]+\.(?:jpe?g|png|gif|webp))"/g, (m, pre, src) => {

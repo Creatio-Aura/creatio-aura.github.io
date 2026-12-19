@@ -424,6 +424,618 @@
      "Effugium Aura is built round your own sounds and where they sit around you. Use both if you like: one for a story, one for the rain outside your window."
     ]
    ]
+  },
+  {
+   "id": "endel",
+   "name": "Endel",
+   "by": "Endel",
+   "rating": "4.6 \u00b7 34K ratings",
+   "checked": "19 Dec 2026",
+   "url": "https://apps.apple.com/us/app/endel-focus-sleep-sounds/id1346247457",
+   "card": "Soundscapes its AI makes as you listen, by subscription or a Lifetime purchase. Effugium Aura plays sounds you record or bring in, placed around you in 3D.",
+   "lead": "Endel makes soundscapes with AI as you listen, using things like where you are and your heart rate, for focus, rest, sleep and walking. Effugium Aura is built round your own recordings, placed around you in 3D. Here's how they compare, from Endel's own App Store page.",
+   "rows": [
+    [
+     "Record your own sounds",
+     "",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Bring in sounds you have",
+     "From Files and other apps",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Place sounds around you in 3D",
+     "In front, behind, to the sides, above, below",
+     "y",
+     "p",
+     "Spatial Orbit, \"an immersive Spatial Audio experience\", is one of its soundscapes"
+    ],
+    [
+     "Mix several sounds",
+     "",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Works offline",
+     "",
+     "y",
+     "y",
+     "\"All soundscapes are available offline\""
+    ],
+    [
+     "Apple Watch app",
+     "",
+     "y",
+     "y",
+     "Apple Watch is in its compatibility list"
+    ],
+    [
+     "Pay once",
+     "A one-time Lifetime purchase",
+     "y",
+     "y",
+     "\"a one-time Lifetime purchase\""
+    ],
+    [
+     "Not used to track you",
+     "App Store privacy label",
+     "y",
+     "n",
+     "Lists Identifiers used to track you"
+    ]
+   ],
+   "price": [
+    [
+     "Free",
+     "$0",
+     [
+      "Free to download, with in-app purchases",
+      "Its listing mentions a Free Edition"
+     ]
+    ],
+    [
+     "Premium, monthly",
+     "$2.99 to $19.99 a month",
+     [
+      "Its listing shows 1 Month at $2.99, $7.49 and $19.99"
+     ]
+    ],
+    [
+     "Premium, yearly",
+     "$34.99 to $119.99 a year",
+     [
+      "Its listing shows 12 Months at $34.99, $59.99 and $119.99"
+     ]
+    ],
+    [
+     "Premium, Lifetime",
+     "$124.99 once",
+     [
+      "\"a one-time Lifetime purchase\""
+     ]
+    ]
+   ],
+   "priceNote": "In-app purchases on its US App Store page, checked 19 Dec 2026: 12 Months $119.99, 1 Month $19.99, 1 Month $2.99, 12 Months $119.99, 12 Months $34.99, 12 Months $59.99, 12 Months $119.99, 1 Month $7.49, Lifetime $124.99, Special Offer $119.99.",
+   "diff": [
+    [
+     "Made for you, or chosen by you",
+     "Endel's soundscapes are made by its AI as you listen, from inputs like where you are, your surroundings and your heart rate. Premium adds more soundscapes, including Colored Noise, Rainy Outside and Spatial Orbit.",
+     "Effugium Aura plays the sounds you pick: the 20 that come with it, free in Free and Pro, or your own, recorded in the app or brought in. You put each one in one of 15 places around you in 3D."
+    ],
+    [
+     "How you pay",
+     "Endel's listing shows monthly and yearly plans and a one-time Lifetime purchase of $124.99. Its privacy label lists identifiers used to track you.",
+     "Effugium Aura's Free has no ads and plays as long as you like. Pro is $8 a month, or $60 once until 31 January, then $80. Its privacy label says it isn't used to track you."
+    ]
+   ]
+  },
+  {
+   "id": "hatch-sleep",
+   "name": "Hatch Sleep",
+   "by": "Hatch Baby",
+   "rating": "4.5 \u00b7 62K ratings",
+   "checked": "19 Dec 2026",
+   "url": "https://apps.apple.com/us/app/hatch-sleep/id1158048301",
+   "card": "The app for Hatch's Restore, Rest and Rest+ devices, with a Hatch+ subscription. Effugium Aura plays your own sounds around you in 3D, and Pro can be bought once.",
+   "lead": "Hatch Sleep is the app that controls Hatch's bedside devices: Restore, Rest and Rest+. Effugium Aura is an app for your own sounds, placed around you in 3D. Here's how they compare, from Hatch Sleep's own App Store page.",
+   "rows": [
+    [
+     "Record your own sounds",
+     "",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Bring in sounds you have",
+     "From Files and other apps",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Place sounds around you in 3D",
+     "In front, behind, to the sides, above, below",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Mix several sounds",
+     "",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Apple Watch app",
+     "",
+     "y",
+     "n",
+     "Not in its compatibility list"
+    ],
+    [
+     "Pay once",
+     "A one-time Lifetime purchase",
+     "y",
+     "n",
+     "Hatch+ \"offers auto-renewing subscriptions\""
+    ],
+    [
+     "Not used to track you",
+     "App Store privacy label",
+     "y",
+     "y",
+     "Its privacy label lists no data used to track you"
+    ]
+   ],
+   "price": [
+    [
+     "Free",
+     "$0",
+     [
+      "Free to download, with in-app purchases",
+      "Controls Hatch's Restore, Rest and Rest+"
+     ]
+    ],
+    [
+     "Hatch+, monthly",
+     "$4.89 to $6.99 a month",
+     [
+      "Auto-renewing, says its listing"
+     ]
+    ],
+    [
+     "Hatch+, yearly",
+     "$48.99 to $69.99 a year",
+     [
+      "Auto-renewing, says its listing"
+     ]
+    ]
+   ],
+   "priceNote": "In-app purchases on its US App Store page, checked 19 Dec 2026: Yearly $69.99, Monthly $6.99, Yearly $48.99, Monthly $4.89, Monthly $5.99, Yearly $59.99, Monthly $4.89, Yearly $48.99, Monthly $6.99, Yearly $69.99. Its listing gives no prices for the Hatch devices.",
+   "diff": [
+    [
+     "A bedside device, or an app",
+     "Hatch Sleep controls Hatch's own devices: Restore, with a sunrise alarm and sleep sounds, and Rest and Rest+, made for children. Hatch+ is a subscription.",
+     "Effugium Aura is an app, with no extra device. Your sounds, the 20 that come with it or your own recordings, sit around you in 3D. Pro is $8 a month, or $60 once until 31 January, then $80."
+    ]
+   ]
+  },
+  {
+   "id": "mynoise",
+   "name": "myNoise",
+   "by": "myNoise BVBA",
+   "rating": "4.7 \u00b7 1.3K ratings",
+   "checked": "19 Dec 2026",
+   "url": "https://apps.apple.com/us/app/mynoise-the-soundscape-app/id1523675125",
+   "card": "Over 350 soundscapes you shape with sliders, no ads, bought once. Effugium Aura is built for sounds you record or bring in, placed around you in 3D.",
+   "lead": "myNoise has over 350 soundscapes, each with its own sliders, and one purchase unlocks them all. Effugium Aura is built round sounds you record or bring in, placed around you in 3D. Here's how they compare, from myNoise's own App Store page.",
+   "rows": [
+    [
+     "Record your own sounds",
+     "",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Bring in sounds you have",
+     "From Files and other apps",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Place sounds around you in 3D",
+     "In front, behind, to the sides, above, below",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Head tracking with AirPods",
+     "Sounds stay put as you turn",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Mix several sounds",
+     "",
+     "y",
+     "y",
+     "\"combine up to 10 sliders taken from any soundscape\""
+    ],
+    [
+     "Timer that fades out",
+     "",
+     "y",
+     "y",
+     "\"the Medium fade in the timer and alarm settings\""
+    ],
+    [
+     "Works offline",
+     "",
+     "y",
+     "y",
+     "\"Offline listening\""
+    ],
+    [
+     "Apple Watch app",
+     "",
+     "y",
+     "n",
+     "Not in its compatibility list"
+    ],
+    [
+     "No ads",
+     "",
+     "y",
+     "y",
+     "\"No ads, no subscription\""
+    ],
+    [
+     "Pay once",
+     "A one-time Lifetime purchase",
+     "y",
+     "y",
+     "\"One purchase, for life\""
+    ],
+    [
+     "Not used to track you",
+     "App Store privacy label",
+     "y",
+     "y",
+     "Its privacy label lists no data used to track you"
+    ]
+   ],
+   "price": [
+    [
+     "Free",
+     "$0",
+     [
+      "Free to download, no ads, no subscription"
+     ]
+    ],
+    [
+     "Full Access",
+     "$19.99",
+     [
+      "\"Unlock everything once and keep it\""
+     ]
+    ],
+    [
+     "All You Can Hear",
+     "$14.99",
+     [
+      "Its listing doesn't say how this differs from Full Access"
+     ]
+    ]
+   ],
+   "priceNote": "In-app purchases on its US App Store page, checked 19 Dec 2026: Full Access $19.99, All You Can Hear $14.99.",
+   "diff": [
+    [
+     "Shaping sounds, or bringing your own",
+     "myNoise gives you over 350 soundscapes, each with its own sliders, and its Creation Mode builds a new one from up to 10 sliders taken from any soundscape.",
+     "Effugium Aura is built for the sounds you have: the fan you're used to, the rain on your porch, recorded in the app or brought in. Then you put each one in one of 15 places around you in 3D."
+    ],
+    [
+     "Paying once",
+     "myNoise is free to download with no ads and no subscription, and its listing says one purchase unlocks everything, for life.",
+     "Effugium Aura's Free has no ads either. Pro is $8 a month, or Lifetime: $60 once until 31 January, then $80."
+    ]
+   ]
+  },
+  {
+   "id": "dark-noise",
+   "name": "Dark Noise",
+   "by": "Dark Noise LLC",
+   "rating": "4.8 \u00b7 3.7K ratings",
+   "checked": "19 Dec 2026",
+   "url": "https://apps.apple.com/us/app/dark-noise-ambient-sounds/id1465439395",
+   "card": "More than 50 sounds to mix, with a fade-out timer, widgets and a Lifetime option. Effugium Aura is built for your own recordings, placed around you in 3D.",
+   "lead": "Dark Noise has more than 50 sounds to mix, with a fade-out timer, widgets, themes and Siri Shortcuts. Effugium Aura is built round your own recordings, placed around you in 3D. Here's how they compare, from Dark Noise's own App Store page.",
+   "rows": [
+    [
+     "Record your own sounds",
+     "",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Bring in sounds you have",
+     "From Files and other apps",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Place sounds around you in 3D",
+     "In front, behind, to the sides, above, below",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Mix several sounds",
+     "",
+     "y",
+     "y",
+     "\"Create custom mixes\""
+    ],
+    [
+     "Timer that fades out",
+     "",
+     "y",
+     "y",
+     "\"Set a timer to fade out noise\""
+    ],
+    [
+     "Apple Watch app",
+     "",
+     "y",
+     "n",
+     "Not in its compatibility list"
+    ],
+    [
+     "Pay once",
+     "A one-time Lifetime purchase",
+     "y",
+     "y",
+     "\"Dark Noise Pro Lifetime\" is one of its in-app purchases"
+    ],
+    [
+     "Not used to track you",
+     "App Store privacy label",
+     "y",
+     "y",
+     "Its privacy label lists no data used to track you"
+    ]
+   ],
+   "price": [
+    [
+     "Free",
+     "$0",
+     [
+      "Free to download, with in-app purchases"
+     ]
+    ],
+    [
+     "Dark Noise Pro",
+     "$0.99 to $19.99",
+     [
+      "Four Pro prices on its listing; it doesn't say which is monthly or yearly"
+     ]
+    ],
+    [
+     "Dark Noise Pro Lifetime",
+     "$49.99 once",
+     [
+      "One of its in-app purchases"
+     ]
+    ]
+   ],
+   "priceNote": "In-app purchases on its US App Store page, checked 19 Dec 2026: Dark Noise Pro $19.99, Dark Noise Pro $2.99, Dark Noise Pro $19.99, Dark Noise Pro Lifetime $49.99, Dark Noise Pro $0.99.",
+   "diff": [
+    [
+     "Ready-made sounds, or your own",
+     "Dark Noise gives you more than 50 sounds, each with an animated icon, to mix as you like. It also has widgets, ten themes, AirPlay and Siri Shortcuts.",
+     "Effugium Aura comes with 20 sounds, free in Free and Pro, but it's built for yours: recorded in the app or brought in, then placed around you in 3D."
+    ]
+   ]
+  },
+  {
+   "id": "atmosphere",
+   "name": "Atmosphere",
+   "by": "Peak Pocket Studios",
+   "rating": "4.8 \u00b7 2.6K ratings",
+   "checked": "19 Dec 2026",
+   "url": "https://apps.apple.com/us/app/atmosphere-relaxing-sounds/id1259186300",
+   "card": "More than 70 sounds to mix, free with ads or ad-free for $4.99. Effugium Aura is for your own recordings, placed around you in 3D, with no ads.",
+   "lead": "Atmosphere: Relaxing Sounds has more than 70 sounds in places like Beach, Forest and City, plus binaural beats. Effugium Aura is built round your own recordings, placed around you in 3D. Here's how they compare, from Atmosphere's own App Store page.",
+   "rows": [
+    [
+     "Record your own sounds",
+     "",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Bring in sounds you have",
+     "From Files and other apps",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Place sounds around you in 3D",
+     "In front, behind, to the sides, above, below",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Mix several sounds",
+     "",
+     "y",
+     "y",
+     "\"Mix sounds between any environment\""
+    ],
+    [
+     "Timer that fades out",
+     "",
+     "y",
+     "y",
+     "\"Fadeout effect when the timer ends\""
+    ],
+    [
+     "Apple Watch app",
+     "",
+     "y",
+     "n",
+     "Not in its compatibility list"
+    ],
+    [
+     "No ads",
+     "",
+     "y",
+     "n",
+     "\"You can now remove the ads with the in app purchase\""
+    ],
+    [
+     "Not used to track you",
+     "App Store privacy label",
+     "y",
+     "n",
+     "Lists Identifiers used to track you"
+    ]
+   ],
+   "price": [
+    [
+     "Free",
+     "$0",
+     [
+      "More than 70 sounds, with ads"
+     ]
+    ],
+    [
+     "Atmosphere Ad-free",
+     "$4.99",
+     [
+      "Removes the ads, says its listing",
+      "Its only in-app purchase"
+     ]
+    ]
+   ],
+   "priceNote": "In-app purchases on its US App Store page, checked 19 Dec 2026: Atmosphere Ad-free $4.99.",
+   "diff": [
+    [
+     "Ready-made sounds, or your own",
+     "Atmosphere groups its sounds into places like Beach, Forest, City, Home and Underwater. You can mix sounds from any of them, set each one's volume and save your mixes.",
+     "Effugium Aura is built for your own sounds, recorded in the app or brought in, and puts each one in one of 15 places around you in 3D."
+    ],
+    [
+     "Ads",
+     "Atmosphere is free with ads, and one $4.99 purchase removes them. Its privacy label lists identifiers used to track you.",
+     "Effugium Aura has no ads, in Free or Pro, and its privacy label says it isn't used to track you."
+    ]
+   ]
+  },
+  {
+   "id": "background-sounds",
+   "name": "Background Sounds",
+   "by": "Apple",
+   "checked": "19 Dec 2026",
+   "url": "https://support.apple.com/en-us/109346",
+   "source": "Apple's support page about Background Sounds",
+   "sub": "Background Sounds by Apple is built into iPhone, iPad, Mac and Apple Vision Pro. It isn't an App Store app, so its details here are from Apple's own support page.",
+   "card": "Free and built into iPhone, iPad and Mac: ocean, rain, noise and more, with a timer. Effugium Aura mixes your own sounds and places them around you in 3D.",
+   "lead": "Background Sounds is built into iPhone, iPad and Mac, free and a tap away in Control Center, with sounds like ocean, rain and bright noise. Effugium Aura is an app for your own sounds, mixed and placed around you in 3D. If a built-in sound is all you need, Background Sounds may be enough.",
+   "rows": [
+    [
+     "Record your own sounds",
+     "",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Bring in sounds you have",
+     "From Files and other apps",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Place sounds around you in 3D",
+     "In front, behind, to the sides, above, below",
+     "y",
+     "n",
+     "Its Equalizer has a Balance slider \"to shift sounds left or right\""
+    ],
+    [
+     "Head tracking with AirPods",
+     "Sounds stay put as you turn",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Mix several sounds",
+     "",
+     "y",
+     "n",
+     ""
+    ],
+    [
+     "Timer that fades out",
+     "",
+     "y",
+     "p",
+     "A timer stops the sounds \"at a specific time or after an amount of time\"; the page doesn't say it fades"
+    ],
+    [
+     "Apple Watch app",
+     "",
+     "y",
+     "n",
+     "The page names iPhone, iPad, Mac and Apple Vision Pro"
+    ]
+   ],
+   "price": [
+    [
+     "Built in",
+     "$0",
+     [
+      "On iPhone, iPad, Mac and Apple Vision Pro",
+      "Nothing to download or buy"
+     ]
+    ]
+   ],
+   "priceNote": "From Apple's support page, checked 19 Dec 2026: Background Sounds is part of iPhone, iPad, Mac and Apple Vision Pro, and needs iOS 15 or iPadOS 15 or later. On iPhone it's in Settings, Accessibility, Audio & Visual, Background Sounds, and in Control Center.",
+   "diff": [
+    [
+     "Built in, or an app",
+     "Background Sounds is part of your iPhone, iPad or Mac. You pick a sound and set the volume, and you can set a timer, keep it playing under other audio, and change its tone with the Equalizer.",
+     "Effugium Aura is an app you download. It mixes several sounds at once, your own or the 20 that come with it, and puts each one in one of 15 places around you in 3D. Its sleep timer fades the mix out when it ends."
+    ],
+    [
+     "Price",
+     "Background Sounds is free with your device.",
+     "Effugium Aura's Free costs nothing too, with no ads, and plays as long as you like. Pro adds places and longer recordings: $8 a month, or $60 once until 31 January, then $80."
+    ]
+   ]
   }
  ]
 }

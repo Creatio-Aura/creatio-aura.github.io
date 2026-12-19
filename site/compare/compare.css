@@ -5,6 +5,7 @@
 .cmp-hero > p { color: var(--text-soft); max-width: 700px; margin: 14px auto 0; }
 .cmp-hero > p.cmp-alt { color: var(--text-muted); font-size: 15.5px; margin-top: 10px; }
 .cmp-page .store-badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; margin-top: 22px; }
+.cmp-page .store-qr { margin: 16px auto 0; }
 
 .cmp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 40px; text-align: left; }
 .cmp-card { background: linear-gradient(180deg, var(--card), #191428); border: 1px solid var(--card-line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none; min-height: 200px; transition: border-color .2s, transform .2s, box-shadow .2s; }

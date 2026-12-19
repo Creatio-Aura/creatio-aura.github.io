@@ -14,6 +14,9 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SITE = join(HERE, '..', '..', 'site');
 const D = JSON.parse(readFileSync(join(HERE, 'compare-data.json'), 'utf8'));
+// "an Endel alternative", "a Calm alternative"; "Background Sounds' details".
+const an = (name) => (/^[aeiou]/i.test(name) ? 'an ' : 'a ') + name;
+const poss = (name) => name + (/s$/.test(name) ? "'" : "'s");
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const eff = readFileSync(join(SITE, 'effugium', 'index.html'), 'utf8');
 const footer = eff.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0];
@@ -43,7 +46,7 @@ const page = ({ path, title, description, body }) => `<!doctype html>
   <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=2026-12-18-2">
-  <link rel="stylesheet" href="/compare/compare.css?v=2026-12-18">
+  <link rel="stylesheet" href="/compare/compare.css?v=2026-12-19">
   <script src="/stars.js?v=2026-12-07" defer></script>
 </head>
 <body class="cmp-page">
@@ -61,14 +64,14 @@ ${body}
 </html>
 `;
 
-const about = `<div class="cmp-about"><b>About these comparisons.</b> Effugium Aura is ours. The other apps here aren't, and their makers haven't reviewed these pages. Every detail about them comes from their own App Store pages in the US store, checked on the date shown and linked where it's used. Apps change. If anything here is out of date or wrong, email <a href="mailto:contact@creatio-aura.com">contact@creatio-aura.com</a> and we'll fix it. The apps' names are trademarks of their owners; we're not affiliated with them.</div>`;
+const about = `<div class="cmp-about"><b>About these comparisons.</b> Effugium Aura is ours. The other apps here aren't, and their makers haven't reviewed these pages. Every detail about them comes from their own App Store pages in the US store, checked on the date shown and linked where it's used. Apple's Background Sounds is built in, not an App Store app, so its details come from Apple's own support page. Apps change. If anything here is out of date or wrong, email <a href="mailto:contact@creatio-aura.com">contact@creatio-aura.com</a> and we'll fix it. The apps' names are trademarks of their owners; we're not affiliated with them.</div>`;
 const band = (h, p) => `    <div class="cmp-band"><h2>${h}</h2><p>${p}</p>${BADGES}</div>`;
 
 // ---------- the list ----------
 writeFileSync(join(SITE, 'compare', 'index.html'), (mkdirSync(join(SITE, 'compare'), { recursive: true }), page({
   path: '/compare/',
   title: 'Sleep sound app alternatives: Effugium Aura compared · Creatio Aura',
-  description: 'Looking for an alternative to White Noise Lite, Rain Rain, BetterSleep or Calm? How Effugium Aura compares on features and price, from each app\'s own App Store page.',
+  description: 'Looking for an alternative to Calm, Endel, BetterSleep, myNoise, Dark Noise or White Noise Lite? How Effugium Aura compares on features and price, from each app\'s own App Store page.',
   body: `    <div class="cmp-hero">
       <h1>Effugium Aura vs the others</h1>
       <p>Most sleep sound apps give you their sounds. Effugium Aura is built for yours: record them or bring them in, place each one around you in 3D, and play them all night. Here's how it compares with apps people often try first.</p>
@@ -88,24 +91,27 @@ const mark = (v) => v === 'y' ? '<span class="tick" aria-label="Yes">✓</span>'
 const tiers = (list) => list.map(([n, amt, ul, then]) => `<div class="tier"><b>${esc(n)}</b><span class="amt">${esc(amt)}</span>${then ? `<span class="then">${esc(then)}</span>` : ''}<ul>${ul.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
 for (const a of D.apps) {
-  const [stars, count] = a.rating.split(' · ');
-  const store = `<a href="${esc(a.url)}" rel="noopener">${esc(a.name)}'s App Store page ↗</a>`;
+  const [stars, count] = (a.rating || '').split(' · ');
+  // a.source: where the facts come from when it isn't the app's App Store page (Background Sounds is built in).
+  const source = a.source || `${poss(a.name)} App Store page`;
+  const store = `<a href="${esc(a.url)}" rel="noopener">${esc(source)} ↗</a>`;
+  const sub = a.sub || `${a.name} by ${a.by} has ${count} and a ${stars} average on the US App Store.`;
   mkdirSync(join(SITE, 'compare', a.id), { recursive: true });
   writeFileSync(join(SITE, 'compare', a.id, 'index.html'), page({
     path: `/compare/${a.id}/`,
     // "<app> alternative" is searched more than "<us> vs <app>" (Andrew, 2026-12-18: SEO item 3).
     title: `${a.short || a.name} alternative: Effugium Aura vs ${a.short || a.name} · Creatio Aura`,
-    description: `Looking for a ${a.name} alternative? Effugium Aura and ${a.name} side by side: features, how you pay, and where they differ, from ${a.name}'s own App Store page (checked ${a.checked}).`,
+    description: `Looking for ${an(a.name)} alternative? Effugium Aura and ${a.name} side by side: features, how you pay, and where they differ, from ${a.source || `${poss(a.name)} own App Store page`} (checked ${a.checked}).`,
     body: `    <div class="cmp-hero">
       <div class="vs-names"><span class="us">Effugium Aura</span><i>VS</i><span>${esc(a.name)}</span></div>
       <h1>Effugium Aura vs ${esc(a.name)}</h1>
       <p>${esc(a.lead)}</p>
-      <p class="cmp-alt">Looking for a ${esc(a.name)} alternative for the sounds you play at night? Here’s how Effugium Aura compares.</p>
+      <p class="cmp-alt">Looking for ${esc(an(a.name))} alternative for the sounds you play at night? Here’s how Effugium Aura compares.</p>
       ${BADGES}
     </div>
     <section class="cmp-sec">
       <h2>Feature comparison</h2>
-      <p class="sub">${esc(a.name)} by ${esc(a.by)} has ${esc(count)} and a ${esc(stars)} average on the US App Store.</p>
+      <p class="sub">${esc(sub)}</p>
       <div class="ct-scroll"><table class="ct"><thead><tr><th scope="col">Feature</th><th scope="col">Effugium Aura</th><th scope="col">${esc(a.name)}</th></tr></thead><tbody>
 ${a.rows.map(([f, sub, us, them, q]) => `        <tr><th scope="row"><b>${esc(f)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${q ? `<small class="q">${esc(a.name)}: ${esc(q)}</small>` : ''}</th><td>${mark(us)}</td><td>${mark(them)}</td></tr>`).join('\n')}
       </tbody></table></div>
@@ -125,7 +131,7 @@ ${a.diff.map(([h, them, us]) => `      <h3>${esc(h)}</h3><p>${esc(them)}</p><p>$
 ${D.complaints.map(([c, u]) => `      <div class="comp"><b>${esc(c)}</b><p><strong>Effugium Aura:</strong> ${esc(u)}</p></div>`).join('\n')}
     </section>
 ${band('Try Effugium Aura', 'Free to download on iPhone and Android.')}
-    <p class="checked">${esc(a.name)}'s details are from ${store}, checked ${esc(a.checked)}. Effugium Aura's are from version ${esc(D.ourVersion)}. ${esc(a.name)} is a trademark of its owner; we're not affiliated with ${esc(a.by)}. Something wrong? Email <a href="mailto:contact@creatio-aura.com">contact@creatio-aura.com</a>.</p>
+    <p class="checked">${esc(poss(a.name))} details are from ${store}, checked ${esc(a.checked)}. Effugium Aura's are from version ${esc(D.ourVersion)}. ${esc(a.name)} is a trademark of its owner; we're not affiliated with ${esc(a.by)}. Something wrong? Email <a href="mailto:contact@creatio-aura.com">contact@creatio-aura.com</a>.</p>
     <p class="cmp-more"><a href="/compare/">← All comparisons</a></p>`,
   }));
 }

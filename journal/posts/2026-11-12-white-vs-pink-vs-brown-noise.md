@@ -54,7 +54,7 @@ You may come across grey, green or blue noise too. Grey noise is tuned so every 
 4. **Mix them, if you like.** A low brown noise underneath with rain on top is a common mix. There are no rules.
 5. **Choose how long it plays:** all night, or a timer that stops it or fades it out.
 
-For a baby's room, keep the machine well away from the crib and the volume low.
+For a baby's room, keep the machine well away from the crib and the volume low. For a partner's snoring, see [White noise for snoring](/journal/white-noise-for-snoring-partner/): which noise to start with, earbuds or a speaker, and how loud.
 
 ## Try it in Effugium Aura
 

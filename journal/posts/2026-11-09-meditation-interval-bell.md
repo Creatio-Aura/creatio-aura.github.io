@@ -68,7 +68,7 @@ On Android, the Clock app's timer sound and vibration are under More > Settings,
 - **Just want to know when time's up?** Your phone's timer is enough: one bell at the end.
 - **Want a bell every few minutes?** Use an app with an interval bell. Every 3 to 5 minutes for short sits, 10 to 15 for long ones.
 - **Sharing a room, or out in public?** Choose a tap on your wrist, or a vibration from the phone on your lap.
-- **Like a sound in the background?** Look for an app that plays rain or a stream low, with the bell above it.
+- **Like a sound in the background?** Look for an app that plays rain or a stream low, with the bell above it. To sit with a recording of your own, see [A meditation audio player for your own recordings](/journal/meditation-audio-player-your-own-recordings/).
 - **Wearing an Apple Watch?** Silent Mode keeps the taps and mutes the chimes.
 
 ## Try it in Effugium Aura

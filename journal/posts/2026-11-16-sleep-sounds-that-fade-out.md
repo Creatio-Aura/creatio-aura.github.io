@@ -56,6 +56,7 @@ A fade lowers the sound over several minutes until it's silent, so there's no su
 - **Happy with a sudden stop?** The iPhone Clock timer's Stop Playing works with almost any app. On Android, use the app's own sleep timer.
 - **Want a slow fade?** Pick a sleep sounds app whose timer fades the sound out.
 - **Want it all night?** Leave the timer off, and keep the phone charging.
+- **Partner snores?** The snoring can go on after a timer ends, so all night may suit you better. [White noise for snoring](/journal/white-noise-for-snoring-partner/) shows which noise to try and where to play it.
 - **Using Background Sounds on iPhone?** Its own timer is in Settings, in iOS 26 and later.
 
 ## Try it in Effugium Aura

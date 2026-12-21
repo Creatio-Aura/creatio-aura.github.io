@@ -55,6 +55,8 @@ Just your phone. If you have them, these help:
 - **Keep it dry.** A clear bag keeps rain off, but it dulls the sound a little, so use cover first.
 - **A low cut helps, a little.** Some recording apps can take out the low rumble of wind. It helps with a light breeze, but it can't fix a mic that wind is hitting hard: move or shield the phone instead.
 
+For more on wind, from why it roars on a phone mic to what a low cut can and can't fix, see [How to reduce wind noise when recording on a phone](/journal/reduce-wind-noise/).
+
 ## Get the level right
 
 Apple's advice for Voice Memos is simple: to change the recording level, move the microphone closer to or farther from what you're recording. Too close and the loudest moments distort; too far and you hear the phone's own hiss. Make a twenty-second test, listen to it on earbuds, and move the phone if you need to.

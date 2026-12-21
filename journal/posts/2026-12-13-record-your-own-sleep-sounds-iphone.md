@@ -43,7 +43,7 @@ Some sounds are harder. A ticking clock or a dripping tap has a beat, so a join 
 - **Set it down, don't hold it.** Your hand adds rustles and bumps. A shelf, a chair or a pile of books will do.
 - **Face the bottom edge toward the sound.** An iPhone has a mic on its bottom edge and more by the cameras.
 - **Don't let it touch what you're recording.** Resting it on a fan or a humming fridge records rattles. If the shelf hums too, put a folded towel under the phone.
-- **Keep it out of moving air.** A fan or a heater blowing straight at the mic makes a rumble that isn't in the room. Move the phone to the side.
+- **Keep it out of moving air.** A fan or a heater blowing straight at the mic makes a rumble that isn't in the room. Move the phone to the side. It's the same rumble wind makes outdoors, and [How to reduce wind noise when recording on a phone](/journal/reduce-wind-noise/) shows what to do about it.
 - **Find the distance with a test.** Apple's advice for Voice Memos: to change the recording level, move the microphone closer to or farther from what you're recording. Too close and the loudest moments distort; too far and you hear the phone's own hiss. Record twenty seconds, listen on earbuds, and move the phone if you need to.
 
 ## Record it

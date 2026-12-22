@@ -30,7 +30,7 @@ The angriest reviews aren't about price. They're about change: a sound someone f
 
 Many people see white noise as a utility, like a fan, so a monthly charge for it feels wrong.
 
-**How Effugium Aura is different:** Free plays your own sounds as long as you like, with no time limit. Pro adds more, and you can pay for it monthly or buy it once.
+**How Effugium Aura is different:** Free plays your own sounds as long as you like, with no time limit. Pro adds more, and you can pay for it monthly or buy it once. To check any app before you download it, [Sleep sound apps you can buy once](/journal/buy-once-sleep-sounds/) shows where its store page says whether you pay once or every month.
 
 ### A free trial that turns into a year's charge
 

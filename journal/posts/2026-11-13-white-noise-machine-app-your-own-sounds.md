@@ -40,7 +40,7 @@ On an iPhone, Background Sounds in Settings > Accessibility > Audio & Visual is 
 - **Happy with standard sounds?** A machine or most apps will do.
 - **Used to one particular sound?** Record it. Nothing else will sound quite like your own fan or room.
 - **Travel a lot?** An app on your phone means one less thing to pack.
-- **Sharing a room?** Headphones keep the sound to you; a speaker fills the room.
+- **Sharing a room?** Headphones keep the sound to you; a speaker fills the room. If it's a partner's snoring you'd like to cover, see [White noise for snoring: what to play, and how](/journal/white-noise-for-snoring-partner/).
 - **Want more than one sound?** Pick an app that plays several at once, each at its own volume.
 
 ## Try it in Effugium Aura

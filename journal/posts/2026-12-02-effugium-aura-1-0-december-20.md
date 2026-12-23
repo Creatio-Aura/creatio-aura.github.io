@@ -14,7 +14,7 @@ image_link: /effugium/
 
 Effugium Aura 1.0 came out on December 7, earlier than planned: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone, with its Apple Watch app, and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. It's free to download, with Pro as an upgrade inside the app.
 
-We first wrote this post on December 2, when 1.0 was planned for December 20 on iPhone, with Android to come later. The notes below are as we wrote them then.
+We first wrote this post on December 2, when 1.0 was planned for December 20 on iPhone, with Android to come later. The rest of the post is as we wrote it before launch, apart from the end: testing ended at launch.
 
 ## What's new in the test versions
 

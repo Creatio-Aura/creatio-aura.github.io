@@ -324,21 +324,14 @@
      ]
     ],
     [
-     "Premium",
-     "$11.99 to $99.99",
+     "Subscription",
+     "$9.99 to $69.99",
      [
-      "Eight Premium prices on its listing; it doesn't say which is monthly or yearly"
-     ]
-    ],
-    [
-     "Premium-Tracker",
-     "$52.99 to $69.99",
-     [
-      "Premium with its sleep tracker"
+      "Six different prices on its listing; it doesn't say which is monthly or yearly"
      ]
     ]
    ],
-   "priceNote": "In-app purchases on its US App Store page, checked 17 Dec 2026: $59.99, $39.99, $69.99 (Tracker), $69.99, $52.99 (Tracker), $99.99, $69.99, $11.99, $39.99, $23.99.",
+   "priceNote": "In-app purchases on its US App Store page, checked 23 Dec 2026: Subscription $69.99, $9.99, $15.99, $9.99, $21.99, $9.99, $25.99, $9.99, $44.99, $9.99. The sleep-tracker plan it listed on 17 Dec is no longer among them.",
    "diff": [
     [
      "Recording",
@@ -608,20 +601,20 @@
     ],
     [
      "Hatch+, monthly",
-     "$4.89 to $6.99 a month",
+     "$4.89 to $9.99 a month",
      [
       "Auto-renewing, says its listing"
      ]
     ],
     [
      "Hatch+, yearly",
-     "$48.99 to $69.99 a year",
+     "$49.99 to $59.99 a year",
      [
       "Auto-renewing, says its listing"
      ]
     ]
    ],
-   "priceNote": "In-app purchases on its US App Store page, checked 19 Dec 2026: Yearly $69.99, Monthly $6.99, Yearly $48.99, Monthly $4.89, Monthly $5.99, Yearly $59.99, Monthly $4.89, Yearly $48.99, Monthly $6.99, Yearly $69.99. Its listing gives no prices for the Hatch devices.",
+   "priceNote": "In-app purchases on its US App Store page, checked 23 Dec 2026: Monthly $4.99, Yearly $49.99, Monthly $5.99, Monthly $4.89, Yearly $59.99, Monthly $6.99, Monthly Access $4.99, Yearly $49.99, Monthly $4.89, Monthly $9.99. Its listing gives no prices for the Hatch devices.",
    "diff": [
     [
      "A bedside device, or an app",

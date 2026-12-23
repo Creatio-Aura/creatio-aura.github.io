@@ -450,8 +450,16 @@ fieldset legend { margin-bottom: 10px; }
   .eff-card { grid-template-columns: 1fr; padding: 32px 22px; }
   .eff-stage { transform: scale(0.86); margin: -36px 0; }
 }
+/* The home page's line naming Effugium Aura (Andrew, 2026-12-23, card x05 A): on phones only. */
+.home .hero .home-app-line { display: none; }
 @media (max-width: 560px) {
-  .home .hero > svg { width: 260px; height: 260px; }
+  /* A stopgap on phones (card x05 A), until the home page is redone: the big globe hidden (the header keeps its small
+     one), the line naming Effugium Aura shown, and the store badges moved above the studio paragraph, so the app and
+     its badges are on the first screen. Computers keep the 17 Dec look. The paragraph has no links, so the Tab key
+     still meets the links in the order they're seen. */
+  .home .hero > svg { display: none; }
+  .home .hero .home-app-line { display: block; }
+  .home .hero > p:not(.home-app-line) { order: 1; }
   .home .hero p { font-size: 18px; }
   .home .hero .store-badges { --badge-h: 56px; }
   .home .hero .button.ghost { min-height: 56px; font-size: 18px; padding: 0 28px; }

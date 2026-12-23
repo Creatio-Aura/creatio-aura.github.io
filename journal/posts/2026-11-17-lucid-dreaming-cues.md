@@ -57,6 +57,8 @@ It's your choice, and you can change it any night.
 3. **Set the volume low**, then raise it a little if you sleep through every cue.
 4. **Try it once with the screen locked** before a whole night, so you know the cue gets through.
 
+[Sleep sounds on Apple Watch](/journal/sleep-sounds-on-apple-watch/) has more on Silent Mode, Do Not Disturb and Focus at night, and on playing and pausing your sounds from your wrist.
+
 ## How to choose
 
 - **Practising for lucid dreams?** Use the same soft sound before bed and at night. Start with a long gap between cues, and shorten it if you'd like more.

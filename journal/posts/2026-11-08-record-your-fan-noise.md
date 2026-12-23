@@ -73,7 +73,7 @@ Then tell us how it went:
 - Did it keep playing with the screen off, all the way through?
 - Did the fade-out at the end of the timer feel right?
 
-Your recordings stay on your phone. Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
+We never receive your recordings. Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
 
 ## Questions people ask
 

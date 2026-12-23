@@ -37,6 +37,9 @@ const BANNED = [
   [/\b(studies|study shows|research (shows|proves|suggests)|scientifically|proven)\b/i, 'studies or proof: we don’t cite research'],
   // Andrew, 2026-11-20: "Effugium Aura, which we make" was in every post: extra and unneeded. Just the name.
   [/\b(which|that) we (make|built|build|are making|'re making)\b/i, 'Andrew’s rule: just "Effugium Aura", without "which we make"'],
+  // Andrew, 2026-12-23 (card x04 A, from the website audit): "We never receive your recordings", never that they stay
+  // on your phone. That isn't true on iPad, or once Copies to Files puts a copy in iCloud Drive.
+  [/\b(recordings?|sounds|mixes|soundscapes|everything)\b[^.;:!?]{0,40}\bstays? on your (phone|device)\b/i, 'Andrew’s rule: say "We never receive your recordings", not that they stay on your phone'],
 ];
 // Allowed on purpose: the information-only note's own wording.
 const ALLOW = [/not a medical device/i, /isn['’]t medical advice/i, /makes no health claims/i];

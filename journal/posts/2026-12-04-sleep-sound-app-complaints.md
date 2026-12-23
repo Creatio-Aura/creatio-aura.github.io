@@ -65,7 +65,7 @@ Most sounds in these apps are short recordings played on repeat. If the join is 
 
 Some apps ask for an email or a phone number before they'll play a sound.
 
-**How Effugium Aura is different:** there's no account. You open it and play, and your recordings stay on your phone. Anonymous usage counts help us improve the app, and you can turn them off under Privacy in the menu.
+**How Effugium Aura is different:** there's no account. You open it and play, and we never receive your recordings. Anonymous usage counts help us improve the app, and you can turn them off under Privacy in the menu.
 
 ### More than you wanted
 
@@ -83,7 +83,7 @@ Stories, courses, streaks, notifications and, more and more, AI-made voices. Ple
 | Sound stops in the night | Plays with the screen locked, lock screen controls, a timer that fades |
 | Ads | None |
 | Loops you can hear | Your own sounds, minutes long; help looping seamlessly with Pro |
-| An account to sign up for | None; your recordings stay on your phone |
+| An account to sign up for | None; we never receive your recordings |
 | AI-made sounds and voices | None |
 
 ## Try Effugium Aura

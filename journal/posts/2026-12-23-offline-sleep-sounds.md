@@ -73,7 +73,7 @@ Effugium Aura keeps everything on your phone: the sounds that come with it, the 
 3. **Test it.** Turn on Airplane Mode and press **Play**. Below your sounds, tap **Sleep timer** and pick a length, or leave it playing all night. Lock your phone: it keeps playing.
 4. **Record on the way.** The field recorder works with no signal too, and it keeps recording with the screen locked, on iPhone and Android: up to 3 minutes a clip in Free, up to 10 with Pro.
 
-Your recordings stay on your phone unless you share them. Make seamless and Loop Studio, which help a recording loop with a smoother join, are part of Pro. Buying Pro goes through the App Store or Google Play, so do that while you still have a connection.
+We never receive your recordings. Make seamless and Loop Studio, which help a recording loop with a smoother join, are part of Pro. Buying Pro goes through the App Store or Google Play, so do that while you still have a connection.
 
 Tried it on a plane, in a tent or somewhere else with no signal? We'd like to know whether anything asked for a connection.
 

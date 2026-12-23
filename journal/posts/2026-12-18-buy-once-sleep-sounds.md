@@ -54,6 +54,7 @@ From each app's US App Store page, checked 17 December 2026. Prices change, so c
 - **You want a big library of new content every month:** a subscription is how those apps pay for it.
 - **You want to pay once and keep it:** check the in-app purchases list for Lifetime or a full version before you download.
 - **You want your own sounds:** look for an app that records, or that lets you bring in a sound you already have. Many don't. See [what people complain about in sleep sound apps](/journal/sleep-sound-app-complaints/).
+- **You'll be somewhere with no signal:** pick an app whose sounds are stored on your phone, and test it in Airplane Mode before you go. See [Offline sleep sounds](/journal/offline-sleep-sounds/).
 
 ## Try it in Effugium Aura
 

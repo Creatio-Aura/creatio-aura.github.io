@@ -18,7 +18,7 @@ If you're used to the sound of a fan, an air conditioner or the rain on your own
 
 Every fan sounds a little different: the pitch of the motor, the hum of the blades, a faint rattle you stopped hearing years ago. Apps and videos are full of fan sounds, but they aren't yours. If the one you're used to is in your own bedroom, that's the one to record.
 
-A recording also packs smaller than a fan. It weighs nothing, needs no plug, and plays on a plane, in a tent or on a friend's sofa.
+A recording also packs smaller than a fan. It weighs nothing, needs no plug, and plays on a plane, in a tent or on a friend's sofa. Going somewhere with no signal? [Offline sleep sounds](/journal/offline-sleep-sounds/) has a quick Airplane Mode test to run before you leave.
 
 ## How to record your fan
 
@@ -55,7 +55,7 @@ Then play it in an app that repeats one sound and keeps going with the screen of
 - **Just for one trip?** Any player with repeat works if your recording joins cleanly. Listen to the join before you leave.
 - **Can you hear a click?** Use an editor, or an app that blends the join for you.
 - **Want other sounds too**, like rain behind the fan? Look for an app that plays several at once, each at its own volume.
-- **Sharing the room?** Use headphones or earbuds so it plays only for you. On a small speaker, keep it low and away from your head.
+- **Sharing the room?** Use headphones or earbuds so it plays only for you. On a small speaker, keep it low and away from your head. If it's a partner's snoring you'd like to cover, [White noise for snoring](/journal/white-noise-for-snoring-partner/) covers which noise to try and how loud.
 - **Decide how the night ends:** all night, or a sleep timer that fades it out.
 
 ## Try it in Effugium Aura

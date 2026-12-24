@@ -13,9 +13,6 @@ cta_text: Cut and edit your own sounds, choose how beats play, and play your mix
 
 Effugium Aura 2.0 is out now on iPhone, iPad and Android. Here's what's new, in the words of the app's own What's new card, with a little more on where to find each one.
 
-<!-- Release day: the What's new card's other 2.0 notes (its second pass) go here, word for word from
-     src/whatsnew.json in the EffugiumAura repo, each as its own ## part like the ones below. -->
-
 ## Cut and edit your sounds (Pro)
 
 Cut a part out of a sound, or turn it down, and the two sides join smoothly. For sounds recorded all around, edit each of the four channels, or turn down what comes from one side.
@@ -42,6 +39,37 @@ About this sound can now say if parts of a sound of yours were too loud when it 
 
 Saving a sound with Rough peaks is free.
 
+<!-- Release day: the four parts below are the What's new card's notes 8 to 11 (task whatsnew-store#12), word for
+     word from notes/2.0.0/picks/whatsnew-2.0.0.json, which src/whatsnew.json takes as it is. Check each against
+     src/whatsnew.json's 2.0.0 entry in the release build: take out any part whose note was dropped (a feature that
+     missed the build), use the one-feature words if only the bedtime reminder or only the bell is in, and take the
+     same thing out of "Is the 2.0 update free?" and "Is it on Android too?" below. Only notes on the card: wrist taps
+     from the watch alone and Tour complete are not on it, so they're not named here. Then delete this comment. -->
+
+## Take out a hum
+
+Clean up can now take out an electrical hum, like one from power lines, lights or a plugged-in mic. The recorder offers it when it hears one.
+
+Taking out a hum is free.
+
+## A bedtime reminder and a bell
+
+Turn on Bedtime reminder in ☰ for a notification each day at the time you pick. Tap it to open your mix. The sleep timer can now end with a soft bell.
+
+Both are in Free.
+
+## A countdown before recording (Pro)
+
+With Pro, the recorder's Timer can now count down before it records, so you can walk away first. The countdown isn't kept.
+
+The countdown is part of Pro, like the recorder's Timer.
+
+## AirPods at high quality
+
+On iOS 26 or later, AirPods that can record at high quality now do so in the recorder. The Microphone list says when yours can.
+
+On iPhone and iPad, in Free and Pro.
+
 ## On your TV
 
 - **On iPhone and iPad:** to see Visualize on your TV, open Control Center, tap Screen Mirroring and pick the screen you want. Then open Visualize. Your mix already plays on a TV or speaker with the AirPlay button at the top of the mixer.
@@ -66,13 +94,13 @@ Already using it? Tell us how it went: in the app, open the ☰ menu and tap **S
 ## Questions people ask
 
 ### Is the 2.0 update free?
-Yes. The update is free, and Effugium Aura is free to start. Cutting and editing your sounds, four files as one sound and Loop Studio are part of Pro. Beats, Trim and Rough peaks are in Free.
+Yes. The update is free, and Effugium Aura is free to start. Cutting and editing your sounds, four files as one sound, Loop Studio and the recorder's countdown are part of Pro. Beats, Trim, Rough peaks, taking out a hum, the bedtime reminder and the sleep timer's bell are in Free.
 
 ### Is there a free trial?
 In most countries, Pro Monthly can start with a free week, once per account, on the App Store and Google Play. Cancel at least 24 hours before the week ends and you pay nothing. Free needs no trial and has no time limit.
 
 ### Is it on Android too?
-Yes. All of it is on iPhone, iPad and Android, apart from two TV features: seeing Visualize on a TV through Screen Mirroring is on iPhone and iPad, and casting is on Android. On iPhone and iPad, AirPlay already plays your mix on a TV or speaker.
+Yes. All of it is on iPhone, iPad and Android, apart from three things: seeing Visualize on a TV through Screen Mirroring and AirPods' high-quality recording are on iPhone and iPad, and casting is on Android. On iPhone and iPad, AirPlay already plays your mix on a TV or speaker.
 
 ### Where do I find cutting and editing?
 Open **Your sounds** and pick a sound of your own. With Pro, cutting a part out, turning it down and editing an all-around sound's channels are there, beside Trim.

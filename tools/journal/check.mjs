@@ -40,6 +40,9 @@ const BANNED = [
   // Andrew, 2026-12-23 (card x04 A, from the website audit): "We never receive your recordings", never that they stay
   // on your phone. That isn't true on iPad, or once Copies to Files puts a copy in iCloud Drive.
   [/\b(recordings?|sounds?|mix(es)?|soundscapes?|everything)\b[^.;:!?]{0,40}\bstays? on your (own )?(Android )?(phone|iPhone|iPad|tablet|device|Android)\b(?!['’]s)/i, 'Andrew’s rule: say "We never receive your recordings", not that they stay on your phone'],
+  // Since 2.0.0, Pro Monthly can start with a free week (Andrew, 23 Dec 2026): never again that there's no trial.
+  // "Free needs no trial" is fine. Any mention of the free week goes beside Lifetime's dated price.
+  [/\bno (free )?trial (that|to)\b|\bno free trial\b|\btrial to (forget|remember)\b/i, 'untrue since 2.0.0: Pro Monthly can start with a free week. Say "Free needs no trial", or name the free week, with Lifetime and its date beside it'],
 ];
 // Allowed on purpose: the information-only note's own wording.
 const ALLOW = [/not a medical device/i, /isn['’]t medical advice/i, /makes no health claims/i];

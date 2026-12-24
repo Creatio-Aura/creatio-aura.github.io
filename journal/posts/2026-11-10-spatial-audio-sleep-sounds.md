@@ -92,6 +92,8 @@ A spatial audio track with your phone's setting on is in between: the sounds are
 4. **Balance the levels** until nothing stands out more than you want it to.
 5. **Keep the volume low**, and raise it a little only if you need to.
 
+[Build your own soundscape](/journal/build-your-own-soundscape/) shows how to layer your sounds, set each volume and save the mix for another night.
+
 If earbuds press on your ears when you lie on your side, try soft sleep earbuds. On a speaker, the places around you go: everything comes from the speaker.
 
 ## How to choose

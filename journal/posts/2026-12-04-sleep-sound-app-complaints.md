@@ -3,12 +3,12 @@ title: Sleep sound app complaints, and how Effugium Aura is different (2026)
 description: Sounds locked behind a new paywall, trials that bill a year, sound that stops at 3 a.m.: the top sleep sound app complaints, and how Effugium Aura answers each.
 summary: The complaints that come up most about sleep sound and white noise apps, and how we built Effugium Aura differently.
 date: 2026-12-04
-updated: 2026-12-08
+updated: 2026-12-27
 kind: guide
 project: effugium
 topic: more
 guide_topic: pro
-quick_answer: The most common complaints about sleep sound and white noise apps are sounds or saved mixes moved behind a paywall, free trials that turn into a year's charge, sound that stops in the night, ads that wake people, loops you can hear, and accounts nobody needed. Effugium Aura, out now on iPhone and Android, is built around your own sounds: the sounds that come with it are free, Free keeps as many of your own sounds as you like and plays as long as you like, and there's no account, no ads and no trial to forget.
+quick_answer: The most common complaints about sleep sound and white noise apps are sounds or saved mixes moved behind a paywall, free trials that turn into a year's charge, sound that stops in the night, ads that wake people, loops you can hear, and accounts nobody needed. Effugium Aura, out now on iPhone and Android, is built around your own sounds: the sounds that come with it are free, Free keeps as many of your own sounds as you like and plays as long as you like, and there's no account and no ads.
 cta_title: Your sounds, your way
 ---
 
@@ -36,10 +36,12 @@ Many people see white noise as a utility, like a fan, so a monthly charge for it
 
 A common story: someone starts a free trial, forgets, and is charged for a whole year, then finds cancelling hard.
 
-**How Effugium Aura is different:** there's no free trial that turns into a charge. If you choose monthly Pro, you manage it in your phone's own settings, like any subscription:
+**How Effugium Aura is different:** Free needs no trial and has no time limit. Pro Monthly can start with a free week, once per account. It turns into $8 a month, never a year's charge, unless you cancel at least 24 hours before the week ends, in your phone's own settings, like any subscription:
 
 1. **On iPhone**, open **Settings**, tap your name, then **Subscriptions**.
 2. **On Android**, open the **Play Store**, tap your profile picture, then **Payments & subscriptions** > **Subscriptions**.
+
+When your free week starts, the app offers to remind you about a day before it ends. Or skip the subscription: Lifetime is one payment, $60 until 31 January 2027, then $80.
 
 ### Sound that stops in the middle of the night
 
@@ -65,7 +67,7 @@ Most sounds in these apps are short recordings played on repeat. If the join is 
 
 Some apps ask for an email or a phone number before they'll play a sound.
 
-**How Effugium Aura is different:** there's no account. You open it and play, and your recordings stay on your phone. Anonymous usage counts help us improve the app, and you can turn them off under Privacy in the menu.
+**How Effugium Aura is different:** there's no account. You open it and play, and we never receive your recordings. Anonymous usage counts help us improve the app, and you can turn them off under Privacy in the menu.
 
 ### More than you wanted
 
@@ -79,18 +81,18 @@ Stories, courses, streaks, notifications and, more and more, AI-made voices. Ple
 | --- | --- |
 | Sounds and mixes locked later | The sounds that come with it stay free; everything you made still plays if Pro ends |
 | A monthly charge for noise | Free has no time limit; Pro can be monthly or bought once |
-| Trials that bill a year | No free trial that turns into a charge |
+| Trials that bill a year | Free needs no trial; Pro Monthly's free week turns into monthly, never yearly |
 | Sound stops in the night | Plays with the screen locked, lock screen controls, a timer that fades |
 | Ads | None |
 | Loops you can hear | Your own sounds, minutes long; help looping seamlessly with Pro |
-| An account to sign up for | None; your recordings stay on your phone |
+| An account to sign up for | None; we never receive your recordings |
 | AI-made sounds and voices | None |
 
 ## Try Effugium Aura
 
-Effugium Aura 1.0 is out now, free to start: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android.
+Effugium Aura is out now, free to start: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android.
 
-**What Free gives you, and what Pro adds.** Free has as many of your own sounds and soundscapes as you like (each sound up to 3 minutes), 5 positions around you, Gravity with 2 sounds orbiting, the field recorder (up to 3 minutes a clip), the Levels visualizer, binaural beats and the sleep timer. Pro adds all 15 positions, every sound orbiting at any tilt, sounds and recordings up to 10 minutes with a Timer, seamless loops and Loop Studio, shooting stars, the Kicker, a sound all around you, every visualizer, and recording from your Apple Watch.
+**What Free gives you, and what Pro adds.** Free has as many of your own sounds and soundscapes as you like (each sound up to 3 minutes), 5 positions around you, Gravity with 2 sounds orbiting, the field recorder (up to 3 minutes a clip), the Levels visualizer, binaural beats and the sleep timer. Pro adds all 15 positions, every sound orbiting at any tilt, sounds and recordings up to 10 minutes with a Timer, seamless loops and Loop Studio, cutting and editing your sounds, easing a steady background noise with Clean up, shooting stars, the Kicker, a sound all around you, every visualizer, and recording from your Apple Watch.
 
 Tell us where it falls short, especially on the complaints above: in the app, open the ☰ menu and tap **Send feedback**.
 
@@ -113,4 +115,4 @@ In Effugium Aura, everything you made keeps playing if Pro ends.
 
 ## Bottom line
 
-Most complaints about sleep sound apps come down to trust: sounds taken away, trials that bill a year, sound that stops in the night. Effugium Aura is built around your own sounds, keeps what comes with it free, has no account, ads or trial to forget, and keeps playing with the screen locked.
+Most complaints about sleep sound apps come down to trust: sounds taken away, trials that bill a year, sound that stops in the night. Effugium Aura is built around your own sounds, keeps what comes with it free, has no account or ads, and keeps playing with the screen locked.

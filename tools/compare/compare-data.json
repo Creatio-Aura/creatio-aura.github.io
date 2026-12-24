@@ -1,6 +1,6 @@
 {
  "note": "Every fact about another app is from its own US App Store page, checked on the date given. Andrew 2026-12-17: plain text, no other app's icon, logo, screenshots or colours; prices as large as ours; Lifetime $60 until 31 Jan, then $80.",
- "ourVersion": "1.0.3",
+ "ourVersion": "2.0.0",
  "ourPrice": [
   [
    "Free",
@@ -17,7 +17,8 @@
    "$8 a month",
    [
     "Every place, above and below",
-    "Recordings up to 10 minutes"
+    "Recordings up to 10 minutes",
+    "A free first week, once per account"
    ]
   ],
   [
@@ -25,7 +26,7 @@
    "$60 once",
    [
     "Launch price until 31 January",
-    "Everything in Pro, yours to keep"
+    "Every Pro tool, one payment"
    ],
    "$80 from 1 February"
   ]
@@ -41,7 +42,7 @@
   ],
   [
    "\"It used to be free\"",
-   "The 20 sounds that come with it are free, in Free and in Pro. There's no free trial that turns into a charge."
+   "The 20 sounds that come with it are free, in Free and in Pro."
   ],
   [
    "Ads at night",

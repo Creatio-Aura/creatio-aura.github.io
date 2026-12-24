@@ -27,7 +27,7 @@
   <!-- The tour's first frame is the largest thing on the page on a tablet: fetch it first there. On a phone (and on a
        laptop) the words above it are, so it waits its turn and doesn't hold them up (2026-12-14). -->
   <link rel="preload" href="/effugium/media/tour-poster.jpg" as="image" fetchpriority="high" media="(min-width: 700px)">
-  <link rel="stylesheet" href="/styles.css?v=2026-12-18-2">
+  <link rel="stylesheet" href="/styles.css?v=2026-12-23">
   <link rel="stylesheet" href="/compare/compare.css?v=2026-12-19">
   <!-- What the app is, for search engines and AI answers (2026-11-07). Prices since 2026-12-18: Lifetime is $60 until
        31 January 2027; on 1 February change it to 80.00 and drop priceValidUntil. No rating until the stores show
@@ -192,9 +192,14 @@
       <div style="display: flex; flex-direction: column; gap: 22px">
         <h1 class="project-title effugium">Effugium Aura</h1>
         <p class="tagline">The sound machine for your own sounds.</p>
-        <p>Record the rain on your porch, a creek on a walk or the fan you sleep with, or bring in sounds you already have. Effugium Aura places each one around you in 3D, plays it all night with the screen off, and with Pro helps it loop seamlessly. A few free sounds come with it to start you off.</p>
+        <p class="eff-hero-lede">Record the rain on your porch, a creek on a walk or the fan you sleep with, or bring in sounds you already have. Effugium Aura places each one around you in 3D, plays it all night with the screen off, and with Pro helps it loop seamlessly. A few free sounds come with it to start you off.</p>
         <!-- The stores' own badges (2026-12-07), Apple's and Google's artwork unchanged: see "Store badges" in styles.css. -->
         <div class="actions-left store-badges"><a class="store-badge app-store" href="https://apps.apple.com/app/id6831839400"><img src="/images/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a><a class="store-badge google-play" href="https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura"><img src="/images/badges/google-play.png" alt="Get it on Google Play" width="646" height="250"></a></div>
+        <!-- What's free, right under the badges (Andrew, 2026-12-23, card x04 A; the words are the website audit's card 1).
+             No prices here. On phones the badges and this line come before the paragraph above, so they're on the first
+             screen; on computers the line sits under the badges, before the QR code (styles.css, "The Effugium page's
+             Free line"). -->
+        <p class="eff-free-line">Free to start. No account, no ads. Pro is monthly, or Lifetime with one payment. <a href="/effugium/guide/#pro">See what's free →</a></p>
         <span class="chips"><span>iPhone</span><span>iPad</span><span>Apple Watch</span><span>Android</span><span>Free to start</span></span>
         <a class="button ghost eff-compare-btn" href="/compare/">How it compares with other apps →</a>
       </div>
@@ -209,7 +214,7 @@
       </div>
       <div class="tour-side">
         <h2 id="tour-title">Take the tour</h2>
-        <p class="lede">The same tour the app opens with, recorded on iPhone. Pick a step to jump to it.</p>
+        <p class="lede">The tour the app opens with, recorded on iPhone. Pick a step to jump to it.</p>
         <ol id="tour-steps" class="video-steps">
           <li><button type="button" data-at="0"><span class="n">1</span><span><span class="k">Effugium Aura</span><span class="t">Your sounds, all around you</span></span></button></li>
           <li><button type="button" data-at="8.5"><span class="n">2</span><span><span class="k">Your sounds</span><span class="t">Bring your own sounds</span></span></button></li>
@@ -258,11 +263,13 @@
       <p class="lede">Effugium Aura is all about control: your sounds, where they sit, how they move, and when they stop.</p>
       <div class="features">
         <div><h3>Your own sounds</h3><p>The point is your sounds: the fan you're used to, the rain on your porch, a creek you recorded. Record one in the app or import what you have, and with Pro, Effugium helps it loop seamlessly. A few free sounds come with it to start you off.</p></div>
-        <div><h3>All around you</h3><p>Put each sound in front, behind, to either side, above or below. With headphones, each one sounds like it's where you put it.</p></div>
-        <div><h3>Gravity</h3><p>Let your sounds drift around you on slow orbits, each on its own ring, while the odd shooting star passes by.</p></div>
-        <div><h3>The Kicker</h3><p>A sound, a vibration, or both, on a timer you set. Use it as a bell while you meditate, or as a cue for lucid dream practice.</p></div>
+        <!-- What's Pro, said on each card (Andrew, 2026-12-23, card x04 A; the words are the website audit's card 1): a
+             gold PRO tag only on a card that's all Pro, and a clause on a card that's mostly Free. -->
+        <div><h3>All around you</h3><p>Put each sound in front of you, behind you or to either side, with a Low tones spot for deep sounds. Pro adds the positions between, above and below. With headphones, each one sounds like it's where you put it.</p></div>
+        <div><h3>Gravity</h3><p>Let your sounds drift around you on slow orbits: two at ear level in Free, and with Pro every sound, at any tilt, with the odd shooting star passing by.</p></div>
+        <div><h3>The Kicker <span class="pro-tag">Pro</span></h3><p>Part of Pro. A sound, a vibration, or both, on a timer you set. Use it as a bell while you meditate, or as a cue for lucid dream practice.</p></div>
         <div><h3>Fades out on its own</h3><p>Set a sleep timer and the mix fades out when it ends. It keeps playing with the screen off, with the controls on your lock screen.</p></div>
-        <div><h3>Yours</h3><p>No account and no ads. Your recordings stay on your phone.</p></div>
+        <div><h3>Yours</h3><p>No account and no ads. We never receive your recordings.</p></div>
       </div>
     </section>
 
@@ -271,16 +278,16 @@
          data-poster: lazy-video.js puts it in place once the clip is within about a screen (2026-12-14). -->
     <section class="wrap idea" id="recorder" aria-labelledby="recorder-title">
       <h2 id="recorder-title" style="font-size: 36px; margin-bottom: 12px">A field recorder in your pocket</h2>
-      <p class="lede">Record a sound right where it is: the rain on your porch, a creek on a walk, the fan you're used to. Then trim it, make it loop and place it in your mix.</p>
+      <p class="lede">Record a sound right where it is: the rain on your porch, a creek on a walk, the fan you're used to. Then trim it, make it loop and place it in your mix. Free records up to 3 minutes a clip; Pro up to 10, with a Timer that stops it for you.</p>
       <div class="post-shots">
           <figure><video src="/effugium/media/recorder-record.mp4" data-poster="/effugium/media/recorder-record.jpg" muted loop playsinline preload="none" data-lazy aria-label="Recording: the timer runs and the sound's shape grows until it's long enough to loop, then Stop opens the recording with peach handles to trim"></video><img class="still" src="/effugium/media/recorder-record.jpg" alt="Recording: the timer runs and the sound's shape grows until it's long enough to loop, then Stop opens the recording with peach handles to trim" loading="lazy"><figcaption>Record</figcaption></figure>
           <figure><video src="/effugium/media/recorder-mic.mp4" data-poster="/effugium/media/recorder-mic.jpg" muted loop playsinline preload="none" data-lazy aria-label="Choosing a mic: Automatic, the bottom, back or front mic, All around, or a Bluetooth mic"></video><img class="still" src="/effugium/media/recorder-mic.jpg" alt="Choosing a mic: Automatic, the bottom, back or front mic, All around, or a Bluetooth mic" loading="lazy"><figcaption>Choose your mic</figcaption></figure>
       </div>
       <div class="features" style="margin-top: 32px">
-        <div><h3>Choose your mic</h3><p>Use one of your phone's own mics, a USB-C mic, a wireless mic's receiver or a Bluetooth mic. On iPhones that can, All around records with every mic at once, for a sound that surrounds you.</p></div>
+        <div><h3>Choose your mic</h3><p>Use one of your phone's own mics, a USB-C mic, a wireless mic's receiver or a Bluetooth mic. With Pro, on iPhones that can, All around records with every mic at once, for a sound that surrounds you.</p></div>
         <div><h3>A good level, less wind</h3><p>A meter shows how loud it gets and tells you if it's too quiet or too loud. Low rumble takes out the deep rumble of wind and of the phone moving in your hand: slide it from Off to Strongest, and change it after you stop.</p></div>
         <div><h3>Keeps going when you lock it</h3><p>It keeps recording with the screen locked. Pause when you need to, and mark moments to cut at later.</p></div>
-        <div><h3>Stays on your phone</h3><p>Your recordings stay on your phone, and nothing is uploaded. Share one with someone if you like.</p></div>
+        <div><h3>Your recordings</h3><p>We never receive them. Share one with someone if you like.</p></div>
       </div>
     </section>
 
@@ -293,14 +300,14 @@
       </div>
       <div class="features" style="margin-top: 32px">
         <div><h3>Make seamless</h3><p>With Pro, when you record or import a sound, Effugium offers to make it loop more seamlessly. In Free, every sound still loops on its own, with the silent ends trimmed and a short blend where it starts again. Your originals are never changed.</p></div>
-        <div><h3>Loop Studio</h3><p>The sound wraps into a ring. Pick Smoothest join, the one that's hardest to hear, or Longer or Longest, which repeat less often. Play Before, then After, and go back to the automatic loop any time.</p></div>
-        <div><h3>Trim, fade and split</h3><p>Leave out the start or the end, soften both with a fade, or split a recording at your marks into sounds of their own.</p></div>
+        <div><h3>Loop Studio <span class="pro-tag">Pro</span></h3><p>Part of Pro. The sound wraps into a ring. Pick Smoothest join, the one that's hardest to hear, or Longer or Longest, which repeat less often. Play Before, then After, and go back to the automatic loop any time.</p></div>
+        <div><h3>Trim, fade and split</h3><p>Leave out the start or the end, soften both with a fade, or split a recording at your marks into sounds of their own. Pro adds cutting and editing your sounds: cut a part out or turn it down, and the two sides join smoothly.</p></div>
       </div>
     </section>
 
     <section class="wrap idea" id="visualize" aria-labelledby="visualize-title">
       <h2 id="visualize-title" style="font-size: 36px; margin-bottom: 12px">Watch your mix</h2>
-      <p class="lede">Visualize shows your sounds full screen, many ways: visualizers that follow each sound, where it is, how loud and its color, and a campfire to watch while they play.</p>
+      <p class="lede">Visualize shows your sounds full screen, many ways: visualizers that follow each sound, where it is, how loud and its color, and a campfire to watch while they play. Levels is free. With Pro you get every visualizer and the scenes.</p>
       <div class="post-shots">
           <figure><video src="/effugium/media/visualize-system.mp4" data-poster="/effugium/media/visualize-system.jpg" muted loop playsinline preload="none" data-lazy aria-label="Your system: a sun in the middle with the sounds as planets around it"></video><img class="still" src="/effugium/media/visualize-system.jpg" alt="Your system: a sun in the middle with the sounds as planets around it" loading="lazy"><figcaption>Your system</figcaption></figure>
           <figure><video src="/effugium/media/visualize-levels.mp4" data-poster="/effugium/media/visualize-levels.jpg" muted loop playsinline preload="none" data-lazy aria-label="Levels: bars rising and falling with the sounds"></video><img class="still" src="/effugium/media/visualize-levels.jpg" alt="Levels: bars rising and falling with the sounds" loading="lazy"><figcaption>Levels</figcaption></figure>
@@ -309,7 +316,7 @@
       <div class="features" style="margin-top: 32px">
         <div><h3>Sideways, full screen</h3><p>Turn your phone sideways for a bigger picture. The mixer, the recorder and the welcome tour turn too.</p></div>
         <div><h3>Fades to black</h3><p>After 15 minutes, 30 minutes, an hour or a time of your own, the picture fades and stops drawing, and your sounds keep playing.</p></div>
-        <div><h3>Look around</h3><p>On iPhone, with AirPods that follow your head, some visualizers turn as you do, so you can look around.</p></div>
+        <div><h3>Look around</h3><p>On iPhone with AirPods that follow your head, head tracking is in Free. With Pro, some visualizers also turn as you do, so you can look around.</p></div>
         <div><h3>Your colors, your pace</h3><p>Colors from your mix or new ones, and motion from Slow to Chaotic. A short note about light sensitivity comes first.</p></div>
       </div>
     </section>
@@ -318,7 +325,7 @@
       <div class="panel beta-note">
         <!-- An h2 with an h3's look (.panel h2): a part of the page of its own, not a part of "Watch your mix" (2026-12-14). -->
         <h2>Out now on iPhone, iPad and Android</h2>
-        <p>Effugium Aura is on the <a href="https://apps.apple.com/app/id6831839400">App Store</a> for iPhone and iPad and on <a href="https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura">Google Play</a> for Android phones and tablets. On iPhone it also follows your head with AirPods, works with Siri and Shortcuts, and the Kicker can vibrate your Apple Watch.</p>
+        <p>Effugium Aura is on the <a href="https://apps.apple.com/app/id6831839400">App Store</a> for iPhone and iPad and on <a href="https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura">Google Play</a> for Android phones and tablets. On iPhone it also follows your head with AirPods, works with Siri and Shortcuts, and with Pro the Kicker can vibrate your Apple Watch.</p>
         <p>Questions, tips and news are in the <a href="https://www.facebook.com/groups/1623208122429248">Effugium Aura Facebook group</a>.</p>
       </div>
     </section>

@@ -14,6 +14,11 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SITE = join(HERE, '..', '..', 'site');
 const D = JSON.parse(readFileSync(join(HERE, 'compare-data.json'), 'utf8'));
+// Since 2.0.0, Pro Monthly can start with a free week (Andrew, 23 Dec 2026), so our own lines must never again say
+// there's no trial (tools/journal/check.mjs stops the same words in posts). The other apps' lines aren't checked.
+const NO_TRIAL = /\bno (free )?trial (that|to)\b|\bno free trial\b|\btrial to (forget|remember)\b/i;
+for (const line of [...D.ourPrice.flat(2), ...D.complaints.map(([, ours]) => ours)])
+  if (NO_TRIAL.test(String(line))) throw new Error(`compare: "${line}" says there's no free trial, but Pro Monthly can start with a free week`);
 // "an Endel alternative", "a Calm alternative"; "Background Sounds' details".
 const an = (name) => (/^[aeiou]/i.test(name) ? 'an ' : 'a ') + name;
 const poss = (name) => name + (/s$/.test(name) ? "'" : "'s");

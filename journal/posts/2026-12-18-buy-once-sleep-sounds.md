@@ -9,7 +9,7 @@ topic: machine
 guide_topic: start
 related: sleep-sound-app-complaints, white-noise-machine-app-your-own-sounds, iphone-background-sounds
 quick_answer: A few sleep sound apps sell a one-time purchase, but most popular ones charge by subscription. Before you download, open the app's store page and read its in-app purchases list. Words like Lifetime or Full version usually mean once; Monthly, Annual or Premium at several prices usually mean a subscription. Effugium Aura is free to start, and Pro can be bought once as Lifetime.
-cta_title: Pay once, keep it
+cta_title: Every Pro tool, one payment
 cta_text: Start free with your own sounds. If you want Pro, buy it once as Lifetime.
 ---
 
@@ -27,7 +27,7 @@ The store page tells you, if you know where to look.
    - Lots of prices for the same name (for example ten Premium prices) usually means subscriptions in different lengths and offers.
 4. If it's still unclear, open the app and look at its upgrade screen before you tap anything. A subscription screen says how often it renews.
 
-If you already pay for one you didn't mean to keep, you can cancel it from your phone: on iPhone, open **Settings**, tap your name, then **Subscriptions**. On Android, open subscriptions in the Google Play app and tap **Cancel subscription**. Deleting an app doesn't cancel its subscription.
+If you already pay for one you didn't mean to keep, you can cancel it from your phone, at least 24 hours before it renews: on iPhone, open **Settings**, tap your name, then **Subscriptions**. On Android, open subscriptions in the Google Play app and tap **Cancel subscription**. Deleting an app doesn't cancel its subscription.
 
 ## What four popular apps charge
 
@@ -73,7 +73,7 @@ Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) fo
 Yes. Some sell a one-time full version or Lifetime purchase, and some are free with ads. Check the In-App Purchases list on the store page: Lifetime or Full version usually means once. Effugium Aura has a free version with no ads, and Pro can be bought once as Lifetime.
 
 ### Does deleting an app cancel its subscription?
-No. Cancel it in your phone's subscription settings: on iPhone, Settings, your name, Subscriptions; on Android, subscriptions in the Google Play app.
+No. Cancel it in your phone's subscription settings, at least 24 hours before it renews: on iPhone, Settings, your name, Subscriptions; on Android, subscriptions in the Google Play app.
 
 ### Is a Lifetime purchase really forever?
 It means you pay once and keep what it unlocks for as long as the app is offered, with no renewals. It's tied to the Apple or Google account you bought it with, so use the same account on a new phone and restore it.

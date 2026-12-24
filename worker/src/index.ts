@@ -9,6 +9,8 @@
 //   POST /feedback                                         → a tester's note from the app (feedback.ts)
 //   POST /notify/apple, POST /notify/google?token=…        → Apple and Google tell us of a sale, renewal or refund;
 //                                                            the studio gets an email (sales.ts)
+//   GET|POST /effugium/end-plan                            → Android's Lifetime upgrade stops the monthly plan, from
+//                                                            the app only; off until its key is set (endPlan.ts)
 //
 // And for Creatio Aura only, with the admin key (worker/tools/):
 //   GET  /admin/testers                                    → every tester, with platforms, who's waiting, and who left (counts, no one named)
@@ -37,6 +39,7 @@ import { emailProblem } from "../../site/email-check.js";
 import { feedback, feedbackSince, forgetOldFeedback, latestFeedback, sendFeedback } from "./feedback";
 import { guests } from "./guests";
 import { appleNotice, googleNotice } from "./sales";
+import { endPlan } from "./endPlan";
 import { internal } from "./play";
 import { waitlistConfirm, waitlistLeave, waitlists, waitlistSignup } from "./waitlist";
 import {
@@ -83,6 +86,8 @@ export interface Env {
   /** Tries per connection per hour; defaults 6 and 10 (the tests raise them). */
   SIGNUP_LIMIT?: string;
   FEEDBACK_LIMIT?: string;
+  /** Android's end-plan tries per connection per hour; 10 if unset (the tests raise it). */
+  END_PLAN_LIMIT?: string;
   // Secrets (wrangler secret put …), never in the repo:
   TURNSTILE_SECRET: string;
   PASS_SECRET: string;
@@ -99,12 +104,21 @@ export interface Env {
   GOOGLE_PUSH_TOKEN?: string;
   /** Tests only (MAIL_MODE=test): a made-up root certificate standing in for Apple's (base64 DER). */
   APPLE_TEST_ROOT?: string;
+  /**
+   * The Google Cloud service account's JSON key that may stop an Effugium Aura plan's renewals (endPlan.ts): its own
+   * account, for Effugium Aura only, with Play Console's "View financial data…" and "Manage orders and
+   * subscriptions". Unset: /effugium/end-plan says off and refuses.
+   */
+  PLAY_ORDERS_KEY?: string;
+  /** Tests only (MAIL_MODE=test): a fake Google on this machine, in place of Google's token and Play API addresses. */
+  GOOGLE_TEST_BASE?: string;
 }
 
 /** Per connection per hour (sign-ups, feedback); emails per day; emails to one address. */
 const limits = (env: Env) => ({
   signups: Number(env.SIGNUP_LIMIT ?? 6),
   feedback: Number(env.FEEDBACK_LIMIT ?? 10),
+  endPlan: Number(env.END_PLAN_LIMIT ?? 10),
   emailsPerDay: 400,
   emailsPerPerson: 3,
 });
@@ -182,6 +196,17 @@ export default {
       } catch (error) {
         console.error(error);
         return new Response("no", { status: 500 });
+      }
+    }
+    // Android's Lifetime upgrade stopping the monthly plan (endPlan.ts): from the app only, which sends no Origin
+    // (a browser always does). Its errors are logged without the request, which holds purchase tokens.
+    if (url.pathname === "/effugium/end-plan") {
+      if (origin !== null) return json({ ok: false, error: "origin" }, 403, null);
+      try {
+        return await endPlan(env, request, limits(env).endPlan);
+      } catch (error) {
+        console.error("end-plan: failed", error instanceof Error ? error.name : "");
+        return json({ ok: false, error: "server" }, 500, null);
       }
     }
     // The web build's Worker, over a service binding: sign-in links and guest codes.

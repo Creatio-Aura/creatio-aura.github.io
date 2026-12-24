@@ -36,7 +36,7 @@ Two or three layers is plenty. More than that and they start to blur into each o
 
 ## Create your own soundscape, step by step
 
-1. **Start with the base.** Pick one steady sound and set it at a comfortable, low volume. Everything else sits on top of it.
+1. **Start with the base.** Pick one steady sound and set it at a comfortable, low volume. Everything else sits on top of it. If one steady sound turns out to be all you want, here's how to set up [your own white noise machine](/journal/white-noise-machine-app-your-own-sounds/) on your phone.
 2. **Add one layer at a time.** Bring in a second sound and turn it down until you only just notice it. Then try a third, the same way.
 3. **Use your own recordings.** The sound you know best, your own fan, the rain on your roof, a creek you walk past, can be any of the layers. Here's how to [record your fan noise](/journal/record-your-fan-noise/), or [record rain and nature sounds](/journal/record-rain-and-nature-sounds/).
 4. **Check the loops.** A recording that repeats with a click or a gap will stand out in the mix. [Make a seamless loop](/journal/seamless-audio-loop/) shows how to find a clean join.

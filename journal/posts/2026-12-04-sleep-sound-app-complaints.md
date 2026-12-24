@@ -3,7 +3,7 @@ title: Sleep sound app complaints, and how Effugium Aura is different (2026)
 description: Sounds locked behind a new paywall, trials that bill a year, sound that stops at 3 a.m.: the top sleep sound app complaints, and how Effugium Aura answers each.
 summary: The complaints that come up most about sleep sound and white noise apps, and how we built Effugium Aura differently.
 date: 2026-12-04
-updated: 2026-12-08
+updated: 2026-12-27
 kind: guide
 project: effugium
 topic: more
@@ -88,9 +88,9 @@ Stories, courses, streaks, notifications and, more and more, AI-made voices. Ple
 
 ## Try Effugium Aura
 
-Effugium Aura 1.0 is out now, free to start: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android.
+Effugium Aura is out now, free to start: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android.
 
-**What Free gives you, and what Pro adds.** Free has as many of your own sounds and soundscapes as you like (each sound up to 3 minutes), 5 positions around you, Gravity with 2 sounds orbiting, the field recorder (up to 3 minutes a clip), the Levels visualizer, binaural beats and the sleep timer. Pro adds all 15 positions, every sound orbiting at any tilt, sounds and recordings up to 10 minutes with a Timer, seamless loops and Loop Studio, shooting stars, the Kicker, a sound all around you, every visualizer, and recording from your Apple Watch.
+**What Free gives you, and what Pro adds.** Free has as many of your own sounds and soundscapes as you like (each sound up to 3 minutes), 5 positions around you, Gravity with 2 sounds orbiting, the field recorder (up to 3 minutes a clip), the Levels visualizer, binaural beats and the sleep timer. Pro adds all 15 positions, every sound orbiting at any tilt, sounds and recordings up to 10 minutes with a Timer, seamless loops and Loop Studio, cutting and editing your sounds, easing a steady background noise with Clean up, shooting stars, the Kicker, a sound all around you, every visualizer, and recording from your Apple Watch.
 
 Tell us where it falls short, especially on the complaints above: in the app, open the ☰ menu and tap **Send feedback**.
 

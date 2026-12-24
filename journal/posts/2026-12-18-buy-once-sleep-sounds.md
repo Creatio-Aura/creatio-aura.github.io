@@ -3,6 +3,7 @@ title: Sleep sound apps you can buy once (2026)
 description: Most sleep sound apps charge every month or year. How to spot one you can pay for once, and what four popular apps charge, from their store pages.
 summary: How to tell from an app's store page whether you can pay once, and what four popular sleep sound apps charge.
 date: 2026-12-18
+updated: 2026-12-27
 kind: guide
 project: effugium
 topic: machine
@@ -62,7 +63,7 @@ Effugium Aura is built round your own sounds: ones you record, ones you already 
 
 1. Download it and start on Free. Free has no ads, keeps as many of your own sounds as you like (up to 3 minutes each), and plays for as long as you like with a sleep timer.
 2. Record a sound with the field recorder, or bring one in from Files.
-3. If you want more, Pro adds every position above and below you, recordings up to 10 minutes, Make seamless and Loop Studio, every visualizer and the Kicker. It's $8 a month, or Lifetime: $60 once, a launch price until 31 January, then $80.
+3. If you want more, Pro adds every position above and below you, recordings up to 10 minutes, Make seamless and Loop Studio, cutting and editing your sounds, easing a steady background noise with Clean up, every visualizer and the Kicker. It's $8 a month, or Lifetime: $60 once, a launch price until 31 January, then $80.
 4. Bought Lifetime on another phone with the same account? Open the ☰ menu on Free and tap **Restore purchases**.
 
 Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.

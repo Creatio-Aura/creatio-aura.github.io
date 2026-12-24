@@ -7,6 +7,12 @@
 //   POST /notify/google?token=… Google Play's real-time developer notifications, pushed by a Pub/Sub subscription
 //                               whose address carries the GOOGLE_PUSH_TOKEN secret.
 //
+// A free week (Pro Monthly's first week free, from 2.0.0) is never a sale (Andrew, 2026-12-23, card
+// t20-free-week-counts; the free-trial plan's 3.15). Apple says when a subscription starts with it: that notice is its
+// own kind, "free week", with no price, and the first payment after the week is the sale, "After the free week".
+// Google doesn't say whether a new subscription began with a free week, so its email says so, and only Google's money
+// report (confirmed-sales.json, HQ) can show the payment.
+//
 // Never who bought: Apple and Google don't say, and of what they do send (their purchase numbers) nothing is
 // kept. store_notices keeps one row per notice (migrations/0012_store_notices.sql), so a notice sent twice is
 // emailed once, and the sales can be counted. Answering anything but 2xx makes the store send it again later.
@@ -28,7 +34,9 @@ const APPS: Record<string, { name: string; plans: Record<string, string> }> = {
   },
 };
 
-type Kind = "sale" | "renewal" | "refund" | "refund reversed" | "test";
+// "free week" is free text in store_notices.kind like the rest (migration 0012); HQ counts only sale, renewal and
+// refund, so a free week is left out of its sales and its running subscriptions with no change there.
+type Kind = "sale" | "free week" | "renewal" | "refund" | "refund reversed" | "test";
 
 interface Notice {
   /** The store's own ID for the notice (not the purchase): "apple:…" or "play:…". */
@@ -49,6 +57,8 @@ interface Notice {
   sandbox: boolean;
   /** Anything else worth a line: "a returning subscriber", "after a failed payment". */
   detail?: string;
+  /** The email's own words for the kind, when they must differ from what's kept (Google's new subscriptions). */
+  words?: string;
   at: Date;
 }
 
@@ -69,6 +79,27 @@ const APPLE_DETAILS: Record<string, string> = {
   RESUBSCRIBE: "A returning subscriber",
   BILLING_RECOVERY: "After a payment that had failed",
 };
+
+const DAY = 86_400_000;
+const MINUTE = 60_000;
+
+/** Apple's introductory offer that is a free trial: Pro Monthly's free week (offerType 1, offerDiscountType
+ *  FREE_TRIAL; Apple's JWSTransactionDecodedPayload). Only the free week is offered as an introductory offer. */
+const isFreeWeek = (transaction: Record<string, unknown>) =>
+  Number(transaction.offerType) === 1 && (transaction.offerDiscountType === "FREE_TRIAL" || transaction.price === 0);
+
+/** Whether a renewal is the first payment after a free week, without keeping anything: the paid period starts about a
+ *  week after the subscription did. "Started" is Apple's recentSubscriptionStartDate (the renewal info: the start of
+ *  this run of the subscription, gaps of 60 days or less ignored), so someone coming back after a long gap is measured
+ *  from their new start, not their first purchase years ago; else the transaction's originalPurchaseDate. A month is
+ *  at least 28 days, so under 25 days means the period before was the week (a payment that failed at the week's end
+ *  and came through in the next 18 days still counts). Apple's sandbox runs a week in 3 minutes and a month in 5. */
+function afterFreeWeek(transaction: Record<string, unknown>, renewal: Record<string, unknown>, sandbox: boolean): boolean {
+  const paid = Number(transaction.purchaseDate);
+  const started = Number(renewal.recentSubscriptionStartDate) || Number(transaction.originalPurchaseDate);
+  if (!paid || !started || paid <= started) return false;
+  return paid - started < (sandbox ? 4 * MINUTE : 25 * DAY);
+}
 
 /** Our copy of Apple's root, or in the tests (only there) a made-up one. */
 const appleRoot = (env: Env) => (env.MAIL_MODE === "test" && env.APPLE_TEST_ROOT ? env.APPLE_TEST_ROOT : APPLE_ROOT_CA_G3);
@@ -99,28 +130,43 @@ export async function appleNotice(env: Env, request: Request): Promise<Response>
   if (transaction.inAppOwnershipType === "FAMILY_SHARED") return respond(200, "ignored");
   const product = typeof transaction.productId === "string" ? transaction.productId : undefined;
   const at = Number(kind === "refund" ? transaction.revocationDate : transaction.purchaseDate) || Number(notice.signedDate) || Date.now();
+  const sandbox = data.environment !== "Production";
+  // A subscription that starts with the free week: nothing is paid yet, so it's its own kind, never a sale.
+  const freeWeek = kind === "sale" && String(notice.notificationType) === "SUBSCRIBED" && isFreeWeek(transaction);
+  // The first payment after a free week is the sale; later ones stay renewals.
+  const firstPaid = kind === "renewal" && afterFreeWeek(transaction, payloadOf(data.signedRenewalInfo), sandbox);
+  const detail = firstPaid ? "After the free week" : APPLE_DETAILS[String(notice.subtype)];
   return handle(env, {
     id: `apple:${uuid}`,
     store: "App Store",
     app: app.name,
-    kind,
+    kind: freeWeek ? "free week" : firstPaid ? "sale" : kind,
     product,
     plan: product ? (app.plans[product] ?? product) : undefined,
     priceMilli: typeof transaction.price === "number" ? transaction.price : undefined,
     currency: typeof transaction.currency === "string" ? transaction.currency : undefined,
     country: typeof transaction.storefront === "string" ? transaction.storefront : undefined,
-    sandbox: data.environment !== "Production",
-    detail: APPLE_DETAILS[String(notice.subtype)],
+    sandbox,
+    detail: freeWeek
+      ? [APPLE_DETAILS[String(notice.subtype)], "Nothing is paid yet. If it isn't cancelled, the first payment comes after the week, as a sale email of its own."].filter(Boolean).join(". ")
+      : detail,
     at: new Date(at),
   });
 }
 
 // ---------------------------------------------------------------- Google
 
-/** Real-time developer notifications: subscriptionNotification.notificationType. */
-const GOOGLE_SUBSCRIPTION: Record<number, { kind: Kind; detail?: string }> = {
-  4: { kind: "sale" }, // SUBSCRIPTION_PURCHASED
-  2: { kind: "renewal" }, // SUBSCRIPTION_RENEWED
+/** Real-time developer notifications: subscriptionNotification.notificationType. Google's notices don't say whether a
+ *  subscription began with a free week or what was paid, so a new one is never called a sale in the email: it is kept
+ *  as a sale, as before, and HQ counts a Google Play purchase only once Google's money report confirms it (a free
+ *  week's $0 start is never confirmed). The renewal at the week's end is Google's first payment. */
+const GOOGLE_SUBSCRIPTION: Record<number, { kind: Kind; detail?: string; words?: string }> = {
+  4: {
+    kind: "sale",
+    words: "new subscription",
+    detail: "A paid month or a free week: Google doesn't say which. Count it as a sale only once Google's money report shows a payment.",
+  }, // SUBSCRIPTION_PURCHASED
+  2: { kind: "renewal", detail: "It may be the first payment after a free week: Google doesn't say." }, // SUBSCRIPTION_RENEWED
   1: { kind: "renewal", detail: "After a payment that had failed" }, // SUBSCRIPTION_RECOVERED
 };
 
@@ -240,6 +286,7 @@ export function money(priceMilli: number | undefined, currency: string | undefin
 
 const HEADLINE: Record<Kind, string> = {
   sale: "A sale",
+  "free week": "A free week started",
   renewal: "A renewal",
   refund: "A refund",
   "refund reversed": "A refund taken back",
@@ -248,7 +295,8 @@ const HEADLINE: Record<Kind, string> = {
 
 /** To the studio: what was bought (or renewed, or refunded), where, for how much, and whether it was real money. */
 export function saleEmail(notice: Notice) {
-  const price = money(notice.priceMilli, notice.currency);
+  // A free week costs nothing yet: no price in its email (the store's $0 would read like a sale).
+  const price = notice.kind === "free week" ? undefined : money(notice.priceMilli, notice.currency);
   const where = notice.store === "App Store" ? "the App Store" : "Google Play";
   const real =
     notice.kind === "test"
@@ -257,7 +305,9 @@ export function saleEmail(notice: Notice) {
         ? "A test purchase in Apple's sandbox (TestFlight or a developer's test): no money."
         : notice.store === "Google Play"
           ? "Real, unless it was a test purchase: Google doesn't say (license testers' purchases show here too)."
-          : "Real money.";
+          : notice.kind === "free week"
+            ? "Real, with no money yet."
+            : "Real money.";
   const when = notice.at.toLocaleString("en-US", {
     weekday: "short",
     month: "short",
@@ -277,7 +327,8 @@ export function saleEmail(notice: Notice) {
     ...(notice.detail ? [["Note", notice.detail] as [string, string]] : []),
     ["Real or test", real],
   ];
-  const headline = notice.kind === "test" ? `${HEADLINE.test} from ${where}` : `${HEADLINE[notice.kind]} on ${where}`;
+  const what = notice.words ? `A ${notice.words}` : HEADLINE[notice.kind];
+  const headline = notice.kind === "test" ? `${HEADLINE.test} from ${where}` : `${what} on ${where}`;
   const footer = "Apple and Google don't say who bought, and nothing about the buyer is kept.";
   const lead = headline.charAt(0).toLowerCase() + headline.slice(1);
   const text = [`${notice.app}: ${lead}.`, "", ...rows.map(([k, v]) => `${k}: ${v}`), "", footer].join("\n");
@@ -290,6 +341,7 @@ ${rows.map(([k, v]) => `<tr><td valign="top"><b>${escape(k)}</b></td><td>${escap
 </body></html>`;
   const test = notice.kind === "test" ? "[Test] " : notice.sandbox ? "[Sandbox] " : "";
   const subjectWhat = [notice.plan, price, notice.store].filter(Boolean).join(", ");
-  const subject = `${test}${notice.app} ${notice.kind === "test" ? "sales notices work" : notice.kind}: ${subjectWhat}`;
+  const subjectKind = notice.kind === "test" ? "sales notices work" : notice.kind === "free week" ? "free week started" : (notice.words ?? notice.kind);
+  const subject = `${test}${notice.app} ${subjectKind}: ${subjectWhat}`;
   return { subject, text, html };
 }

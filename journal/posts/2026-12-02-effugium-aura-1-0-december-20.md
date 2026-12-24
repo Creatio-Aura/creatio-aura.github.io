@@ -3,7 +3,7 @@ title: Effugium Aura 1.0 is out now on iPhone and Android
 description: Effugium Aura 1.0 came out on December 7, earlier than planned, for iPhone and Android. Here's what's new in test versions 0.7.0 to 1.0.0.
 summary: 1.0 came out on December 7, earlier than planned, on iPhone and Android. Here's what's new in the test versions.
 date: 2026-12-02
-updated: 2026-12-13
+updated: 2026-12-23
 kind: update
 project: effugium
 featured: true
@@ -12,15 +12,9 @@ image_alt: Effugium Aura's mixer on an iPhone, with sounds placed around you
 image_link: /effugium/
 ---
 
-**Update, December 7:** Effugium Aura 1.0 is out now, earlier than planned: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. The rest of this post is as we wrote it on December 2, apart from the end: testing ended at launch.
+Effugium Aura 1.0 came out on December 7, earlier than planned: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone, with its Apple Watch app, and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. It's free to download, with Pro as an upgrade inside the app.
 
-Effugium Aura 1.0 is planned for the App Store on **Sunday, December 20**, on iPhone, with its Apple Watch app. Android comes later. Here's where testing has got to, what's new in the last four test versions, and how to try it before then.
-
-## When it's coming
-
-- **iPhone and Apple Watch: planned for Sunday, December 20.** Apple reviews every app before it goes on the App Store, so the date depends on that review. If it moves, we'll say so here.
-- **Android: later.** Testing on Android goes on, and we'll share a date when there is one.
-- **Free to download**, with Pro as an upgrade inside the app.
+We first wrote this post on December 2, when 1.0 was planned for December 20 on iPhone, with Android to come later. The rest of the post is as we wrote it before launch, apart from the end: testing ended at launch.
 
 ## What's new in the test versions
 

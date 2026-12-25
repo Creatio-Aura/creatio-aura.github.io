@@ -417,21 +417,29 @@
     ],
     [
      "Calm Premium",
-     "$16.99 to $79.99",
+     "$14.99 to $79.99",
      [
-      "Two different prices on its listing; it doesn't say which is monthly or yearly"
+      "Four prices on its listing: $14.99, $16.99, $69.99 and $79.99; it doesn't say which is monthly or yearly",
+      "On some days the listing shows only $16.99 and $79.99"
+     ]
+    ],
+    [
+     "Calm Subscription",
+     "$14.99",
+     [
+      "Listed on some days, not on others; it doesn't say how often it charges"
      ]
     ],
     [
      "Calm Family Plan, yearly",
      "$119.99 a year",
      [
-      "Its listing names it Calm Family Plan - Yearly",
-      "It also lists a Calm Family Plan - Trial at $119.99"
+      "Listed on some days only, named Calm Family Plan - Yearly",
+      "On those days it also lists a Calm Family Plan - Trial at $119.99"
      ]
     ]
    ],
-   "priceNote": "In-app purchases on its US App Store page, checked 24 Dec 2026: Calm Premium $16.99, Calm Family Plan - Trial $119.99, Calm Family Plan - Yearly $119.99, Calm Premium $79.99, $79.99, $79.99, $79.99, $79.99, $16.99, $79.99. The Calm Subscription it listed on 17 Dec is no longer among them.",
+   "priceNote": "In-app purchases on its US App Store page, which lists different ones from day to day. Checked 23 and 25 Dec 2026: Calm Premium $79.99, $16.99, $69.99, $69.99, $79.99, $14.99, $79.99, $69.99, Calm Subscription $14.99, Calm Premium $16.99. Checked 24 Dec 2026: Calm Premium $16.99, Calm Family Plan - Trial $119.99, Calm Family Plan - Yearly $119.99, Calm Premium $79.99, $79.99, $79.99, $79.99, $79.99, $16.99, $79.99.",
    "diff": [
     [
      "What it's for",

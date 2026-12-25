@@ -301,6 +301,7 @@ ${p.html}
 
 // ---------- the Journal and News: up to two featured posts on top (newest first), then everything else by month ----------
 // Two since 2026-11-09 (Andrew), so both "in testing" posts, Effugium Aura's and Ignis Aura's, stay on top for now.
+// Since 2026-12-23 (Andrew, card x07 A) News shows the 1.0 post and the Trim post (11 Dec): the newest two flagged.
 const FEATURED_MAX = 2;
 // The app in the stores, whose badges the lists show at their top and bottom too (Andrew, 2026-12-17: "beginning and
 // end of every journal/guide should always include the official apple and google play badges ... and they should def

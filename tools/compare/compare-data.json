@@ -324,14 +324,28 @@
      ]
     ],
     [
-     "Subscription",
-     "$9.99 to $69.99",
+     "Premium",
+     "$11.99 to $99.99",
      [
       "Six different prices on its listing; it doesn't say which is monthly or yearly"
      ]
+    ],
+    [
+     "Premium-Tracker",
+     "$52.99 to $69.99",
+     [
+      "Two prices on its listing; it doesn't say which is monthly or yearly"
+     ]
+    ],
+    [
+     "Subscription",
+     "$69.99",
+     [
+      "One price on its listing; it doesn't say if it's monthly or yearly"
+     ]
     ]
    ],
-   "priceNote": "In-app purchases on its US App Store page, checked 23 Dec 2026: Subscription $69.99, $9.99, $15.99, $9.99, $21.99, $9.99, $25.99, $9.99, $44.99, $9.99. The sleep-tracker plan it listed on 17 Dec is no longer among them.",
+   "priceNote": "In-app purchases on its US App Store page, checked 24 Dec 2026: BetterSleep Premium $59.99, $39.99, BetterSleep Premium-Tracker $69.99, Subscription $69.99, BetterSleep Premium-Tracker $52.99, BetterSleep Premium $99.99, $69.99, $23.99, $39.99, $11.99.",
    "diff": [
     [
      "Recording",
@@ -405,11 +419,27 @@
      "Calm Premium",
      "$14.99 to $79.99",
      [
-      "Ten Premium prices on its listing; it doesn't say which is monthly or yearly"
+      "Four prices on its listing: $14.99, $16.99, $69.99 and $79.99; it doesn't say which is monthly or yearly",
+      "On some days the listing shows only $16.99 and $79.99"
+     ]
+    ],
+    [
+     "Calm Subscription",
+     "$14.99",
+     [
+      "Listed on some days, not on others; it doesn't say how often it charges"
+     ]
+    ],
+    [
+     "Calm Family Plan, yearly",
+     "$119.99 a year",
+     [
+      "Listed on some days only, named Calm Family Plan - Yearly",
+      "On those days it also lists a Calm Family Plan - Trial at $119.99"
      ]
     ]
    ],
-   "priceNote": "In-app purchases on its US App Store page, checked 17 Dec 2026: Calm Premium $79.99, $16.99, $69.99, $69.99, $79.99, $14.99, $79.99, $69.99, Calm Subscription $14.99, Calm Premium $16.99.",
+   "priceNote": "In-app purchases on its US App Store page, which lists different ones from day to day. Checked 23 and 25 Dec 2026: Calm Premium $79.99, $16.99, $69.99, $69.99, $79.99, $14.99, $79.99, $69.99, Calm Subscription $14.99, Calm Premium $16.99. Checked 24 Dec 2026: Calm Premium $16.99, Calm Family Plan - Trial $119.99, Calm Family Plan - Yearly $119.99, Calm Premium $79.99, $79.99, $79.99, $79.99, $79.99, $16.99, $79.99.",
    "diff": [
     [
      "What it's for",

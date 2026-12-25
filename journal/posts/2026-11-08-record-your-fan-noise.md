@@ -30,7 +30,7 @@ Ten minutes of care at home makes the difference between a loop you stop noticin
 4. **Wait for quiet.** Voices, a dog, a car door: anything that happens once stands out when it repeats.
 5. **Record two or three minutes.** That's plenty for a steady fan, and a longer recording repeats less often.
 
-The same steps work for an air conditioner, a humidifier, a fish tank or rain on the window. Rain changes more than a fan, so give it a little longer.
+The same steps work for an air conditioner, a humidifier, a fish tank or rain on the window. Rain changes more than a fan, so give it a little longer, and see [How to record rain and nature sounds](/journal/record-rain-and-nature-sounds/). For the hum of your own home and everything else worth recording for the night, see [How to record your own sleep sounds on iPhone](/journal/record-your-own-sleep-sounds-iphone/), or [on Android](/journal/record-sounds-android/).
 
 ## How to loop it without a click
 
@@ -73,7 +73,7 @@ Then tell us how it went:
 - Did it keep playing with the screen off, all the way through?
 - Did the fade-out at the end of the timer feel right?
 
-Your recordings stay on your phone. Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
+We never receive your recordings. Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
 
 ## Questions people ask
 

@@ -450,8 +450,16 @@ fieldset legend { margin-bottom: 10px; }
   .eff-card { grid-template-columns: 1fr; padding: 32px 22px; }
   .eff-stage { transform: scale(0.86); margin: -36px 0; }
 }
+/* The home page's line naming Effugium Aura (Andrew, 2026-12-23, card x05 A): on phones only. */
+.home .hero .home-app-line { display: none; }
 @media (max-width: 560px) {
-  .home .hero > svg { width: 260px; height: 260px; }
+  /* A stopgap on phones (card x05 A), until the home page is redone: the big globe hidden (the header keeps its small
+     one), the line naming Effugium Aura shown, and the store badges moved above the studio paragraph, so the app and
+     its badges are on the first screen. Computers keep the 17 Dec look. The paragraph has no links, so the Tab key
+     still meets the links in the order they're seen. */
+  .home .hero > svg { display: none; }
+  .home .hero .home-app-line { display: block; }
+  .home .hero > p:not(.home-app-line) { order: 1; }
   .home .hero p { font-size: 18px; }
   .home .hero .store-badges { --badge-h: 56px; }
   .home .hero .button.ghost { min-height: 56px; font-size: 18px; padding: 0 28px; }
@@ -481,6 +489,22 @@ fieldset legend { margin-bottom: 10px; }
 
 /* The Effugium page's link to the comparisons (2026-12-17), under the chips. */
 .eff-page .project-hero .eff-compare-btn { align-self: flex-start; }
+
+/* The Effugium page's Free line (Andrew, 2026-12-23, card x04 A): right under the store badges. The QR code that
+   build.mjs puts after the badges, the chips and the comparisons link come after it, so on computers the line sits
+   between the badges and the QR code. On phones the badges and the line also come before the paragraph, so they're on
+   the first screen. Only the order on screen changes: screen readers and the Tab key still meet the paragraph first,
+   and it has no links, so the links are met in the order they're seen. */
+.eff-page .project-hero .store-qr, .eff-page .project-hero .chips, .eff-page .project-hero .eff-compare-btn { order: 2; }
+@media (max-width: 560px) {
+  .eff-page .project-hero .eff-hero-lede { order: 1; }
+}
+
+/* The PRO tag (Andrew, 2026-12-23, card x04 A): the gold outline pill of the app and its store pictures, beside the
+   name of a feature that's all Pro (the Kicker, Loop Studio). A card that's mostly Free says what Pro adds in words
+   instead, so the tag never makes Free look smaller than it is. The word is "Pro" in the page, shown in capitals, so
+   screen readers say it as a word. */
+.pro-tag { display: inline-block; vertical-align: 0.2em; margin-left: 0.35em; padding: 1px 9px; border: 1.5px solid #ebd69e; border-radius: 99px; color: #ebd69e; font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; line-height: 1.5; text-transform: uppercase; }
 
 /* "How it compares" on the Effugium page: big cards, one per app (Andrew, 2026-12-18). Card look in compare.css. */
 .eff-compare { padding-top: 40px; padding-bottom: 56px; text-align: center; max-width: 980px; }

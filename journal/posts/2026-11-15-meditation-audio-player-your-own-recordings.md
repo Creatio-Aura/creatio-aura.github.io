@@ -41,6 +41,7 @@ Meditation audio comes in two kinds, and they want different players.
 - **Want more than one sound?** Look for one that mixes them, each at its own volume, like a stream under a little rain.
 - **Want a bell too?** Check the bell plays above your sounds, and at the interval you choose.
 - **Sitting with headphones?** A player that places sounds around you keeps the layers apart.
+- **Sitting with your eyes open?** You can watch [a music visualizer for your own sounds](/journal/music-visualizer-your-own-sounds/) while they play.
 
 ## Try it in Effugium Aura
 

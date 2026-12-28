@@ -50,6 +50,7 @@ A bright screen in a dark room is a lot. A few settings help:
 - **Watching in the evening?** Pick something dark and slow, like stars, an aurora or a fire, and set a fade to black.
 - **Want somewhere to be, not a meter?** Pick an animated scene, and let your own sounds play over it.
 - **Watching for a while?** Turn your phone sideways for a bigger picture, and keep it on a charger.
+- **Sitting with your eyes closed instead?** You don't need a picture: see how to set up [a meditation audio player for your own recordings](/journal/meditation-audio-player-your-own-recordings/), with a timer.
 
 ## Try it in Effugium Aura
 

@@ -6,6 +6,7 @@ date: 2026-12-11
 updated: 2026-12-13
 kind: update
 project: effugium
+featured: true
 quick_answer: Trim is already in Effugium Aura for your own sounds and recordings. In Your sounds, tap Trim (the scissors), drag the peach handles to the part you want to keep, and tap Save. Since 1.0.2, out now on iPhone and Android, the same handles come to the Kicker and to shooting stars, so you can choose exactly which part of a sound each one plays. The Kicker and shooting stars are part of Pro.
 image: /effugium/media/trim-sheet.jpg
 image_alt: Effugium Aura's Trim sheet for a rain recording, with the peach handles pulled in to keep 1:21 of 2:07

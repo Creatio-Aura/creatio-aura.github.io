@@ -119,9 +119,10 @@ after(() => {
 const studioMail = async () => (await (await fetch(`${BASE}/__outbox`)).json()).filter((e) => e.to_addr === "studio@example.com");
 
 /** An App Store Server Notification V2, as Apple sends it. */
-function appleBody({ type, subtype, environment = "Production", bundleId = APP, transaction, signer = ours, uuid = randomUUID() }) {
+function appleBody({ type, subtype, environment = "Production", bundleId = APP, transaction, renewal, signer = ours, uuid = randomUUID() }) {
   const data = { bundleId, environment, appAppleId: 6831839400 };
   if (transaction) data.signedTransactionInfo = jws(transaction, signer);
+  if (renewal) data.signedRenewalInfo = jws(renewal, signer);
   const notice = { notificationType: type, ...(subtype ? { subtype } : {}), notificationUUID: uuid, data, version: "2.0", signedDate: Date.now() };
   return { signedPayload: jws(notice, signer) };
 }
@@ -241,7 +242,7 @@ test("Google Play: only with the key; a Lifetime sale, a new subscription, a ren
   const added = (await studioMail()).slice(0, (await studioMail()).length - before).map((m) => m.subject).reverse();
   assert.deepEqual(added, [
     "Effugium Aura sale: Lifetime, Google Play",
-    "Effugium Aura sale: Monthly plan, Google Play",
+    "Effugium Aura new subscription: Monthly plan, Google Play",
     "Effugium Aura renewal: Monthly plan, Google Play",
     "Effugium Aura refund: Lifetime, Google Play",
     "[Test] Effugium Aura sales notices work: Google Play",
@@ -249,4 +250,101 @@ test("Google Play: only with the key; a Lifetime sale, a new subscription, a ren
   const lifetime = (await studioMail()).find((m) => m.subject === "Effugium Aura sale: Lifetime, Google Play");
   assert.ok(lifetime.body.includes("Google doesn't say"));
   assert.ok(!lifetime.body.includes("secret-token") && !lifetime.body.includes("GPA.1234"));
+});
+
+// ---- the free week (Pro Monthly's first week free, from 2.0.0): never a sale (card t20-free-week-counts) ----
+
+const kept = (id) =>
+  JSON.parse(
+    execFileSync(
+      "npx",
+      ["wrangler", "d1", "execute", "creatio-aura-beta", "--local", "--persist-to", state, "--json", "--command", `SELECT kind, price_milli FROM store_notices WHERE id = 'apple:${id}'`],
+      { cwd, env: { ...process.env, CI: "true", WRANGLER_SEND_METRICS: "false" }, stdio: ["ignore", "pipe", "ignore"] },
+    ).toString(),
+  )[0].results[0];
+
+const WEEK_START = Date.UTC(2026, 11, 2, 2, 30);
+const freeWeek = (extra = {}) =>
+  purchase(IDS.monthly, 0, { offerType: 1, offerDiscountType: "FREE_TRIAL", purchaseDate: WEEK_START, originalPurchaseDate: WEEK_START, ...extra });
+
+test("App Store: a free week starting is its own email, with no price, and is never kept as a sale", async () => {
+  const uuid = randomUUID();
+  assert.equal((await toApple(appleBody({ type: "SUBSCRIBED", subtype: "INITIAL_BUY", transaction: freeWeek(), uuid }))).status, 200);
+  const mail = (await studioMail()).find((m) => m.subject.includes("free week started"));
+  assert.equal(mail.subject, "Effugium Aura free week started: Monthly plan, App Store");
+  for (const line of [
+    "Effugium Aura: a free week started on the App Store.",
+    "What: Monthly plan",
+    "Note: Nothing is paid yet. If it isn't cancelled, the first payment comes after the week, as a sale email of its own.",
+    "Real or test: Real, with no money yet.",
+  ]) {
+    assert.ok(mail.body.includes(line), line);
+  }
+  assert.ok(!mail.body.includes("Price:") && !mail.body.includes("$0.00") && !/\bsale\b/.test(mail.subject));
+  // HQ counts only sale, renewal and refund: a free week is kept as its own kind.
+  assert.equal(kept(uuid).kind, "free week");
+  // A returning subscriber's free week says so too.
+  await toApple(appleBody({ type: "SUBSCRIBED", subtype: "RESUBSCRIBE", transaction: freeWeek() }));
+  assert.ok((await studioMail()).some((m) => m.body.includes("Note: A returning subscriber. Nothing is paid yet.")));
+});
+
+test("App Store: the first payment after a free week is the sale; the next ones are renewals", async () => {
+  const first = randomUUID();
+  // A week after it started: the sale, with its price.
+  await toApple(appleBody({ type: "DID_RENEW", transaction: freeWeek({ offerType: undefined, offerDiscountType: undefined, price: 7990, purchaseDate: WEEK_START + 7 * 86400000 }), uuid: first }));
+  const sale = (await studioMail()).find((m) => m.body.includes("Note: After the free week"));
+  assert.equal(sale.subject, "Effugium Aura sale: Monthly plan, $7.99, App Store");
+  assert.ok(sale.body.includes("Real or test: Real money."));
+  assert.equal(kept(first).kind, "sale");
+  assert.equal(kept(first).price_milli, 7990);
+  // A month later: a renewal, as before.
+  const later = randomUUID();
+  await toApple(appleBody({ type: "DID_RENEW", transaction: freeWeek({ offerType: undefined, offerDiscountType: undefined, price: 7990, purchaseDate: WEEK_START + 38 * 86400000 }), uuid: later }));
+  assert.equal(kept(later).kind, "renewal");
+  // A plain monthly plan's first renewal, a month after it was bought: a renewal.
+  const plain = randomUUID();
+  await toApple(appleBody({ type: "DID_RENEW", transaction: purchase(IDS.monthly, 7990, { originalPurchaseDate: Date.UTC(2026, 10, 9, 2, 30) }), uuid: plain }));
+  assert.equal(kept(plain).kind, "renewal");
+});
+
+test("App Store: someone back after a long gap is measured from their new start (recentSubscriptionStartDate)", async () => {
+  const back = randomUUID();
+  await toApple(
+    appleBody({
+      type: "DID_RENEW",
+      transaction: purchase(IDS.monthly, 7990, { originalPurchaseDate: Date.UTC(2025, 5, 1) }),
+      renewal: { productId: IDS.monthly, autoRenewStatus: 1, recentSubscriptionStartDate: Date.UTC(2026, 11, 2, 2, 30) },
+      uuid: back,
+    }),
+  );
+  assert.equal(kept(back).kind, "sale");
+  // Without the renewal info, their first purchase long ago makes it a renewal.
+  const old = randomUUID();
+  await toApple(appleBody({ type: "DID_RENEW", transaction: purchase(IDS.monthly, 7990, { originalPurchaseDate: Date.UTC(2025, 5, 1) }), uuid: old }));
+  assert.equal(kept(old).kind, "renewal");
+});
+
+test("App Store sandbox: a week runs in 3 minutes, so a renewal 3 minutes in is the sale and 8 minutes in a renewal", async () => {
+  const start = Date.UTC(2026, 11, 24, 10, 0);
+  const sub = randomUUID();
+  await toApple(appleBody({ type: "SUBSCRIBED", subtype: "INITIAL_BUY", environment: "Sandbox", transaction: freeWeek({ purchaseDate: start, originalPurchaseDate: start }), uuid: sub }));
+  assert.ok((await studioMail()).some((m) => m.subject === "[Sandbox] Effugium Aura free week started: Monthly plan, App Store"));
+  const first = randomUUID();
+  await toApple(appleBody({ type: "DID_RENEW", environment: "Sandbox", transaction: purchase(IDS.monthly, 7990, { purchaseDate: start + 3 * 60000, originalPurchaseDate: start }), uuid: first }));
+  assert.equal(kept(first).kind, "sale");
+  const next = randomUUID();
+  await toApple(appleBody({ type: "DID_RENEW", environment: "Sandbox", transaction: purchase(IDS.monthly, 7990, { purchaseDate: start + 8 * 60000, originalPurchaseDate: start }), uuid: next }));
+  assert.equal(kept(next).kind, "renewal");
+});
+
+test("Google Play: a new subscription is never called a sale (it may be a free week), and names no price", async () => {
+  await toGoogle(googleBody({ subscriptionNotification: { version: "1.0", notificationType: 4, purchaseToken: "t2", subscriptionId: IDS.monthly } }));
+  await toGoogle(googleBody({ subscriptionNotification: { version: "1.0", notificationType: 2, purchaseToken: "t2", subscriptionId: IDS.monthly } }));
+  // The two newest (the test outbox shows the last 20, newest first).
+  const [renewal, start] = await studioMail();
+  assert.equal(start.subject, "Effugium Aura new subscription: Monthly plan, Google Play");
+  assert.ok(start.body.includes("Effugium Aura: a new subscription on Google Play."));
+  assert.ok(start.body.includes("Note: A paid month or a free week: Google doesn't say which. Count it as a sale only once Google's money report shows a payment."));
+  assert.ok(!start.body.includes("Price:") && !/\$/.test(start.body) && !/\bsale\b/.test(start.subject));
+  assert.ok(renewal.body.includes("Note: It may be the first payment after a free week: Google doesn't say."));
 });

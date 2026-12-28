@@ -24,7 +24,7 @@ Noise covers a sound best when it shares its pitch, and snoring is mostly low. S
 | **Pink** | Steady rain | You'd like something softer than white, but less bassy than brown |
 | **White** | A bright hiss, like a fan on high | The snoring still stands out over brown or pink |
 
-Listen to each for a minute at about the same volume, and keep the one you like. A recording of your own fan or air conditioner works too, if you're used to one. For more on how the three differ, see [White vs pink vs brown noise](/journal/white-vs-pink-vs-brown-noise/).
+Listen to each for a minute at about the same volume, and keep the one you like. A recording of your own fan or air conditioner works too, if you're used to one: [Your own white noise machine](/journal/white-noise-machine-app-your-own-sounds/) shows how to set that up on your phone. For more on how the three differ, see [White vs pink vs brown noise](/journal/white-vs-pink-vs-brown-noise/).
 
 ## A speaker, or sleep earbuds?
 

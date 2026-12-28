@@ -79,7 +79,7 @@ Effugium Aura is out now on iPhone and Android, and on iPhone it comes with an A
 
 With Pro, the watch does two more things:
 
-- **The Kicker on your wrist:** set the Kicker to vibrate your watch, a tap every few minutes, and feel it while your iPhone is locked. See [A meditation bell on a timer](/journal/meditation-interval-bell/) for how to set one up.
+- **The Kicker on your wrist:** set the Kicker to vibrate your watch, a tap every few minutes, and feel it while your iPhone is locked. See [A meditation bell on a timer](/journal/meditation-interval-bell/) for how to set one up. Some people also practise with a tap like this at night, as a [lucid dreaming cue](/journal/lucid-dreaming-cues/).
 - **The field recorder:** with the recorder open on your iPhone, the watch shows **Record**, then **Stop** with the take's time, so once the recorder is open you can start and stop it from your wrist. A double tap presses Record or Stop too.
 
 The Apple Watch app is for iPhone. On Android, the playback controls in your notifications play and pause your mix.

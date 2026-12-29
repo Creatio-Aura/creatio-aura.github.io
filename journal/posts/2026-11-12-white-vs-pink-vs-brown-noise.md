@@ -44,7 +44,7 @@ Noise is a mix of every pitch at once, from deep bass to high hiss. The color sa
 
 **Brown noise** drops off faster still, so most of its energy sits in the bass. It's named after the botanist Robert Brown and the random "Brownian" motion he described, not after the color. You'll also see it called red noise.
 
-You may come across grey, green or blue noise too. Grey noise is tuned so every pitch sounds about as loud as the others to human ears. "Green noise" has no technical meaning; apps use the name for noise that sits mostly in the middle pitches.
+You may come across grey, green or blue noise too. Grey noise is tuned so every pitch sounds about as loud as the others to human ears. "Green noise" has no technical meaning; apps use the name for noise that sits mostly in the middle pitches. Binaural beats, often listed beside them, aren't noise at all but two plain tones, one in each ear: see [how binaural beats differ from spatial audio](/journal/spatial-vs-binaural/).
 
 ## How to choose
 

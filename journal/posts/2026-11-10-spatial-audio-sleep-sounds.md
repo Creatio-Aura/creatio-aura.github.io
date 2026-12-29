@@ -1,6 +1,6 @@
 ---
 title: Spatial audio sleep sounds with AirPods and Android (2026)
-description: How spatial audio works with AirPods and on Android phones, how it differs from 8D audio, and how to put rain, a fan or a stream around you.
+description: Which Android phones have spatial audio, what Android 13 added, how to turn it on with AirPods, and how to put rain or a fan in its own place around you.
 summary: Rain behind you, the fan to your left: how spatial audio and head tracking work, and how to arrange your sounds around you.
 date: 2026-11-10
 related: sleep-sounds-on-apple-watch
@@ -82,7 +82,7 @@ Apple can also make a **Personalized Spatial Audio** profile for you from a scan
 | **Your own sounds** | Only the video or track you found | Any sound, [recorded on your phone](/journal/record-rain-and-nature-sounds/) or imported, if the app lets you |
 | **What you need** | Any headphones | Headphones, and content or an app that places sounds |
 
-A spatial audio track with your phone's setting on is in between: the sounds are around you, but someone else chose where each one sits.
+A spatial audio track with your phone's setting on is in between: the sounds are around you, but someone else chose where each one sits. Binaural beats are different again, two tones with one in each ear: [Spatial audio vs binaural beats](/journal/spatial-vs-binaural/) compares them.
 
 ## How to arrange your sounds
 

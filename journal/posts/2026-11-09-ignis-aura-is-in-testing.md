@@ -1,8 +1,9 @@
 ---
 title: Ignis Aura is in testing
-description: Beta testers are playing early builds of Ignis Aura on iPhone, Android and the web. Here's the tour, what this beta is, and how to join it.
-summary: Testers are playing early builds on iPhone, Android and the web. Here's the tour, and how to join the beta.
+description: Beta testers are playing early builds of Ignis Aura on iPhone, Android and the web. Here's the tour, and what this beta is.
+summary: Testers are playing early builds on iPhone, Android and the web. Here's the tour, and what this beta is.
 date: 2026-11-09
+updated: 2026-12-28
 kind: update
 project: ignis
 featured: true
@@ -30,16 +31,6 @@ Right now Ignis Aura is an early, fully digital proof of concept, and we're buil
 - **Day and night.** The world turns from day to night every two rounds.
 - **No signal needed.** Play solo, pass one phone around, or link everyone's phones, with no internet at all.
 
-## How to join
-
-[Join the beta on the Ignis Aura page](/ignis/#beta): sign up with your email and where you'd play, then confirm it from your inbox. We look at each sign-up ourselves, and email you when you're in, with a link for each place you picked:
-
-- **iPhone and iPad:** through TestFlight, Apple's app for test versions.
-- **Android:** through Google Play. Sign up with your Google account's email (usually Gmail), since Google Play only lets that one into the test.
-- **Web:** in your browser.
-
-Testers agree to the [Beta Tester Terms](/beta/terms/). You can also message us on [Facebook](https://www.facebook.com/creatioaura) or email [contact@creatio-aura.com](mailto:contact@creatio-aura.com).
-
 ## What's next
 
-What's on the Ignis Aura page is only a glimpse of what the game already supports, and there's still a lot of writing, balancing and playtesting to do. We're working through testers' notes as they come in.
+What's on the Ignis Aura page is only a glimpse of what the game already supports, and there's still a lot of writing, balancing and playtesting to do. We're working through testers' notes as they come in. You can message us on [Facebook](https://www.facebook.com/creatioaura) or email [contact@creatio-aura.com](mailto:contact@creatio-aura.com).

@@ -2,7 +2,7 @@
 title: "Effugium Aura 2.0: cut, loop and new beats"
 description: Effugium Aura 2.0 is out on iPhone, iPad and Android. Cut and edit your sounds, choose how beats play, open Loop Studio in one tap and play your mix on a TV.
 summary: What's new in Effugium Aura 2.0: cutting and editing your sounds, more ways to play beats, Loop Studio one tap away, four files as one sound, Rough peaks, and casting on Android.
-date: 2026-12-27
+date: 2026-12-29
 kind: update
 project: effugium
 featured: true

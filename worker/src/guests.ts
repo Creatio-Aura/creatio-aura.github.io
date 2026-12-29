@@ -47,7 +47,7 @@ function newCode(): string {
 }
 
 /** Whether this GitHub token can publish to the game's repo: Andrew, signed in to his creator. */
-async function canPublish(token: unknown): Promise<boolean> {
+export async function canPublish(token: unknown): Promise<boolean> {
   if (typeof token !== "string" || token.length < 20) return false;
   const response = await fetch(`https://api.github.com/repos/${REPO}`, {
     headers: {

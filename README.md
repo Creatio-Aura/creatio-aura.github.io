@@ -177,6 +177,23 @@ both.
 - **iPhone (and iPad):** the TestFlight public link. Testers install TestFlight from the App Store,
   then open the link.
 
+## Test builds and personal links (2026-12-29)
+
+In the online Ignis Aura creator, **Test builds** keeps each version's links (iPhone, Android from
+Google Play, the Android app file, the web) with a status, and makes a personal link for anyone you
+pick: `…/try/K7Q-4MD`. It opens their own page (served by this service, `noindex`), which leads
+with the steps for the device they're holding and lists the other ways their link allows. You
+choose what they get, which version (or always the newest), and how long it lasts; "Turn off"
+ends it at once. The creator shows what each person has done: opened it, downloaded the file,
+opened TestFlight, signed in to the web game and on how many days.
+
+- Saving the newest version's ready links also updates the `builds` table, so "You're in" emails
+  use them too (iPhone, Android's Google Play link, Web; not the app file).
+- "Play in your browser" makes them a web tester (source `test_link`) and the web game emails its
+  usual sign-in link. Turning the link off removes that tester row again (not one they had already).
+- Code: `src/builds.ts` (the creator's `/builds/admin/…`, with Andrew's GitHub token like the guest
+  creators' routes), `src/try.ts` (the page), `src/build-parts.ts`; database `0013_test_builds.sql`.
+
 ## Working on it
 
 - **The website:** open `site/index.html` in a browser, or `python3 -m http.server -d site 8000`.

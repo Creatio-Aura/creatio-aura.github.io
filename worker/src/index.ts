@@ -9,6 +9,8 @@
 //   POST /feedback                                         → a tester's note from the app (feedback.ts)
 //   POST /notify/apple, POST /notify/google?token=…        → Apple and Google tell us of a sale, renewal or refund;
 //                                                            the studio gets an email (sales.ts)
+//   GET  /try/<code> (and its buttons)                     → a personal test link's page: how to get the build (try.ts)
+//   POST /builds/admin/…                                   → test builds and personal links, from the creator (builds.ts)
 //
 // And for Creatio Aura only, with the admin key (worker/tools/):
 //   GET  /admin/testers                                    → every tester, with platforms, who's waiting, and who left (counts, no one named)
@@ -35,9 +37,11 @@ import { drainQueue, isStoreListing, queueStatus, viaSite } from "./mail";
 import { BETAS, betaOf } from "./betas";
 import { emailProblem } from "../../site/email-check.js";
 import { feedback, feedbackSince, forgetOldFeedback, latestFeedback, sendFeedback } from "./feedback";
+import { buildsAdmin } from "./builds";
 import { guests } from "./guests";
 import { appleNotice, googleNotice } from "./sales";
 import { internal } from "./play";
+import { tryRoute } from "./try";
 import { waitlistConfirm, waitlistLeave, waitlists, waitlistSignup } from "./waitlist";
 import {
   announcementEmail,
@@ -175,6 +179,15 @@ export default {
       return approval(env, url, request.method, url.pathname);
     }
     if (url.pathname === "/__outbox" && env.MAIL_MODE === "test") return outbox(env);
+    // A personal test link's page, opened from a message or an email: no Origin to check.
+    if (url.pathname.startsWith("/try/") && ["GET", "HEAD", "POST"].includes(request.method)) {
+      try {
+        return await tryRoute(env, request, url);
+      } catch (error) {
+        console.error(error);
+        return new Response("Something went wrong. Try again in a minute.", { status: 500 });
+      }
+    }
     // Apple and Google, about sales (sales.ts): no Origin; each is checked its own way.
     if ((url.pathname === "/notify/apple" || url.pathname === "/notify/google") && request.method === "POST") {
       try {
@@ -274,6 +287,12 @@ export default {
         if (!(await allow(env, "guests", await visitorKey(env, request), 600)))
           return json({ ok: false, error: "slow-down" }, 429, okOrigin);
         return await guests(env, request, url.pathname, body, cors(okOrigin));
+      }
+      // Test builds and personal links, from Andrew's online creator (on the same site).
+      if (url.pathname.startsWith("/builds/admin/")) {
+        if (!(await allow(env, "builds", await visitorKey(env, request), 600)))
+          return json({ ok: false, error: "slow-down" }, 429, okOrigin);
+        return await buildsAdmin(env, request, url.pathname, body, cors(okOrigin));
       }
     } catch (error) {
       console.error(error);

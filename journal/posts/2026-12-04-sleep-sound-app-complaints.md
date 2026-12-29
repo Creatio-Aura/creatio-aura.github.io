@@ -3,7 +3,7 @@ title: Sleep sound app complaints, and how Effugium Aura is different (2026)
 description: Sounds locked behind a new paywall, trials that bill a year, sound that stops at 3 a.m.: the top sleep sound app complaints, and how Effugium Aura answers each.
 summary: The complaints that come up most about sleep sound and white noise apps, and how we built Effugium Aura differently.
 date: 2026-12-04
-updated: 2026-12-27
+updated: 2026-12-29
 kind: guide
 project: effugium
 topic: more

@@ -3,7 +3,7 @@ title: Sleep sound apps you can buy once (2026)
 description: Most sleep sound apps charge every month or year. How to spot one you can pay for once, and what four popular apps charge, from their store pages.
 summary: How to tell from an app's store page whether you can pay once, and what four popular sleep sound apps charge.
 date: 2026-12-18
-updated: 2026-12-27
+updated: 2026-12-29
 kind: guide
 project: effugium
 topic: machine

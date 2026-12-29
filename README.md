@@ -1,7 +1,9 @@
 # Creatio Aura's website
 
-**https://creatio-aura.com**: our projects, and beta sign-ups for **Ignis Aura** and **Effugium
-Aura** (no invite code since 7 November 2026: anyone can sign up, and Andrew lets each one in).
+**https://creatio-aura.com**: our projects. Beta sign-ups are closed: Effugium Aura's since it came out
+(7 December 2026), Ignis Aura's since 28 December 2026 (Andrew: no page mentions signing up). The
+sign-up service and `site/beta.js` stay, unused, for testers already on the list and for a beta that
+opens later.
 
 ## What's here
 
@@ -56,8 +58,9 @@ and the daily report counts them.
 
 ## How a beta sign-up works
 
-Both betas (`worker/src/betas.ts`: Ignis Aura's on `/ignis/`, Effugium Aura's on `/effugium/`) share
-one sign-up, `site/beta.js`; the form's `data-project` says which.
+No page has the form now (see the top). When it was on, both betas (`worker/src/betas.ts`: Ignis
+Aura's on `/ignis/`, Effugium Aura's on `/effugium/`) shared one sign-up, `site/beta.js`; the form's
+`data-project` said which.
 
 1. **The form:** email, where they'd play (Effugium Aura has no Web), consent, and Cloudflare
    **Turnstile** (the "are you human" check). A hidden decoy field catches bots, and sign-ups are

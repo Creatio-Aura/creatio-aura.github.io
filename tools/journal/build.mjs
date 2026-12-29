@@ -34,9 +34,10 @@ const SECTIONS = {
 };
 const sec = (p) => SECTIONS[p.section] || SECTIONS.journal;
 
-// A call to action: the project's own page, with the spot as ?from= for the beta sign-up there (not for a project in
-// the stores: nothing on its page reads it, and the extra parameter splits one page into several addresses in
-// reports; website SEO plan, Dec 2026); once the app is in the App Store, the App Store link with a campaign name (ct)
+// A call to action: the project's own page, with the spot as ?from= for the beta sign-up there, only for a project
+// whose page has a sign-up open (config: projects.<id>.signup; none since 2026-12-28, when Ignis Aura's closed).
+// Elsewhere nothing on the page reads it, and the extra parameter splits one page into several addresses in
+// reports (website SEO plan, Dec 2026). Once the app is in the App Store, the App Store link with a campaign name (ct)
 // for the spot it's in, so App Store Connect shows which post and spot brought a download.
 function cta(proj, which, ctLong, cls) {
   const ct = shortCampaign(ctLong);
@@ -47,10 +48,10 @@ function cta(proj, which, ctLong, cls) {
   }
   const link = proj[which];
   if (!link) return '';
-  // On our own pages, the spot goes along as ?from=, so the beta sign-up there records which post and
-  // button brought someone (site/beta.js); no analytics. A project in the stores has no sign-up, so its links stay plain.
+  // On a page with a sign-up open, the spot goes along as ?from=, so the beta sign-up there records which post and
+  // button brought someone (site/beta.js); no analytics. Every other link stays plain.
   let href = link.href;
-  if (href.startsWith('/') && !proj.stores) {
+  if (href.startsWith('/') && proj.signup && !proj.stores) {
     const [path, hash] = href.split('#');
     href = `${path}${path.includes('?') ? '&' : '?'}from=${ct}${hash ? '#' + hash : ''}`;
   }

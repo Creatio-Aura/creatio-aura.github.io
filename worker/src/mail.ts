@@ -779,7 +779,7 @@ export function waitlistWelcomeEmail(project: string, leaveUrl: string) {
 }
 
 /** What every download email says about the Beta Tester Terms, above the links. */
-const TERMS_IN_SHORT = [
+export const TERMS_IN_SHORT = [
   "By downloading, installing or using this beta build, you agree to the Beta Tester Terms. In short:",
   "it's unfinished test software that you use at your own risk, and Creatio Aura Ltd. isn't responsible",
   "for problems it causes on your devices; and the game is confidential: please don't post or talk about",
@@ -996,4 +996,54 @@ ${lists.map((l) => `<tr><td><b>${escape(l.name)}</b></td><td>${l.total}${l.fresh
 </body></html>`;
   const subject = `Creatio Aura betas: ${fresh.length} new, ${waitingForYou.length} waiting for your OK${playToAdd.length ? `, ${playToAdd.length} to add on Google Play` : ""}`;
   return { subject, text, html };
+}
+
+/** A day as the emails and pages say it, in Colorado: "5 January 2027". */
+export const dayText = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Denver" });
+
+/** How long a personal test link lasts, in a sentence. */
+export const lastsText = (expiresAt: string | null) => (expiresAt ? `It works until ${dayText(expiresAt)}.` : "It doesn't run out.");
+
+/**
+ * A personal test link, from Andrew (test builds, 2026-12-29): one link that shows them how to get the build on the
+ * device they open it on. For someone who may never have signed up, so no remove-me link: it's a one-off.
+ */
+export function inviteEmail(app: string, name: string, version: string | null, link: string, expiresAt: string | null, termsUrl = "") {
+  const build = version ? `${app} ${version}` : app;
+  const text = [
+    hi(name),
+    "",
+    `Here's your own link to the ${build} test build:`,
+    "",
+    link,
+    "",
+    "Open it on the phone, tablet or computer you'd like to play on. It shows you what to do there.",
+    "",
+    `This link is just for you. Please don't pass it on. ${lastsText(expiresAt)}`,
+    "",
+    ...(termsUrl ? [...TERMS_IN_SHORT, `The full terms: ${termsUrl}`, ""] : []),
+    "Questions? Just reply to this email.",
+    "",
+    "— Creatio Aura",
+  ].join("\n");
+  const html = `<!doctype html><html><body style="margin:0;background:#120f1f;padding:32px 16px;font-family:Helvetica,Arial,sans-serif;color:#f4eadb">
+<div style="max-width:520px;margin:0 auto;background:#1d1830;border-radius:20px;padding:32px">
+<p style="margin:0 0 6px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#b9a8d6">Creatio Aura · Private test</p>
+<h1 style="margin:0 0 18px;font-family:Georgia,serif;font-weight:600;font-size:26px;color:#ffb35c">Your link to ${escape(build)}</h1>
+<p style="margin:0 0 14px;font-size:16px;line-height:1.6">${escape(hi(name))}</p>
+<p style="margin:0 0 20px;font-size:16px;line-height:1.6">Here's your own link to the ${escape(build)} test build. Open it on the phone, tablet or computer you'd like to play on: it shows you what to do there.</p>
+<p style="margin:0 0 20px"><a href="${link}" style="display:inline-block;background:#ff8a3d;color:#1d0f05;font-weight:bold;text-decoration:none;padding:14px 26px;border-radius:99px">Open my link</a></p>
+<p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#d8cbb6">This link is just for you. Please don't pass it on. ${escape(lastsText(expiresAt))}</p>
+${termsUrl ? `<div style="margin:6px 0 22px;padding:14px 16px;border:1px solid #4a3f66;border-radius:12px;background:#171327">
+<p style="margin:0 0 6px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#b9a8d6">Before you download</p>
+<p style="margin:0 0 8px;font-size:14px;line-height:1.55;color:#d8cbb6">By downloading, installing or using this beta build, you agree to the <a href="${termsUrl}" style="color:#ffb35c">Beta Tester Terms</a>. In short:</p>
+<ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.55;color:#d8cbb6">
+<li>It's unfinished test software that you use at your own risk; Creatio Aura Ltd. isn't responsible for problems it causes on your devices.</li>
+<li>The game is confidential: please don't post or talk about it publicly, social media included, without written permission from its creator and Creatio Aura Ltd.</li>
+</ul></div>` : ""}
+<p style="margin:0;font-size:15px;color:#d8cbb6">Questions? Just reply to this email.</p>
+</div>
+</body></html>`;
+  return { subject: `Your link to the ${build} test`, text, html };
 }

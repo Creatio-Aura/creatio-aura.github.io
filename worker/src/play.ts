@@ -4,6 +4,7 @@
 // sign-in link goes only to an Ignis Aura tester Andrew has let in (or an address on the allow list), and the answer
 // is the same either way.
 
+import { webSeen } from "./builds";
 import { allow, isInternal, sha256 } from "./guard";
 import type { Env } from "./index";
 import { sendEmail } from "./mail";
@@ -59,6 +60,13 @@ export async function internal(env: Env, request: Request, path: string): Promis
     if ((await allow(env, "play-link", key, 4)) && (await mayPlay(env, email))) {
       await sendEmail(env, signInEmail(email, link));
     }
+    return json({ ok: true });
+  }
+
+  // The web game, when someone signs in or opens it again (at most once a day): counted on their personal links.
+  if (path === "/internal/web-seen") {
+    const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+    if (email && email.length <= 254) await webSeen(env, email);
     return json({ ok: true });
   }
 

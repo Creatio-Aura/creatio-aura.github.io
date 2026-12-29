@@ -95,7 +95,7 @@ Steady rain sounds a lot like pink noise, which is why pink noise is so often de
 After the botanist Robert Brown and the random "Brownian" motion he described, not after the color.
 
 ### Can I play noise on my iPhone without an app?
-Yes. Go to Settings > Accessibility > Audio & Visual > Background Sounds, turn on Background Sounds, then choose a sound. Apple lists ocean, rain and bright noise among them. You can also start it from Control Center, set a timer to stop it, and, since iOS 26, use its Equalizer to change the tone.
+Yes. Go to Settings > Accessibility > Audio & Visual > Background Sounds, turn on Background Sounds, then choose a sound. Apple lists ocean, rain and bright noise among them. You can also start it from Control Center, set a timer to stop it, and, since iOS 26, use its Equalizer to change the tone. If you'd rather use an app, [the most common sleep sound app complaints](/journal/sleep-sound-app-complaints/) show what to check before you pick one.
 
 ### Can I mix brown noise with rain or a fan?
 Yes, with an app that plays more than one sound at a time. A low brown noise under rain is a common mix, and a recording of your own fan works too. To record yours, see [Your own fan, anywhere](/journal/record-your-fan-noise/).

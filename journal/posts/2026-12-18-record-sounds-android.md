@@ -69,7 +69,7 @@ Keep the steady middle, and leave out the first and last few seconds. If a one-o
 
 A recording on repeat has a seam where the end meets the start. A steady sound hides it. If you hear a click each time it comes round, blend the end into the start, as [How to make a seamless audio loop](/journal/seamless-audio-loop/) shows.
 
-To play it all night, open it in a music player that can repeat one track, or in an app made for your own sleep sounds, and check it keeps playing with the screen locked. Then decide how the night ends: all night, or a sleep timer that [fades it out](/journal/sleep-sounds-that-fade-out/).
+To play it all night, open it in a music player that can repeat one track, or in an app made for your own sleep sounds, and check it keeps playing with the screen locked. Then decide how the night ends: all night, or a sleep timer that [fades it out](/journal/sleep-sounds-that-fade-out/). Listening on headphones? [Spatial audio on Android](/journal/spatial-audio-sleep-sounds/) shows which phones have it, and how to put each sound in its own place around you.
 
 ## How to choose
 

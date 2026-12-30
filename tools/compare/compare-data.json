@@ -236,29 +236,30 @@
      "$9.99 a month",
      [
       "More sounds and no ads, with a free trial",
-      "Listed on its App Store page from 17 to 29 Dec"
+      "Its listing shows it at some times, not at others"
      ]
     ],
     [
      "Premium, annual",
-     "$29.99 a year",
+     "$29.99 to $35.99 a year",
      [
-      "Its listing showed $35.99 too until 29 Dec"
+      "Its listing shows both prices at some times, only $29.99 at others"
      ]
     ],
     [
      "Sound packs",
      "$4.99 each",
      [
-      "Weather, Nature, Memories of Home, Sounds of Summer, Wind Chimes, Winter Wonderland, Spring is in the Air, Fall in Love with Fall"
+      "Weather, Nature, Memories of Home, Sounds of Summer, Wind Chimes, Winter Wonderland, Spring is in the Air, Fall in Love with Fall",
+      "At some times its listing also shows one sound token at $1.99"
      ]
     ]
    ],
-   "priceNote": "In-app purchases on its US App Store page, checked 30 Dec 2026: Nature Sounds Pack $4.99, Memories of Home $4.99, Weather Sounds Pack $4.99, Sounds of Summer $4.99, Wind Chimes $4.99, Winter Wonderland $4.99, Spring is in the Air $4.99, Premium $3.99, Fall in Love with Fall $4.99, Premium (Annual) $29.99. Apple's page lists ten at most; from 17 to 29 Dec it also showed Premium $5.99, Premium Monthly $9.99, Premium Annual $29.99, Premium (Annual) $35.99 and One Sound Token $1.99.",
+   "priceNote": "In-app purchases on its US App Store page, which lists ten at most and doesn't always list the same ones. Checked 17 to 30 Dec 2026: Premium $3.99, Premium (Annual) $29.99, Premium $5.99, Premium Monthly $9.99, Weather Sounds Pack $4.99, Premium (Annual) $35.99, Premium Annual $29.99, Nature Sounds Pack $4.99, One Sound Token $1.99, Memories of Home $4.99. Also seen on 30 Dec 2026: Nature Sounds Pack $4.99, Memories of Home $4.99, Weather Sounds Pack $4.99, Sounds of Summer $4.99, Wind Chimes $4.99, Winter Wonderland $4.99, Spring is in the Air $4.99, Premium $3.99, Fall in Love with Fall $4.99, Premium (Annual) $29.99.",
    "diff": [
     [
      "Ready-made sounds, or your own",
-     "Rain Rain gives you its library and lets you mix it and save your favourite mixes.",
+     "Rain Rain gives you its library and lets you mix it and save your favorite mixes.",
      "Effugium Aura comes with 20 sounds, free in Free and Pro, but it's built for yours: the fan you're used to, the rain on your porch, recorded in the app or brought in."
     ]
    ],

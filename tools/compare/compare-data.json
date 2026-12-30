@@ -168,7 +168,7 @@
    "name": "Rain Rain Sleep Sounds",
    "by": "Tim Gostony",
    "rating": "4.8 \u00b7 138K ratings",
-   "checked": "17 Dec 2026",
+   "checked": "30 Dec 2026",
    "url": "https://apps.apple.com/us/app/rain-rain-sleep-sounds/id478687481",
    "card": "A big library of ready-made sounds with a fade-out timer and a banner ad. Effugium Aura is for your own recordings, placed around you, with no ads.",
    "lead": "Rain Rain is a large library of rain, nature and white noise sounds to mix. Effugium Aura is built for sounds you record or bring in, placed around you in 3D.",
@@ -235,25 +235,26 @@
      "Premium, monthly",
      "$9.99 a month",
      [
-      "More sounds and no ads, with a free trial"
+      "More sounds and no ads, with a free trial",
+      "Listed on its App Store page from 17 to 29 Dec"
      ]
     ],
     [
      "Premium, annual",
-     "$29.99 to $35.99 a year",
+     "$29.99 a year",
      [
-      "Its listing shows both prices"
+      "Its listing showed $35.99 too until 29 Dec"
      ]
     ],
     [
      "Sound packs",
      "$4.99 each",
      [
-      "Weather, Nature, Memories of Home; one sound token $1.99"
+      "Weather, Nature, Memories of Home, Sounds of Summer, Wind Chimes, Winter Wonderland, Spring is in the Air, Fall in Love with Fall"
      ]
     ]
    ],
-   "priceNote": "In-app purchases on its US App Store page, checked 17 Dec 2026: Premium $3.99, Premium (Annual) $29.99, Premium $5.99, Premium Monthly $9.99, Weather Sounds Pack $4.99, Premium Annual $29.99, Premium (Annual) $35.99, Nature Sounds Pack $4.99, One Sound Token $1.99, Memories of Home $4.99.",
+   "priceNote": "In-app purchases on its US App Store page, checked 30 Dec 2026: Nature Sounds Pack $4.99, Memories of Home $4.99, Weather Sounds Pack $4.99, Sounds of Summer $4.99, Wind Chimes $4.99, Winter Wonderland $4.99, Spring is in the Air $4.99, Premium $3.99, Fall in Love with Fall $4.99, Premium (Annual) $29.99. Apple's page lists ten at most; from 17 to 29 Dec it also showed Premium $5.99, Premium Monthly $9.99, Premium Annual $29.99, Premium (Annual) $35.99 and One Sound Token $1.99.",
    "diff": [
     [
      "Ready-made sounds, or your own",
@@ -883,9 +884,9 @@
    "name": "Atmosphere",
    "by": "Peak Pocket Studios",
    "rating": "4.8 \u00b7 2.6K ratings",
-   "checked": "19 Dec 2026",
+   "checked": "30 Dec 2026",
    "url": "https://apps.apple.com/us/app/atmosphere-relaxing-sounds/id1259186300",
-   "card": "More than 70 sounds to mix, free with ads or ad-free for $4.99. Effugium Aura is for your own recordings, placed around you in 3D, with no ads.",
+   "card": "More than 70 sounds to mix, free with ads or ad-free for $7.99. Effugium Aura is for your own recordings, placed around you in 3D, with no ads.",
    "lead": "Atmosphere: Relaxing Sounds has more than 70 sounds in places like Beach, Forest and City, plus binaural beats. Effugium Aura is built round your own recordings, placed around you in 3D. Here's how they compare, from Atmosphere's own App Store page.",
    "rows": [
     [
@@ -955,14 +956,15 @@
     ],
     [
      "Atmosphere Ad-free",
-     "$4.99",
+     "$7.99",
      [
       "Removes the ads, says its listing",
-      "Its only in-app purchase"
+      "Its only in-app purchase",
+      "It was $4.99 until 29 Dec"
      ]
     ]
    ],
-   "priceNote": "In-app purchases on its US App Store page, checked 19 Dec 2026: Atmosphere Ad-free $4.99.",
+   "priceNote": "In-app purchases on its US App Store page, checked 30 Dec 2026: Atmosphere Ad-free $7.99 (it listed $4.99 from 19 to 29 Dec).",
    "diff": [
     [
      "Ready-made sounds, or your own",
@@ -971,7 +973,7 @@
     ],
     [
      "Ads",
-     "Atmosphere is free with ads, and one $4.99 purchase removes them. Its privacy label lists identifiers used to track you.",
+     "Atmosphere is free with ads, and one $7.99 purchase removes them. Its privacy label lists identifiers used to track you.",
      "Effugium Aura has no ads, in Free or Pro, and its privacy label says it isn't used to track you."
     ]
    ]

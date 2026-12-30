@@ -1,9 +1,9 @@
 ---
 title: Effugium Aura 1.0 is out now on iPhone and Android
-description: Effugium Aura 1.0 came out on December 7, earlier than planned, for iPhone and Android. Here's what's new in test versions 0.7.0 to 1.0.0.
-summary: 1.0 came out on December 7, earlier than planned, on iPhone and Android. Here's what's new in the test versions.
+description: Effugium Aura 1.0 came out on December 7, earlier than planned, for iPhone and Android. Here's what changed in test versions 0.7.0 to 1.0.0.
+summary: 1.0 came out on December 7, earlier than planned, on iPhone and Android. Here's what changed in the test versions before it.
 date: 2026-12-02
-updated: 2026-12-23
+updated: 2026-12-30
 kind: update
 project: effugium
 featured: true
@@ -11,6 +11,8 @@ image: /effugium/media/mixer-poster.jpg
 image_alt: Effugium Aura's mixer on an iPhone, with sounds placed around you
 image_link: /effugium/
 ---
+
+**Update, December 29:** Effugium Aura 2.0 is out now. See [what's new in 2.0](/news/effugium-aura-2-0/).
 
 Effugium Aura 1.0 came out on December 7, earlier than planned: on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone, with its Apple Watch app, and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. It's free to download, with Pro as an upgrade inside the app.
 

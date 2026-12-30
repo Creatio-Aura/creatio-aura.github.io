@@ -3,7 +3,7 @@ title: "Your own white noise machine: an app for your own sounds"
 description: Turn your phone into a white noise machine that plays the sounds you know, like your own fan or rain, and how it compares with a machine on the nightstand.
 summary: A machine, an app, or your own recordings? How to set up a white noise machine that plays the sounds you're used to.
 date: 2026-11-13
-related: white-noise-for-snoring-partner, sleep-sounds-on-apple-watch
+related: white-noise-for-snoring-partner, build-your-own-soundscape, shared-room-white-noise
 updated: 2026-12-13
 kind: guide
 project: effugium
@@ -28,7 +28,7 @@ A white noise machine plays one steady sound all night. Most come with a handful
 1. **Pick your sound.** A built-in white, pink or brown noise, or a recording of your own: the fan you sleep with, the air conditioner, steady rain. Not sure which noise? See [white vs pink vs brown noise](/journal/white-vs-pink-vs-brown-noise/).
 2. **Record it, if it's yours.** Two or three minutes of something steady, with the phone set down nearby and notifications off. [Your own fan, anywhere](/journal/record-your-fan-noise/) walks through it.
 3. **Loop it without a click.** The end has to run into the start smoothly, or you'll hear a bump every time it repeats. Some apps do this for you.
-4. **Mix, if you like.** A low noise under your own recording fills in gaps and evens it out.
+4. **Mix, if you like.** A low noise under your own recording fills in gaps and evens it out. For more layers, use [a soundscape creator](/journal/build-your-own-soundscape/).
 5. **Set the volume low**, and keep the phone a little away from your head.
 6. **Choose how it ends:** all night, or a timer that fades it out.
 7. **Keep the phone charging** if it's playing all night.
@@ -40,7 +40,7 @@ On an iPhone, Background Sounds in Settings > Accessibility > Audio & Visual is 
 - **Happy with standard sounds?** A machine or most apps will do.
 - **Used to one particular sound?** Record it. Nothing else will sound quite like your own fan or room.
 - **Travel a lot?** An app on your phone means one less thing to pack.
-- **Sharing a room?** Headphones keep the sound to you; a speaker fills the room. If it's a partner's snoring you'd like to cover, see [White noise for snoring: what to play, and how](/journal/white-noise-for-snoring-partner/).
+- **Sharing a room?** Headphones keep the sound to you; a speaker fills the room. If your partner snores, see [White noise for snoring: what to play, and how](/journal/white-noise-for-snoring-partner/).
 - **Want more than one sound?** Pick an app that plays several at once, each at its own volume.
 
 ## Try it in Effugium Aura
@@ -51,7 +51,7 @@ Effugium Aura is out now on iPhone and Android: a white noise machine app made f
 2. **Or bring one in.** Tap **+** under the circle, then **Import**, and pick a recording from your phone. Tap **Make seamless** to help it loop more seamlessly (part of Pro). Free takes your own sounds up to 3 minutes long, and Pro up to 10.
 3. **Place it and press Play.** Drag your sound onto a position around you. Add **Brown noise**, **Pink** or **White** from the Noise folder underneath, if you like.
 4. **For the night**, tap **Sleep timer** below your sounds and pick a time, and the mix fades slowly to silence. Or let it play all night with the screen off.
-5. **Share it.** You can send your sound, or a whole soundscape, to someone else through your phone's share sheet, and it opens in Effugium for them.
+5. **Share it.** You can send your sound, or a whole soundscape, to someone else through your phone's share sheet, and it opens in Effugium Aura for them.
 
 We'd like to hear how it went:
 

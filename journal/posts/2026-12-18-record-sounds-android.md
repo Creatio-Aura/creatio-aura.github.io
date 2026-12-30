@@ -1,9 +1,9 @@
 ---
 title: How to record sleep sounds on Android (2026)
-description: Record white noise, a fan or rain on your Android phone, keep it recording with the screen off, and trim it to play all night. Steps for Pixel and other Android phones.
+description: Record a fan, rain or white noise on your Android phone with the screen off, then trim it to play all night. Steps for Pixel and other Android phones.
 summary: Which recorder your Android phone already has, how to keep it recording with the screen off, where to put the phone, and how to trim it and play it on repeat.
 date: 2026-12-18
-related: record-your-own-sleep-sounds-iphone, record-your-fan-noise
+related: record-your-own-sleep-sounds-iphone, spatial-audio-sleep-sounds, reduce-wind-noise
 kind: guide
 project: effugium
 topic: record

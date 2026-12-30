@@ -37,7 +37,7 @@ The one mistake to avoid is putting the phone in the airflow. Air blowing over t
 5. **Record twenty seconds and listen on earbuds.** A deep rumble means the phone is still in the airflow, so move it further to the side. Hiss means it's too far away.
 6. **Record two or three minutes, and stay still.** Voices, a dog, a car door: anything that happens once stands out when it repeats.
 
-If the rumble won't go away, [How to reduce wind noise when recording on a phone](/journal/reduce-wind-noise/) explains why it happens and what a low cut can fix. For the other sounds of your home at night, see [How to record your own sleep sounds on iPhone](/journal/record-your-own-sleep-sounds-iphone/), or [on Android](/journal/record-sounds-android/).
+If the rumble won't go away, [How to reduce wind noise when recording on a phone](/journal/reduce-wind-noise/) explains why it happens and what a low cut can fix. For the other sounds of your home at night, see [How to record your own sleep sounds on iPhone](/journal/record-your-own-sleep-sounds-iphone/), or [how to record sleep sounds on Android](/journal/record-sounds-android/).
 
 ## How to loop it without a click
 
@@ -66,7 +66,7 @@ Already away and forgot to record it? Steady noise is the nearest thing. A fan o
 Before you leave, play the recording at home with the fan off. Set the volume so it's about as loud as the fan sounds from your pillow, and leave it running with the screen locked for a while, to check that it doesn't stop.
 
 - **In a hotel room:** put the phone or a small speaker across the room, about where your fan stands at home, rather than beside your head. A phone's own speaker can't play much bass, so a deep fan sounds fuller on a speaker or headphones.
-- **In a dorm or a shared room:** play it through earbuds, so only you hear it. [Shared room white noise](/journal/shared-room-white-noise/) covers speaker or earbuds, how loud, and running it in the dark. If it's a roommate's snoring you'd like to cover, see [White noise for snoring](/journal/white-noise-for-snoring-partner/).
+- **In a dorm or a shared room:** play it through earbuds, so only you hear it. [Shared room white noise](/journal/shared-room-white-noise/) goes through speaker or earbuds, how loud, and running it in the dark. If your roommate snores, see [White noise for snoring](/journal/white-noise-for-snoring-partner/).
 - **In a cruise cabin:** you may have no signal, so keep the recording on your phone, not only in a cloud drive. If you'd still like to bring a real fan, check the cruise line's rules first.
 - **On a plane or in a tent:** a recording plays with no signal, as long as it's on the phone. [Offline sleep sounds](/journal/offline-sleep-sounds/) has a quick Airplane Mode test to run before you go.
 

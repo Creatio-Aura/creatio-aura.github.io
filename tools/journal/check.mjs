@@ -20,7 +20,8 @@ const files = args.length ? args.map((f) => f.split('/').pop()) : allFiles;
 const slugs = new Set(allFiles.map((f) => f.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '')));
 // Link words that say nothing about where they go.
 const GENERIC = /^(here|click here|read more|more|learn more|this|this post|this page|link|see more)$/i;
-// Page titles: " · Creatio Aura" is added to each. Posts from NEW_FROM on are warned when the whole title is long.
+// Page titles: the build adds " · Creatio Aura" only when the whole title stays at 60 characters or under (30 Dec 2026).
+// Posts from NEW_FROM on are warned when the title alone runs past 60, where Google starts to cut it.
 const SUFFIX = ' · Creatio Aura';
 const NEW_FROM = '2026-12-15';
 
@@ -144,8 +145,7 @@ for (const f of files) {
   const inText = [...p.body.matchAll(/\]\((?:https:\/\/creatio-aura\.com)?\/(journal|news)\/[a-z0-9-]+\/?(#[^)\s]*)?\)/g)].length;
   if (p.kind === 'guide' && inText < 2) warn(f, `${inText} link(s) in the text to other posts; aim for 2 or more, worded by what the reader gets there`);
   for (const m of p.body.matchAll(/\[([^\]]+)\]\(/g)) if (GENERIC.test(m[1].trim())) warn(f, `link words "${m[1]}" say nothing about where they go`);
-  const full = (p.title || '') + SUFFIX;
-  if (p.date >= NEW_FROM && p.title && p.title.length <= 70 && full.length > 65) warn(f, `the page title with "${SUFFIX.trim()}" is ${full.length} characters; Google may cut it or drop the site name`);
+  if (p.date >= NEW_FROM && p.title && p.title.length <= 70 && p.title.length > 60) warn(f, `the title is ${p.title.length} characters; past 60 the page goes without "${SUFFIX.trim()}" and Google may cut it`);
 }
 
 // The date rule (--diff): Google, 10 Dec 2026: "Avoid changing a page's date unless the content has substantially

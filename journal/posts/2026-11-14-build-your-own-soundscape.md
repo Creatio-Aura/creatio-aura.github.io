@@ -8,7 +8,7 @@ kind: guide
 project: effugium
 topic: machine
 guide_topic: scapes
-related: seamless-audio-loop
+related: seamless-audio-loop, spatial-audio-sleep-sounds, white-noise-machine-app-your-own-sounds
 quick_answer: A soundscape creator app lets you layer several sounds, set each one's volume and save the mix. Start with one steady sound as a base, add one or two quieter layers, and place each one around you. Use your own recordings, like your fan or rain on your window, or built-in sounds.
 cta_title: Your soundscape, your sounds
 ---
@@ -40,7 +40,7 @@ Two or three layers is plenty. More than that and they start to blur into each o
 2. **Add one layer at a time.** Bring in a second sound and turn it down until you only just notice it. Then try a third, the same way.
 3. **Use your own recordings.** The sound you know best, your own fan, the rain on your roof, a creek you walk past, can be any of the layers. Here's how to [record your fan noise](/journal/record-your-fan-noise/), or [record rain and nature sounds](/journal/record-rain-and-nature-sounds/).
 4. **Check the loops.** A recording that repeats with a click or a gap will stand out in the mix. [Make a seamless loop](/journal/seamless-audio-loop/) shows how to find a clean join.
-5. **Give each sound its own place.** On headphones, a sound on your left and another behind you are easier to tell apart than two sounds in the middle of your head. [Spatial audio sleep sounds](/journal/spatial-audio-sleep-sounds/) explains how that works.
+5. **Give each sound its own place.** On headphones, a sound on your left and another behind you are easier to tell apart than two sounds in the middle of your head. [Spatial audio with AirPods and on Android](/journal/spatial-audio-sleep-sounds/) explains how that works.
 6. **Listen for a few minutes**, then change one thing at a time: a volume, a sound, a place.
 7. **Keep it.** Save the mix, so it's there for next time without building it again.
 
@@ -106,7 +106,7 @@ In Effugium Aura, yes: keep as many soundscapes as you like, in Free and Pro.
 Two or three is plenty for most people: a steady base, a quieter layer, and maybe one small detail. More than that tends to blur together.
 
 ### Can I share a soundscape I made?
-Some apps let you. In Effugium Aura, you can send a whole soundscape, with the sounds of your own it uses, through your phone's share sheet, and it opens in Effugium for the person you send it to.
+Some apps let you. In Effugium Aura, you can send a whole soundscape, with the sounds of your own it uses, through your phone's share sheet, and it opens in Effugium Aura for the person you send it to.
 
 ## Bottom line
 

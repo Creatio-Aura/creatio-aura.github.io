@@ -3,7 +3,8 @@ title: "Music visualizer for your own sounds: watch your soundscape (2026)"
 description: What a music visualizer is, visualizers vs animated scenes, how to watch one at night with a dim screen, and how to try Effugium Aura's Visualize.
 summary: Moving pictures that follow your sounds, or a scene to watch while they play: how to choose, and how to watch at night.
 date: 2026-11-20
-updated: 2026-12-13
+updated: 2026-12-30
+related: build-your-own-soundscape, spatial-audio-sleep-sounds, meditation-audio-player-your-own-recordings
 kind: guide
 project: effugium
 topic: more
@@ -14,7 +15,7 @@ quick_answer: A music visualizer turns sound into moving pictures that follow it
 cta_title: Watch your mix
 ---
 
-A music visualizer turns sound into moving pictures: bars that rise with the beat, a wave that traces the sound, stars that glow as it plays. Most come with a music player and follow one song. With a soundscape of your own sounds, like rain, a fan or a stream, a visualizer can follow each sound: where it is, how loud it is, and what color you gave it. Some follow every sound closely; others take your colors and move more gently, and are simply nice to look at while you listen. Here's how visualizers differ from animated scenes, how to watch one at night, and how to try ours.
+A music visualizer turns sound into moving pictures: bars that rise with the beat, a wave that traces the sound, stars that glow as it plays. Most come with a music player and follow one song. With [a soundscape of your own sounds](/journal/build-your-own-soundscape/), like rain, a fan or a stream, a visualizer can follow each sound: where it is, how loud it is, and what color you gave it. Some follow every sound closely; others take your colors and move more gently, and are simply nice to look at while you listen. Here's how visualizers differ from animated scenes, how to watch one at night, and how to try ours.
 
 ## What a music visualizer is
 
@@ -54,7 +55,7 @@ A bright screen in a dark room is a lot. A few settings help:
 
 ## Try it in Effugium Aura
 
-Effugium Aura is out now on iPhone and Android, and its Visualize shows your own mix, full screen, as visualizers that follow your sounds, some closely and some gently, or an animated scene to add your sounds to. Levels is free; the other visualizers and the scene are part of Pro. Here's how to try it:
+Effugium Aura is out now on iPhone and Android, and its Visualize shows your own mix, full screen, as visualizers that follow your sounds, some closely and some gently, or an animated scene to add your sounds to. Levels is free; the other visualizers and the scenes are part of Pro. Here's how to try it:
 
 1. **Make or pick a soundscape, and press Play**, so there's something to watch.
 2. **Tap ✦ Visualizers**, just under the picture. Read the short note about light sensitivity and tap I understand. Gentler motion is there too.
@@ -66,9 +67,10 @@ What's in the list:
 - **Deep orbit**, first in the list: your sounds orbit you in rings of light, under a sky of stars.
 - **Four that show your sounds plainly**, so you can watch each one: Levels (each sound's level as bars), Scope (the sound as a glowing trace), Murmuration (a flock of specks round each sound) and Your system (your sounds as planets around the sun; tap the sun to be it).
 - **Four that are gentler:** they take your sounds' colors and move with your mix more loosely, so they're more to enjoy than to read: Fractal flight (a slow flight through 3D shapes), Aurora (curtains of light), Kaleidoscope (mirrored patterns) and Through space (a flight through the stars, where orbiting sounds pass as planets).
-- **A scene:** Campfire, a fire at night by a river, under the stars. It doesn't follow your mix: it's a place to look at while your sounds play.
-- **Options:** colors from your mix or new ones, motion from Slow to Chaotic, and Fade to black after 15 minutes, 30 minutes, an hour or a time of your own. When the picture fades, it stops drawing and your sounds keep playing; tap to bring it back.
-- **Detail:** Fractal flight and the scenes let you choose how sharp the picture is. Some visualizers ask a lot of a phone and may stutter on older models; a lower Detail or Battery saver is the fix to try first.
+- **Two more, new in 2.0:** Rainy window (your sounds as lights through a rainy window at night) and Lantern lake (your sounds as paper lanterns on a still lake).
+- **Two scenes:** Campfire, a fire at night by a river, under the stars, and Snowy village, a snowy mountain village at night, seen from high above. They don't follow your mix: each is a place to look at while your sounds play.
+- **Options:** colors come first, from your mix, Prismatic (bright colors from all round the rainbow), or colors that shift by themselves, at the speed you pick. Then motion from Slow to Chaotic, and Fade to black after 15 minutes, 30 minutes, an hour or a time of your own. When the picture fades, it stops drawing and your sounds keep playing; tap to bring it back.
+- **Detail:** Fractal flight, Your system, Through space, Rainy window, Lantern lake and both scenes let you choose how sharp the picture is. Some visualizers ask a lot of a phone and may stutter on older models; a lower Detail is the fix to try first.
 - **Look around (iPhone):** with AirPods that follow your head, turn your head in Deep orbit, Fractal flight, Your system, Through space or Campfire to look around.
 
 A few of them, recorded from the app on an iPhone with a mix of 14 sounds playing:

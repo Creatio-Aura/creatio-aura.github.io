@@ -3,7 +3,8 @@ title: Meditation interval bell: a sound or a tap every few minutes
 description: How often to ring a meditation interval bell, which sound to pick, and how to get a silent tap on your phone or Apple Watch instead of a sound.
 summary: A soft bell, or a tap on your wrist, every few minutes while you sit: how often, which sound, and how to set it up.
 date: 2026-11-09
-updated: 2026-12-13
+updated: 2026-12-30
+related: lucid-dreaming-cues, meditation-audio-player-your-own-recordings, sleep-sounds-on-apple-watch
 kind: guide
 project: effugium
 topic: timers
@@ -43,7 +44,7 @@ Choose a sound you like hearing. Many people pick a singing bowl, a soft bell or
 
 ## A silent bell: a tap on your wrist
 
-A sound isn't always welcome. You might share a room, sit on a train, or simply prefer silence. A vibration is a silent cue: a tap on your Apple Watch, or a buzz from your phone on your lap. Some apps let you choose one tap or a few in a row, so a bell is easy to tell from a message. If you play sounds from your iPhone at night too, [Sleep sounds on Apple Watch](/journal/sleep-sounds-on-apple-watch/) shows how to control them from your wrist.
+A sound isn't always welcome. You might share a room, sit on a train, or simply prefer silence. A vibration is a silent cue: a tap on your Apple Watch, or a buzz from your phone on your lap. The same tap works as a [lucid dreaming cue](/journal/lucid-dreaming-cues/) at night. Some apps let you choose one tap or a few in a row, so a bell is easy to tell from a message. If you play sounds from your iPhone at night too, [Sleep sounds on Apple Watch](/journal/sleep-sounds-on-apple-watch/) shows how to control them from your wrist.
 
 ## Before you sit: set up your phone and watch
 
@@ -84,11 +85,12 @@ Effugium Aura is out now on iPhone and Android, and its Kicker rings for you: a 
 
 If you chose your watch, tap **Allow notifications** when asked: the taps arrive as quiet notifications.
 
+To mark the end of your sit, set the sleep timer to its length and have it end with its soft bell, in Free. With Pro and an Apple Watch (with iPhone), the Kicker on your watch can also tap your wrist on its own, with no mix playing.
+
 We'd like to hear how it went:
 
 - Did each bell or tap come when you expected it, with your phone locked?
 - If you sat with Do Not Disturb or another Focus on, did the taps still reach your watch?
-- Would you like a bell to mark the end of your sit, or a way to sit with the bell and nothing else?
 - Was anything about setting it up confusing?
 
 Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.

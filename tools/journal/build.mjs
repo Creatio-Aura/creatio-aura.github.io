@@ -28,11 +28,16 @@ const project = (p) => config.projects[p.project] || config.projects.studio;
 const kindName = (p) => config.kinds[p.kind] || 'Post';
 const ctName = (slug) => slug.replace(/-/g, '_');
 // The two sections a post can be in (posts.mjs sectionOf: kind update = news, else the Journal).
+// title: the list page's <title>, saying what's in it (website scrub, 2026-12-30); its h1 stays the name.
 const SECTIONS = {
-  journal: { name: 'Journal', path: '/journal/', feedTitle: 'Creatio Aura Journal', lede: 'Guides from Creatio Aura, newest first.', about: 'Guides from Creatio Aura: how to get the most from our apps.', more: 'More from the Journal' },
-  news: { name: 'News', path: '/news/', feedTitle: 'Creatio Aura News', lede: 'News from Creatio Aura: new versions, test openings and what’s coming, newest first.', about: 'News from Creatio Aura: new versions of our apps, test openings and what’s coming.', more: 'More news' },
+  journal: { name: 'Journal', title: 'Sleep sound and recording guides · Creatio Aura Journal', path: '/journal/', feedTitle: 'Creatio Aura Journal', lede: 'Guides from Creatio Aura, newest first.', about: 'Guides from Creatio Aura: how to get the most from our apps.', more: 'More from the Journal' },
+  news: { name: 'News', title: 'Effugium Aura and Ignis Aura news · Creatio Aura', path: '/news/', feedTitle: 'Creatio Aura News', lede: 'News from Creatio Aura: new versions of our apps, and what’s coming, newest first.', about: 'News from Creatio Aura: new versions of our apps, and what’s coming.', more: 'More news' },
 };
 const sec = (p) => SECTIONS[p.section] || SECTIONS.journal;
+// A page's <title> (and og:title) gets " · Creatio Aura" only while the whole stays within 60 characters, where
+// search results start cutting titles off; a longer title goes alone (website scrub, 2026-12-30).
+const BRAND_SUFFIX = ' · Creatio Aura';
+const branded = (title) => (title.length + BRAND_SUFFIX.length <= 60 ? title + BRAND_SUFFIX : title);
 
 // A call to action: the project's own page, with the spot as ?from= for the beta sign-up there, only for a project
 // whose page has a sign-up open (config: projects.<id>.signup; none since 2026-12-28, when Ignis Aura's closed).
@@ -158,6 +163,7 @@ ${body}
 
 // One studio in the markup (website SEO plan, Dec 2026): every Article's publisher is the home page's Organization, with
 // its @id and its name, and the author works for it. config.author.url, once set, links the byline to an author page.
+// Until then the markup's author has no url: the home page's "Who we are" doesn't name him (website scrub, 2026-12-30).
 const ORG = { '@type': 'Organization', '@id': SITE + '/#organization', name: config.publisher.name, ...(config.publisher.legalName ? { legalName: config.publisher.legalName } : {}), url: SITE + '/', logo: { '@type': 'ImageObject', url: abs(config.publisher.logo) } };
 const authorLd = { '@type': 'Person', name: config.author.name, jobTitle: config.author.jobTitle, ...(config.author.url ? { url: abs(config.author.url) } : {}), worksFor: { '@id': ORG['@id'] } };
 const publisherLd = ORG;
@@ -195,15 +201,18 @@ function card(p, cls = 'journal-card') {
 // ---------- "More from the Journal", the post's picture and its user guide link (website SEO plan, Dec 2026) ----------
 // The three posts under a post: the ones it pins (related:) first, then the same topic (config.topics), then the same
 // project, then the most shared words in the title and description. Each pick counts against that post, so the
-// links spread out over every post instead of piling onto the newest.
+// links spread out over every post instead of piling onto the newest; except the most-searched posts
+// (config.popular, website scrub 2026-12-30), which are never marked down for being shown already.
 const bySlug = new Map(posts.map((x) => [x.slug, x]));
+const POPULAR = new Set(config.popular || []);
+for (const s of POPULAR) if (!bySlug.has(s)) throw new Error(`config.json popular: "${s}" isn't a post's slug`);
 const STOP = new Set(['your', 'with', 'from', 'that', 'this', 'what', 'when', 'them', 'they', 'into', 'more', 'just', 'like', 'have', 'about', 'sound', 'sounds', 'sleep', 'effugium', 'aura', 'phone', 'own']);
 const WORDS = new Map(posts.map((x) => [x, new Set((`${x.title} ${x.description || ''}`.toLowerCase().match(/[a-z]{4,}/g) || []).filter((w) => !STOP.has(w)))]));
 const shared = (a, b) => [...WORDS.get(a)].filter((w) => WORDS.get(b).has(w)).length;
 const shown = new Map(); // how often each post is already in another post's box
 function relatedTo(p, n = 3) {
   const pinned = String(p.related || '').split(',').map((s) => bySlug.get(s.trim())).filter((x) => x && x !== p && x.section === p.section);
-  const score = (x) => (p.topic && x.topic === p.topic ? 100 : 0) + (x.project === p.project ? 10 : 0) + shared(p, x) - 2 * (shown.get(x) || 0);
+  const score = (x) => (p.topic && x.topic === p.topic ? 100 : 0) + (x.project === p.project ? 10 : 0) + shared(p, x) - (POPULAR.has(x.slug) ? 0 : 2 * (shown.get(x) || 0));
   const rest = posts.filter((x) => x !== p && x.section === p.section && !pinned.includes(x)).sort((a, b) => score(b) - score(a) || b.date.localeCompare(a.date));
   const picked = [...pinned, ...rest].slice(0, n);
   for (const x of picked) shown.set(x, (shown.get(x) || 0) + 1);
@@ -288,14 +297,17 @@ ${p.html}
   };
   const dir = join(OUT, p.section, p.slug);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), page({ title: `${p.title} · Creatio Aura`, description: p.description, canonical: SITE + p.url, ogType: 'article', jsonld: ld, body, current: p.section, image: share, appId: appStoreIdOf(proj) }));
-  // News posts were in the Journal until 12 Dec 2026: their old address forwards to the new one.
+  writeFileSync(join(dir, 'index.html'), page({ title: branded(p.title), description: p.description, canonical: SITE + p.url, ogType: 'article', jsonld: ld, body, current: p.section, image: share, appId: appStoreIdOf(proj) }));
+  // News posts were in the Journal until 12 Dec 2026: their old address forwards to the new one. No noindex since
+  // 2026-12-30 (website scrub: Google still showed two of the old addresses), so Google can follow the 0-second
+  // refresh, which it treats as a redirect, and the canonical on to /news/. These pages are never in the sitemap (it
+  // lists p.url, the /news/ address).
   if (p.section !== 'journal') {
     const old = join(OUT, 'journal', p.slug);
     mkdirSync(old, { recursive: true });
     writeFileSync(
       join(old, 'index.html'),
-      `<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>${esc(p.title)} · Creatio Aura</title>\n  <meta name="robots" content="noindex">\n  <link rel="canonical" href="${SITE}${p.url}">\n  <meta http-equiv="refresh" content="0; url=${p.url}">\n</head>\n<body>\n  <p>This post is now in News: <a href="${p.url}">${esc(p.title)}</a>.</p>\n</body>\n</html>\n`
+      `<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>${esc(branded(p.title))}</title>\n  <link rel="canonical" href="${SITE}${p.url}">\n  <meta http-equiv="refresh" content="0; url=${p.url}">\n</head>\n<body>\n  <p>This post is now in News: <a href="${p.url}">${esc(p.title)}</a>.</p>\n</body>\n</html>\n`
     );
   }
 }
@@ -361,7 +373,7 @@ ${list.length ? '' : '      <p class="journal-empty">The first posts are on thei
     ],
   };
   mkdirSync(join(OUT, key), { recursive: true });
-  writeFileSync(join(OUT, key, 'index.html'), page({ title: `${S.name} · Creatio Aura`, description: S.about, canonical: SITE + S.path, ogType: 'website', jsonld: indexLd, body: indexBody, current: key, appId: config.storeLinks?.appStoreId || null }));
+  writeFileSync(join(OUT, key, 'index.html'), page({ title: S.title, description: S.about, canonical: SITE + S.path, ogType: 'website', jsonld: indexLd, body: indexBody, current: key, appId: config.storeLinks?.appStoreId || null }));
 
   // ---------- RSS ----------
   const feed = `<?xml version="1.0" encoding="UTF-8"?>
@@ -413,15 +425,17 @@ for (const [key, pagePath, list] of spots) {
 }
 
 // ---------- llms.txt ----------
-// /llms.txt (website SEO plan, Dec 2026): the studio line, then for each project in config.llmsTxt its about, its
-// main pages and every post with its summary. Google ignores it; other AI tools may read it.
+// /llms.txt (website SEO plan, Dec 2026): the studio line and the studio's own pages (studioPages), then for each
+// project in config.llmsTxt its about, its facts line (facts.<project>), its main pages and every post with its
+// summary. Google ignores it; other AI tools may read it.
 if (config.llmsTxt) {
   const L = config.llmsTxt;
   const item = (name, url, about) => `- [${name}](${SITE}${url})${about ? `: ${about}` : ''}`;
   const lines = [`# ${config.publisher.name}`, '', `> ${config.projects.studio.about}`, ''];
+  if (L.studioPages?.length) lines.push(...L.studioPages.map(([n, u, a]) => item(n, u, a)), '');
   for (const k of L.projects) {
     const pr = config.projects[k];
-    lines.push(`## ${pr.name}`, '', pr.about, '', ...L.pages.map(([n, u, a]) => item(n, u, a)), '');
+    lines.push(`## ${pr.name}`, '', pr.about, '', ...(L.facts?.[k] ? [L.facts[k], ''] : []), ...L.pages.map(([n, u, a]) => item(n, u, a)), '');
     for (const key of Object.keys(SECTIONS)) {
       const list = posts.filter((p) => p.section === key && p.project === k);
       if (list.length) lines.push(`### ${SECTIONS[key].name}`, '', ...list.map((p) => item(p.title, p.url, p.summary)), '');
@@ -676,7 +690,7 @@ for (const rel of readdirSync(OUT, { recursive: true })) {
   const currentOf = (path) => NAV.map(([u]) => u).filter((u) => !u.startsWith('/#') && path.startsWith(u)).sort((a, b) => b.length - a.length)[0];
   const header = (path) => `<header class="ca-head"><div class="ca-head-in"><a class="ca-brand" href="/">${logo}<span>Creatio Aura</span></a><nav class="ca-nav" aria-label="Main">${NAV.map(([u, n]) => `<a href="${u}"${u === currentOf(path) ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav></div></header>`;
   const titleOf = (html) => esc(((html.match(/<title>([^<]*)<\/title>/) || [])[1] || '').split(' · ')[0].trim());
-  const crumbsFor = (path, html) => {
+  const crumbItems = (path, html) => {
     const segs = path.split('/').filter(Boolean);
     const items = [['/', 'Home']];
     segs.forEach((seg, i) => {
@@ -685,7 +699,19 @@ for (const rel of readdirSync(OUT, { recursive: true })) {
       const name = NAMES[seg] || (last ? titleOf(html) : seg);
       items.push([last || !existsSync(join(OUT, url, 'index.html')) ? null : url, name]);
     });
-    return `<nav class="ca-crumbs" aria-label="Breadcrumb"><ol>${items.map(([u, n], i) => `<li>${u && i < items.length - 1 ? `<a href="${u}">${n}</a>` : `<span${i === items.length - 1 ? ' aria-current="page"' : ''}>${n}</span>`}</li>`).join('')}</ol></nav>`;
+    return items;
+  };
+  const crumbsNav = (items) => `<nav class="ca-crumbs" aria-label="Breadcrumb"><ol>${items.map(([u, n], i) => `<li>${u && i < items.length - 1 ? `<a href="${u}">${n}</a>` : `<span${i === items.length - 1 ? ' aria-current="page"' : ''}>${n}</span>`}</li>`).join('')}</ol></nav>`;
+  // The same trail as markup for search (website scrub, 2026-12-30), on a page that shows it and has none of its own
+  // (the posts and the Journal and News lists carry theirs), is indexed and isn't a forward: plain-text names, Home as
+  // "Creatio Aura" as in the posts' markup, and a step with no page of its own (/terms/) left out, since every step
+  // but the last needs an address; the last step is then named by the page's title ("Effugium Aura Terms of Use").
+  const plain = (s) => { let t = String(s); for (let k = 0; k < 2; k++) t = t.replace(/&(amp|lt|gt|quot|#39|#(\d+));/g, (m, e, n) => (n ? String.fromCharCode(+n) : { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" }[e])); return t; };
+  const crumbsLd = (items, html) => {
+    const kept = items.filter(([u], i) => u || i === items.length - 1);
+    const steps = kept.map(([u, n], i) => [i === 0 ? 'Creatio Aura' : plain(i === kept.length - 1 && kept.length < items.length ? titleOf(html) || n : n), u]);
+    const ld = { '@context': 'https://schema.org', ...crumbs(steps) };
+    return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>\n`;
   };
   const SKIP = new Set(['ignis-aura-web/index.html']); // the web app itself
   for (const rel of readdirSync(OUT, { recursive: true })) {
@@ -695,10 +721,12 @@ for (const rel of readdirSync(OUT, { recursive: true })) {
     if (!/<body[\s>]/.test(html) || html.includes('class="ca-head"')) continue;
     const path = '/' + String(rel).replace(/index\.html$/, '').replace(/\\/g, '/');
     const isPost = html.includes('class="crumbs"') && /^\/(journal|news)\/[^/]+\/$/.test(path);
-    const block = header(path) + (path === '/' || path === '/404.html' || isPost ? '' : crumbsFor(path, html));
+    const items = path === '/' || path === '/404.html' || isPost ? null : crumbItems(path, html);
+    const block = header(path) + (items ? crumbsNav(items) : '');
+    const wantsLd = items && !html.includes('BreadcrumbList') && !/<meta\s+name="robots"[^>]*noindex/i.test(html) && !/<meta\s+http-equiv="refresh"/i.test(html);
     if (/<header class="wrap site-header">[\s\S]*?<\/header>/.test(html)) html = html.replace(/<header class="wrap site-header">[\s\S]*?<\/header>/, block);
     else html = html.replace(/(<body[^>]*>\s*(?:<a class="skip"[^>]*>[^<]*<\/a>\s*)?)/, `$1${block}\n`);
-    html = html.replace('</head>', '<link rel="stylesheet" href="/site-header.css?v=2026-12-17">\n</head>');
+    html = html.replace('</head>', () => `<link rel="stylesheet" href="/site-header.css?v=2026-12-17">\n${wantsLd ? crumbsLd(items, html) : ''}</head>`);
     writeFileSync(file, html);
   }
 }

@@ -7,7 +7,7 @@ kind: update
 project: effugium
 quick_answer: In Effugium Aura 1.0 on iPhone, a new user who finished the welcome tour could be left with an app that no longer answered taps until they closed it and opened it again. Two cards tried to appear at the same moment and iPhone showed only one. We first heard about it at 4 p.m. MST on 8 December, started on a fix right away, and sent 1.0.1 with the fix to Apple's review at 8:05 p.m. It was live on the App Store at 1:34 a.m. Android was never affected.
 cta_title: Give it another go
-cta_text: If the first open froze for you, update to 1.0.1 and open it again. Everything you set up is still there.
+cta_text: If the first open froze for you, update to the latest version and open it again. Everything you set up is still there.
 ---
 
 Wow. How did I miss this?
@@ -94,7 +94,7 @@ A fix is only half of it. We also changed how we test, so this kind of bug can't
 
 ## What to do if it froze for you
 
-1. **Update to 1.0.1.** Open the **App Store**, tap your picture at the top right, and update Effugium Aura, or find it in the App Store and tap **Update**.
+1. **Update to the latest version.** Open the **App Store**, tap your picture at the top right, and update Effugium Aura, or find it in the App Store and tap **Update**.
 2. **Open Effugium Aura again.** If it was stuck, close it completely first: swipe up from the bottom of the screen and pause to see your open apps, then swipe Effugium Aura up and away.
 3. Anything you'd already set up is still there.
 
@@ -104,7 +104,7 @@ On Android there's nothing to do.
 
 ### Do I need to do anything?
 
-On iPhone, update to 1.0.1 from the App Store. If the app is frozen, close it completely and open it again. On Android, nothing.
+On iPhone, update to the latest version from the App Store. If the app is frozen, close it completely and open it again. On Android, nothing.
 
 ### Did I lose my sounds or settings?
 

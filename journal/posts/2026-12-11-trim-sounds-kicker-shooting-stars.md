@@ -3,11 +3,11 @@ title: "Trim your sounds, the Kicker and shooting stars"
 description: Trim cuts your own sounds and recordings in Effugium Aura to the part you want. Since 1.0.2, the same handles pick the part the Kicker and stars play.
 summary: Trim is out for your own sounds and recordings, and since 1.0.2 the same handles choose which part the Kicker plays and which part a shooting star passes with.
 date: 2026-12-11
-updated: 2026-12-13
+updated: 2026-12-30
 kind: update
 project: effugium
 featured: true
-quick_answer: Trim is already in Effugium Aura for your own sounds and recordings. In Your sounds, tap Trim (the scissors), drag the peach handles to the part you want to keep, and tap Save. Since 1.0.2, out now on iPhone and Android, the same handles come to the Kicker and to shooting stars, so you can choose exactly which part of a sound each one plays. The Kicker and shooting stars are part of Pro.
+quick_answer: Trim is already in Effugium Aura for your own sounds and recordings. In Your sounds, tap Trim (the scissors), drag the peach handles to the part you want to keep, and tap Save. Since 1.0.2, the same handles come to the Kicker and to shooting stars, so you can choose exactly which part of a sound each one plays. The Kicker and shooting stars are part of Pro.
 image: /effugium/media/trim-sheet.jpg
 image_alt: Effugium Aura's Trim sheet for a rain recording, with the peach handles pulled in to keep 1:21 of 2:07
 image_position: center 20%
@@ -15,9 +15,11 @@ cta_title: Cut it to the part you want
 cta_text: Trim your own sounds and recordings, and pick the part the Kicker and shooting stars play.
 ---
 
+**Update, December 29:** Effugium Aura 2.0 is out. With Pro, you can now also cut a part out of a sound, or turn it down: see [what's new in 2.0](/news/effugium-aura-2-0/).
+
 A long recording usually has a part you don't want: the minute before you set the phone down, a door closing, the rain before it settles in. Since version 1.0.1, Effugium Aura can cut a sound of your own down to the part worth keeping.
 
-Version 1.0.2, out now on iPhone and Android, takes the same idea further. The Kicker and shooting stars get a small version of Trim, so you can choose exactly which part of a sound each one plays. We first wrote this on 11 December as a sneak peek; now it's in the app.
+Version 1.0.2 took the same idea further. The Kicker and shooting stars got a small version of Trim, so you can choose exactly which part of a sound each one plays. We first wrote this on 11 December as a sneak peek; now it's in the app.
 
 ## Trim your sounds and recordings
 
@@ -72,7 +74,7 @@ If you trim a sound later that the Kicker or a star plays part of, Effugium Aura
 
 ## How to get it
 
-The Kicker's and shooting stars' part tool is in 1.0.2, out now on iPhone and Android. Update Effugium Aura from the App Store or Google Play, then open the Kicker or Shooting stars under the picture to find it. Trim for your own sounds and recordings has been in the app since 1.0.1. Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
+The Kicker's and shooting stars' part tool has been in the app since 1.0.2. Update Effugium Aura from the App Store or Google Play, then open the Kicker or Shooting stars under the picture to find it. Trim for your own sounds and recordings has been in the app since 1.0.1. Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
 
 ## Questions people ask
 

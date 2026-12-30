@@ -23,6 +23,9 @@ for (const line of [...D.ourPrice.flat(2), ...D.complaints.map(([, ours]) => our
 const an = (name) => (/^[aeiou]/i.test(name) ? 'an ' : 'a ') + name;
 const poss = (name) => name + (/s$/.test(name) ? "'" : "'s");
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// A <title> (and og:title) gets " · Creatio Aura" only while the whole stays within 60 characters, where search results
+// start cutting titles off; a longer one goes alone, as in the Journal (website scrub, 2026-12-30).
+const branded = (title) => (title.length + ' · Creatio Aura'.length <= 60 ? title + ' · Creatio Aura' : title);
 const eff = readFileSync(join(SITE, 'effugium', 'index.html'), 'utf8');
 const footer = eff.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0];
 const BADGES = '<div class="store-badges"><a class="store-badge app-store" href="https://apps.apple.com/app/id6831839400"><img src="/images/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a><a class="store-badge google-play" href="https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura"><img src="/images/badges/google-play.png" alt="Get it on Google Play" width="646" height="250"></a></div>';
@@ -70,16 +73,17 @@ ${body}
 `;
 
 const about = `<div class="cmp-about"><b>About these comparisons.</b> Effugium Aura is ours. The other apps here aren't, and their makers haven't reviewed these pages. Every detail about them comes from their own App Store pages in the US store, checked on the date shown and linked where it's used. Apple's Background Sounds is built in, not an App Store app, so its details come from Apple's own support page. Apps change. If anything here is out of date or wrong, email <a href="mailto:contact@creatio-aura.com">contact@creatio-aura.com</a> and we'll fix it. The apps' names are trademarks of their owners; we're not affiliated with them.</div>`;
-const band = (h, p) => `    <div class="cmp-band"><h2>${h}</h2><p>${p}</p>${BADGES}</div>`;
+const band = (h, p, after = '') => `    <div class="cmp-band"><h2>${h}</h2><p>${p}</p>${BADGES}${after}</div>`;
 
 // ---------- the list ----------
 writeFileSync(join(SITE, 'compare', 'index.html'), (mkdirSync(join(SITE, 'compare'), { recursive: true }), page({
   path: '/compare/',
-  title: 'Sleep sound app alternatives: Effugium Aura compared · Creatio Aura',
-  description: 'Looking for an alternative to Calm, Endel, BetterSleep, myNoise, Dark Noise or White Noise Lite? How Effugium Aura compares on features and price, from each app\'s own App Store page.',
+  title: branded('Sleep sound app alternatives: Effugium Aura compared'),
+  // Within 160 characters, so search results show it whole (website scrub, 2026-12-30).
+  description: 'How Effugium Aura compares with Calm, Endel, BetterSleep, Hatch Sleep, myNoise, Dark Noise, Atmosphere, Rain Rain, White Noise Lite and Background Sounds.',
   body: `    <div class="cmp-hero">
       <h1>Effugium Aura vs the others</h1>
-      <p>Most sleep sound apps give you their sounds. Effugium Aura is built for yours: record them or bring them in, place each one around you in 3D, and play them all night. Here's how it compares with apps people often try first.</p>
+      <p>Most sleep sound apps give you their sounds. Effugium Aura is built for yours: record them or bring them in, place each one around you in 3D, and play them all night. Here's how it compares with apps people often try first. Rather pay once than by the month? Here are the <a href="/journal/buy-once-sleep-sounds/">sleep sound apps you can buy once</a>.</p>
       ${BADGES}
     </div>
     <div class="cmp-grid">
@@ -95,18 +99,26 @@ const mark = (v) => v === 'y' ? '<span class="tick" aria-label="Yes">✓</span>'
   : '<span class="dash" aria-label="Not on its listing">–</span>';
 const tiers = (list) => list.map(([n, amt, ul, then]) => `<div class="tier"><b>${esc(n)}</b><span class="amt">${esc(amt)}</span>${then ? `<span class="then">${esc(then)}</span>` : ''}<ul>${ul.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
+const titleFor = (n) => {
+  const vs = `${n} alternative: Effugium Aura vs ${n}`;
+  return vs.length <= 60 ? branded(vs) : `${n} alternative: Effugium Aura compared`;
+};
 for (const a of D.apps) {
   const [stars, count] = (a.rating || '').split(' · ');
   // a.source: where the facts come from when it isn't the app's App Store page (Background Sounds is built in).
+  // a.guide: [address, link words], optional: a Journal guide on the same question, linked at the end of "Where they
+  // differ" (website scrub, 2026-12-30).
   const source = a.source || `${poss(a.name)} App Store page`;
   const store = `<a href="${esc(a.url)}" rel="noopener">${esc(source)} ↗</a>`;
   const sub = a.sub || `${a.name} by ${a.by} has ${count} and a ${stars} average on the US App Store.`;
   mkdirSync(join(SITE, 'compare', a.id), { recursive: true });
   writeFileSync(join(SITE, 'compare', a.id, 'index.html'), page({
     path: `/compare/${a.id}/`,
-    // "<app> alternative" is searched more than "<us> vs <app>" (Andrew, 2026-12-18: SEO item 3).
-    title: `${a.short || a.name} alternative: Effugium Aura vs ${a.short || a.name} · Creatio Aura`,
-    description: `Looking for ${an(a.name)} alternative? Effugium Aura and ${a.name} side by side: features, how you pay, and where they differ, from ${a.source || `${poss(a.name)} own App Store page`} (checked ${a.checked}).`,
+    // "<app> alternative" is searched more than "<us> vs <app>" (Andrew, 2026-12-18: SEO item 3). Within 60 characters:
+    // a longer name ends "Effugium Aura compared" instead (website scrub, 2026-12-30).
+    title: titleFor(a.short || a.name),
+    // Within 160 characters; the page itself says where its details are from and when they were checked.
+    description: `Looking for ${an(a.name)} alternative? Effugium Aura and ${a.name} side by side: features, how you pay, and where they differ.`,
     body: `    <div class="cmp-hero">
       <div class="vs-names"><span class="us">Effugium Aura</span><i>VS</i><span>${esc(a.name)}</span></div>
       <h1>Effugium Aura vs ${esc(a.name)}</h1>
@@ -128,14 +140,14 @@ ${a.rows.map(([f, sub, us, them, q]) => `        <tr><th scope="row"><b>${esc(f)
     </section>
     <section class="cmp-sec diff">
       <h2>Where they differ</h2>
-${a.diff.map(([h, them, us]) => `      <h3>${esc(h)}</h3><p>${esc(them)}</p><p>${esc(us)}</p>`).join('\n')}
+${a.diff.map(([h, them, us]) => `      <h3>${esc(h)}</h3><p>${esc(them)}</p><p>${esc(us)}</p>`).join('\n')}${a.guide ? `\n      <p class="cmp-guide">More: <a href="${esc(a.guide[0])}">${esc(a.guide[1])}</a></p>` : ''}
     </section>
     <section class="cmp-sec">
       <h2>What people complain about in sleep sound apps</h2>
-      <p class="sub">From our study of App Store reviews of sleep sound apps (December 2026). These aren't about ${esc(a.name)} in particular.</p>
+      <p class="sub">From our <a href="/journal/sleep-sound-app-complaints/">look at sleep sound app complaints</a> in App Store reviews (December 2026). These aren't about ${esc(a.name)} in particular.</p>
 ${D.complaints.map(([c, u]) => `      <div class="comp"><b>${esc(c)}</b><p><strong>Effugium Aura:</strong> ${esc(u)}</p></div>`).join('\n')}
     </section>
-${band('Try Effugium Aura', 'Free to download on iPhone and Android.')}
+${band('Try Effugium Aura', 'Free to download on iPhone and Android.', '<p><a href="/effugium/#tour">Take the Effugium Aura tour</a></p>')}
     <p class="checked">${esc(poss(a.name))} details are from ${store}, checked ${esc(a.checked)}. Effugium Aura's are from version ${esc(D.ourVersion)}. ${esc(a.name)} is a trademark of its owner; we're not affiliated with ${esc(a.by)}. Something wrong? Email <a href="mailto:contact@creatio-aura.com">contact@creatio-aura.com</a>.</p>
     <p class="cmp-more"><a href="/compare/">← All comparisons</a></p>`,
   }));

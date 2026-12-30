@@ -1,9 +1,9 @@
 ---
-title: How to record rain and nature sounds on your phone (2026)
-description: "Record rain, a creek, the sea or birds on iPhone or Android: where to put the phone, the setting that filters rain out, and how to keep wind off."
+title: How to record rain and nature sounds on a phone (2026)
+description: "Where to put your phone to record rain, a storm, a creek or birds, the iPhone mic setting that filters rain out, how to keep wind off, and how long to record."
 summary: Where to put your phone for rain, a creek, the sea, birds or a storm, how to keep wind and hands off the mic, the settings to check first, and how long to record.
 date: 2026-11-28
-updated: 2026-12-22
+updated: 2026-12-30
 related: seamless-audio-loop, record-your-own-sleep-sounds-iphone
 kind: guide
 project: effugium
@@ -19,7 +19,7 @@ cta_title: Your own rain, your own creek
 
 You can record rain sounds and other nature sounds on your own phone, iPhone or Android, and play them back at night: rain on the window, a creek you walk past, the sea on a holiday, birds at dawn, wind in the trees. A few minutes of care on the spot makes the difference between a recording you stop noticing and one where the wind, your hands or a passing car give it away. Here's where to put the phone for each sound, the phone setting that can quietly filter the rain out, and how to try it in Effugium Aura.
 
-For a steady sound indoors, like a fan or an air conditioner, see [Your own fan, anywhere](/journal/record-your-fan-noise/). For the hum of your own home and everything else worth recording for the night, see [How to record your own sleep sounds on iPhone](/journal/record-your-own-sleep-sounds-iphone/), or [on Android](/journal/record-sounds-android/).
+For a steady sound indoors, like a fan or an air conditioner, see [Your own fan, anywhere](/journal/record-your-fan-noise/). For the hum of your own home and everything else worth recording for the night, see [How to record your own sleep sounds on iPhone](/journal/record-your-own-sleep-sounds-iphone/), or [how to record sleep sounds on Android](/journal/record-sounds-android/).
 
 ## What you need
 
@@ -99,7 +99,7 @@ In a park or on someone else's property, follow local rules, and ask people befo
 Effugium Aura is out now on iPhone and Android: a sound machine for your own sounds, with a field recorder built in. Its meter tells you when the level is good, and it can take out the low rumble of wind. Here's how to try it outdoors:
 
 1. **Open the ☰ menu and tap Field recorder**, or tap **+** under the circle, then **Record**.
-2. **Tap Microphone** to choose what records: Automatic, one of your phone's own mics, a mic you've plugged in, or a Bluetooth mic, which records at phone-call quality. On iPhones that can, **All around** records from every direction, for a sound that plays all around you as your Global sound, on headphones. Recording all around is part of Pro.
+2. **Tap Microphone** to choose what records: Automatic, one of your phone's own mics, a mic you've plugged in, or a Bluetooth mic, which usually records at phone-call quality (on iPhone with iOS 26 or later, AirPods that can record at high quality do, and the Microphone list says when yours can). On iPhones that can, **All around** records from every direction, for a sound that plays all around you as your Global sound, on headphones. Recording all around is part of Pro.
 3. **Leave Low rumble at Light**, where it starts. It takes out the deepest rumble of wind and of the phone moving in your hand. Slide it further to take out more, like the far-off rumble of traffic, but from **Strong** on it thins deep sounds like surf, so by the sea keep it at Light or Off. You can change it after you stop and play it to hear the difference.
 4. **Set the phone down near the sound and tap the record button.** Watch the meter under the recording: it says when the level is good, too loud or very quiet, and asks you to shield the phone when wind or handling reaches the mic.
 5. **Step back, and tap Mark** when a car, a voice or a dog comes by. It keeps recording with the screen locked, on iPhone and Android, for up to three minutes at a time, or up to ten with Pro. To leave the phone by the creek and walk away, set the **Timer** beside the record button first: it stops the recording by itself after the time you pick. The Timer is part of Pro.

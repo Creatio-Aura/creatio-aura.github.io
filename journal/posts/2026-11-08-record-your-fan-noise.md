@@ -66,7 +66,7 @@ Already away and forgot to record it? Steady noise is the nearest thing. A fan o
 Before you leave, play the recording at home with the fan off. Set the volume so it's about as loud as the fan sounds from your pillow, and leave it running with the screen locked for a while, to check that it doesn't stop.
 
 - **In a hotel room:** put the phone or a small speaker across the room, about where your fan stands at home, rather than beside your head. A phone's own speaker can't play much bass, so a deep fan sounds fuller on a speaker or headphones.
-- **In a dorm or a shared room:** play it through earbuds, so only you hear it. If it's a roommate's snoring you'd like to cover, see [White noise for snoring](/journal/white-noise-for-snoring-partner/).
+- **In a dorm or a shared room:** play it through earbuds, so only you hear it. [Dorm room white noise](/journal/dorm-room-white-noise/) covers speaker or earbuds, how loud, and running it in the dark. If it's a roommate's snoring you'd like to cover, see [White noise for snoring](/journal/white-noise-for-snoring-partner/).
 - **In a cruise cabin:** you may have no signal, so keep the recording on your phone, not only in a cloud drive. If you'd still like to bring a real fan, check the cruise line's rules first.
 - **On a plane or in a tent:** a recording plays with no signal, as long as it's on the phone. [Offline sleep sounds](/journal/offline-sleep-sounds/) has a quick Airplane Mode test to run before you go.
 

@@ -35,7 +35,7 @@ Listen to each for a minute at about the same volume, and keep the one you like.
 | Where to put it | On your side of the bed, pointing toward you | In your ears |
 | Good for | A partner who likes the noise too | A partner who'd rather have quiet |
 
-With a speaker, keep it closer to you than to the snoring, so the noise is what's nearest your ears. With earbuds, check they're comfortable lying on your side before a whole night.
+With a speaker, keep it closer to you than to the snoring, so the noise is what's nearest your ears. With earbuds, check they're comfortable lying on your side before a whole night. If it's a roommate who snores, [Dorm room white noise](/journal/dorm-room-white-noise/) covers what to agree on in a shared room.
 
 ## How loud?
 

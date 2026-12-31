@@ -76,7 +76,7 @@ You can keep Background Sounds too. With **Use When Media Is Playing** turned on
 | A slow fade to silence instead of a sudden stop | An app with a sleep timer that fades |
 | Several sounds at once, each at its own volume | A sound mixer app |
 
-For the two side by side, see [Effugium Aura vs Background Sounds](/compare/background-sounds/).
+For the two side by side, see [Effugium Aura vs Background Sounds](/compare/background-sounds/). Background Sounds is free, and many sleep sound apps charge every month: [Sleep sound apps you can buy once](/journal/buy-once-sleep-sounds/) shows how to check before you download one.
 
 ## Try it in Effugium Aura
 

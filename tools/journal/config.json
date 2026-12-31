@@ -71,6 +71,7 @@
           "orbits": "Orbits and turning your head",
           "global": "The all-around Global sound",
           "sounds": "Adding and mixing sounds",
+          "edit": "Trimming, cutting and cleaning up a sound",
           "folders": "Sorting sounds into folders",
           "recorder": "Recording with the field recorder",
           "loops": "Making loops in Loop Studio",
@@ -83,6 +84,7 @@
           "lock": "Playing from the lock screen",
           "watch": "Playing from Apple Watch",
           "scapes": "Saving soundscapes",
+          "skins": "Changing the look with skins",
           "menu": "The menu and settings",
           "sideways": "iPad and sideways",
           "pro": "What's in Free and Pro"

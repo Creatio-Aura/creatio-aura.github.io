@@ -6,14 +6,14 @@
 <title>Effugium Aura user guide · Creatio Aura</title>
 <!-- In search results since 2026-11-12 (Andrew). -->
 <link rel="canonical" href="https://creatio-aura.com/effugium/guide/">
-<meta name="description" content="How to use Effugium Aura: Flat and Gravity, orbits, your own sounds and folders, the field recorder, Loop Studio, shooting stars, the Kicker, binaural beats, the sleep timer and more.">
+<meta name="description" content="How to use Effugium Aura: place sounds around you, record and loop your own, add shooting stars and the Kicker, set the sleep timer, and pick a skin.">
 <meta name="theme-color" content="#120f1f">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Creatio Aura">
 <meta property="og:title" content="Effugium Aura user guide">
-<meta property="og:description" content="How to use Effugium Aura: Flat and Gravity, orbits, your own sounds and folders, the field recorder, Loop Studio, shooting stars, the Kicker, binaural beats, the sleep timer and more.">
+<meta property="og:description" content="How to use Effugium Aura: place sounds around you, record and loop your own, add shooting stars and the Kicker, set the sleep timer, and pick a skin.">
 <meta property="og:url" content="https://creatio-aura.com/effugium/guide/">
 <meta property="og:image" content="https://creatio-aura.com/images/share-effugium-aura-launch.png">
 <meta property="og:image:width" content="1200">
@@ -33,6 +33,17 @@
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/nunito-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/nunito-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
+/* Until Fraunces arrives, headings show in Georgia sized to take Fraunces' room, so they wrap the same way and
+   nothing jumps when it swaps in (2026-12-14: the home heading went from 4 lines to 3 on a phone, moving everything
+   below it). Measured over the site's headings: Fraunces at weight 600 and 42 px, the home heading on a phone, is 91%
+   as wide as Georgia Bold; at weight 650 to 700 (the project names, the brand) it is 93%. The ascent and descent are
+   Fraunces' own (0.978 and 0.255 of the size), divided by the size-adjust, which browsers apply to them too. Where
+   Georgia isn't installed (Android), its own serif stands in, as before. Nothing on the site sets the serif under
+   weight 600; the regular face is there in case something does. The unicode-range is the two Fraunces files' own:
+   a character Fraunces doesn't have (an Ω, say) skips the resized Georgia and shows in plain Georgia, as before. */
+@font-face { font-family: 'Fraunces fallback'; font-style: normal; font-weight: 100 500; src: local('Georgia'); size-adjust: 104%; ascent-override: 94.04%; descent-override: 24.52%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Fraunces fallback'; font-style: normal; font-weight: 600 649; src: local('Georgia Bold'), local('Georgia-Bold'); size-adjust: 91%; ascent-override: 107.47%; descent-override: 28.02%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Fraunces fallback'; font-style: normal; font-weight: 650 900; src: local('Georgia Bold'), local('Georgia-Bold'); size-adjust: 93%; ascent-override: 105.16%; descent-override: 27.42%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 :root {
   --sky: #120f1f;
@@ -50,7 +61,7 @@
   --familia: #b3d98c;
   --ink-on-ember: #1d0f05;
   --error: #ff9b8a;
-  --serif: "Fraunces", Georgia, serif;
+  --serif: "Fraunces", "Fraunces fallback", Georgia, serif;
   --sans: "Nunito", system-ui, sans-serif;
 }
 
@@ -74,6 +85,9 @@ p { margin: 0; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; position: relative; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 12px; z-index: 10; background: var(--card); padding: 8px 12px; border-radius: 8px; }
+/* Words only screen readers hear (a table's empty corner, "opens in a new tab"): out of sight and out of the
+   layout, but still read. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
 /* Stars: fixed in place, each glittering at its own pace. */
 .sky { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -153,7 +167,10 @@ a.card:hover { border-color: #5b4d78; color: var(--text); }
 .closing p { color: var(--text-soft); max-width: 46ch; }
 
 /* The Ignis Aura page */
-.project-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 64px; }
+/* min(100%, ...) in the grids: a column is never wider than the screen, so a 320 px phone doesn't scroll sideways
+   (2026-12-14). From 348 px up the column is 300 px as before. Still wider there: "Effugium" at 72 px (305 px), which
+   would need a smaller name under 358 px, a visible change left for Andrew to decide. */
+.project-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 64px; }
 .project-hero h1 { font-size: clamp(72px, 10vw, 120px); line-height: 0.9; color: var(--amber); }
 .project-hero p { font-size: 19px; color: var(--text-soft); }
 /* The one-line promise under a project page's name. */
@@ -165,7 +182,7 @@ a.card:hover { border-color: #5b4d78; color: var(--text); }
 .idea .lede { font-size: 20px; color: var(--text-soft); max-width: 760px; margin-bottom: 32px; }
 .idea .beta-note { margin-top: 40px; gap: 8px; }
 .idea .beta-note p { color: var(--text-soft); }
-.beta { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; padding-top: 72px; padding-bottom: 88px; }
+.beta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 48px; padding-top: 72px; padding-bottom: 88px; }
 .beta-intro { display: flex; flex-direction: column; gap: 16px; }
 .beta-intro h2 { font-size: 40px; }
 .beta-intro p { color: var(--text-soft); }
@@ -173,7 +190,7 @@ a.card:hover { border-color: #5b4d78; color: var(--text); }
 
 /* Forms */
 .panel { display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 22px; background: var(--card); border: 2px solid var(--card-line); }
-.panel h3 { font-size: 24px; }
+.panel h2, .panel h3 { font-size: 24px; }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field label, fieldset legend { font-weight: 700; font-size: 15px; }
 .field input { height: 50px; padding: 0 14px; border-radius: 12px; border: 2px solid #3a2f4a; background: var(--sky); color: var(--text); font-size: 16px; font-family: var(--sans); }
@@ -224,6 +241,12 @@ fieldset legend { margin-bottom: 10px; }
 .video-steps button[aria-current="step"] { background: var(--card); color: var(--text); }
 .video-steps button[aria-current="step"] .n { background: var(--effugium); color: #0f2a26; }
 .video-steps button.done .n { background: rgba(127, 212, 198, 0.18); color: var(--effugium); }
+/* High Contrast (forced colors) drops the current step's background, so it gets an edge in the highlight color
+   instead; the others' edges are the page's own color, so every step keeps its size (2026-12-14). */
+@media (forced-colors: active) {
+  .video-steps button { border: 2px solid Canvas; }
+  .video-steps button[aria-current="step"] { border-color: Highlight; }
+}
 .video-toggle { align-self: flex-start; min-height: 44px; padding: 0 20px; font-size: 15px; }
 
 /* The Journal (tools/journal/build.mjs): up to two featured posts, then a dated list; posts in a reading column */
@@ -232,6 +255,10 @@ fieldset legend { margin-bottom: 10px; }
 .journal-head h1 { font-size: clamp(48px, 7vw, 76px); line-height: 1; }
 .journal-head .lede { font-size: 20px; color: var(--text-soft); }
 .journal-head .lede a { font-weight: 700; }
+/* The store badges on the Journal and News lists, under the heading and after the last post (2026-12-17). */
+.journal-get { display: flex; flex-direction: column; gap: 10px; }
+.journal-get-label { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-soft); }
+.journal-get-end { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
 .journal-tag { display: block; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); }
 .journal-tag.update { color: var(--effugium); }
 .journal-tag.update.project-ignis { color: var(--amber); }
@@ -249,7 +276,7 @@ fieldset legend { margin-bottom: 10px; }
 .journal-row:last-child { border-bottom: 2px solid var(--line); }
 .journal-row:hover .journal-title { color: var(--amber); }
 .journal-row time { flex: 0 0 64px; font-size: 15px; font-weight: 700; color: var(--text-muted); }
-.journal-row > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.journal-row > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .journal-empty { color: var(--text-soft); }
 .journal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
 .journal-card { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 24px; background: var(--card); border: 2px solid var(--card-line); color: var(--text); text-decoration: none; }
@@ -274,7 +301,7 @@ fieldset legend { margin-bottom: 10px; }
 .quick-answer .quick-cta { font-size: 16px; color: var(--text-soft); }
 .text-link { font-weight: 700; }
 .post-figure { margin: 8px 0 0; }
-.post-figure img { display: block; width: min(240px, 60%); border-radius: 26px; border: 8px solid #0b0910; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+.post-figure img { display: block; width: min(240px, 60%); height: auto; border-radius: 26px; border: 8px solid #0b0910; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
 .post-body { display: flex; flex-direction: column; gap: 14px; }
 /* A row of app screens inside a post: short looping clips (or stills), in the same phone frame as .post-figure,
    recorded on the phone with the status bar cropped off (540 x 1096). With reduced motion, each clip's still shows instead. */
@@ -287,15 +314,27 @@ fieldset legend { margin-bottom: 10px; }
   .post-shots video { display: none; }
   .post-shots .still { display: block; }
 }
+/* The clips load only through lazy-video.js, so with JavaScript off the stills show instead (2026-12-14). */
+@media (scripting: none) {
+  .post-shots video { display: none; }
+  .post-shots .still { display: block; }
+}
 .post-body h2 { font-size: 30px; margin-top: 26px; text-wrap: balance; }
 .post-body h3 { font-size: 21px; margin-top: 14px; }
 .post-body p, .post-body li { color: var(--text-soft); }
 .post-body strong { color: var(--text); }
 .post-body ul, .post-body ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
+/* Each table is in a box of its own (tools/journal/posts.mjs): a table wider than the screen scrolls sideways inside
+   it, by touch or, once the box has focus, by keyboard, and the page itself never does. The box reaches into the
+   page's side margins (the 24 px of .wrap), so a table that only ran into them before shows just as it did, and
+   only the part past the screen's edge scrolls. */
+.table-wrap { overflow-x: auto; margin-inline: -24px; padding-inline: 24px; }
 .post-body table { width: 100%; border-collapse: collapse; font-size: 16px; }
 .post-body th, .post-body td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .post-body th { background: var(--sky-raised); color: var(--text); }
 .post-body td { color: var(--text-soft); }
+/* A row's first cell heads its row for screen readers (posts.mjs), and looks like the cells beside it. */
+.post-body tbody th { background: none; color: var(--text-soft); font-weight: inherit; }
 .post-body blockquote { margin: 0; padding: 14px 20px; border-radius: 14px; background: var(--sky-raised); color: var(--text-soft); }
 .post-cta { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding: 28px; border-radius: 22px; background: var(--card); border: 2px solid var(--card-line); margin-top: 30px; }
 .post-cta h2 { font-size: 26px; color: var(--effugium); }
@@ -323,7 +362,10 @@ fieldset legend { margin-bottom: 10px; }
    by the badge itself. The gap is a little over the clear space, and so is the space above and below each row
    (its section's own gap, 18 px or more), and stars.js hides any decorative star that would come into it. The
    corner rounding only shapes the keyboard focus ring. The two pages with badges load this file and stars.js with
-   ?v=<date>: change it there when either file changes, so nobody gets the new pages with the old badge sizes. */
+   ?v=<date>: change it there when either file changes, so nobody gets the new pages with the old badge sizes.
+   The Journal's pages load this file with ?v=<date> too (tools/journal/build.mjs, 2026-12-14: they need its new
+   rules, such as .visually-hidden, the table box and the post picture's height): change it there when they need a
+   new rule. */
 .store-badges { --badge-h: 54px; gap: calc(var(--badge-h) / 4 + 2px); align-items: center; }
 .store-badge { display: block; flex: none; border-radius: calc(var(--badge-h) * 0.22); }
 .store-badge img { display: block; width: auto; object-fit: contain; pointer-events: none; }
@@ -333,9 +375,29 @@ fieldset legend { margin-bottom: 10px; }
 .store-badge.google-play img { height: calc(var(--badge-h) * 250 / 168 + 0.1px); aspect-ratio: 646 / 250; margin: calc(var(--badge-h) * -41 / 168); }
 /* A button in a badge row (the home hero's "See our projects") takes the badges' height, phones included. */
 .store-badges .button { min-height: var(--badge-h); }
+
+/* Store QR (2026-12-18, Andrew's pick A of notes/1.0.4/mocks-qr): beside every set of store badges, a code to scan
+   with a phone, on computers only (a phone can't scan its own screen; an iPad held sideways with no mouse shows the
+   badges alone). tools/journal/build.mjs puts it in and draws it; the app icon sits in the code's clear middle. */
+.store-qr { display: none; }
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .store-qr { display: flex; align-items: center; gap: 20px; width: fit-content; max-width: 560px; padding: 14px 22px 14px 14px;
+    background: var(--card); border: 1px solid var(--card-line); border-radius: 16px; text-align: start; }
+}
+.store-qr-code { position: relative; flex: none; width: 224px; height: 224px; }
+.store-qr-code img { display: block; width: 224px; height: 224px; border-radius: 14px; }
+.store-qr-code .store-qr-icon { position: absolute; inset: 0; margin: auto; width: 48px; height: 48px; border-radius: 11px; }
+.store-qr-text b { display: block; color: var(--text); font-size: 1.15rem; }
+.store-qr-text small { display: block; color: var(--text-soft); font-size: 1rem; line-height: 1.4; margin-top: 2px; }
 /* On phones a little smaller, still over Apple's 40 px, so the two fit side by side from 360 px wide. */
 @media (max-width: 560px) {
   .store-badges { --badge-h: 46px; }
+}
+/* The Journal's closing card (2026-12-13): on phones a little less padding and slightly smaller badges, still over
+   Apple's 40 px, so both store badges fit side by side inside the card from 375 px wide. */
+@media (max-width: 560px) {
+  .post-cta { padding: 22px 20px; }
+  .post-cta .store-badges { --badge-h: 42px; }
 }
 
 /* Plain pages (privacy, confirmations) */
@@ -357,6 +419,127 @@ fieldset legend { margin-bottom: 10px; }
   .card { padding: 24px; }
 }
 .link-button { background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: var(--ember, #ff8a3d); text-decoration: underline; cursor: pointer; }
+
+/* ---------- Home page (Andrew, 2026-12-17): bigger and centred, Effugium Aura in a big card of its own ---------- */
+/* Everything on the home page is centred, for one calm column (his "center align everything"). */
+.home .hero { gap: 28px; padding-bottom: 56px; }
+.home .hero > svg { width: 380px; height: 380px; max-width: 80vw; }
+.home .hero h1 { font-size: clamp(48px, 8vw, 104px); max-width: 15ch; line-height: 1.04; }
+.home .hero p { font-size: 22px; max-width: 56ch; }
+.home .hero .store-badges { --badge-h: 72px; gap: 22px; }
+.home .hero .button.ghost { min-height: 72px; padding: 0 40px; font-size: 21px; }
+.home .section h2, .home .journal-strip-head, .home .band .wrap, .home .band p { text-align: center; margin-left: auto; margin-right: auto; }
+.home .journal-strip-head { flex-direction: column; align-items: center; justify-content: center; }
+.home .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.home .card, .home .journal-card { align-items: center; text-align: center; }
+.home .card-top, .home .chips { justify-content: center; }
+.home .project-name { font-size: 46px; }
+.home .with-flame { justify-content: center; }
+
+/* The big card */
+.eff-feature { padding-bottom: 72px; }
+.eff-card { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: center; padding: 56px; border-radius: 36px; background: radial-gradient(120% 140% at 0% 0%, rgba(127, 212, 198, 0.14), transparent 55%), radial-gradient(80% 120% at 100% 100%, rgba(255, 179, 92, 0.08), transparent 60%), var(--card); border: 2px solid rgba(127, 212, 198, 0.33); box-shadow: 0 30px 80px -30px rgba(127, 212, 198, 0.25); }
+.eff-card-text { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+.eff-card-top { display: flex; gap: 18px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.eff-icon { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 10px 40px -8px rgba(127, 212, 198, 0.5); }
+.eff-card .project-name { font-size: clamp(56px, 8.5vw, 112px); line-height: 0.95; }
+.eff-tag { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 32px); margin: 0; }
+.eff-card .chips { justify-content: center; margin: 0; }
+.eff-card .store-badges { --badge-h: 64px; }
+.button.eff-look { min-height: 64px; padding: 0 36px; font-size: 19px; background: var(--effugium); color: #0d1f1c; }
+.button.eff-look:hover { background: #9ee3d8; color: #0d1f1c; }
+
+/* The 3D phone: tilted, with a real edge, and it leans towards your pointer (home.js) */
+.eff-demo { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.eff-stage { position: relative; perspective: 1300px; width: 300px; height: 560px; display: grid; place-items: center; }
+.eff-phone { --rx: 10deg; --ry: -24deg; --lift: 0px; position: relative; width: 256px; height: 546px; padding: 0; border: 0; background: none; cursor: pointer; transform-style: preserve-3d; transform: translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(3deg); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.eff-phone.follow { transition: transform 0.25s ease-out; }
+.eff-phone:focus-visible { outline: none; }
+.eff-phone:focus-visible .eff-body { box-shadow: 0 0 0 3px var(--amber); }
+.eff-edge, .eff-body, .eff-screen { position: absolute; display: block; }
+.eff-edge { inset: 0; border-radius: 44px; transform-style: preserve-3d; transform: translateZ(-14px); background: linear-gradient(90deg, #4a4458, #1c1826 18%, #2b2638 50%, #15121e 85%, #3c3648); }
+.eff-edge::before { content: ""; position: absolute; inset: 0; border-radius: 44px; transform: translateZ(7px); background: linear-gradient(90deg, #5a5368, #24202f 20%, #322c40 55%, #1a1724 85%, #4a4458); }
+.eff-body { inset: 0; border-radius: 44px; background: linear-gradient(145deg, #3a3448, #14111c 40%, #0b0911); box-shadow: inset 0 0 0 2px #5b5470, inset 0 0 0 4px #0b0911; }
+.eff-btn { position: absolute; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #6a6278, #2b2638); transform: translateZ(-7px); }
+.eff-b1 { left: -4px; top: 120px; height: 34px; } .eff-b2 { left: -4px; top: 168px; height: 58px; } .eff-b3 { right: -4px; top: 150px; height: 86px; }
+.eff-screen { inset: 8px; border-radius: 37px; overflow: hidden; transform: translateZ(1px); background: #15121f; }
+.eff-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The app's own ▶, over the recording's ⏸ while the demo is silent */
+.eff-play { position: absolute; left: 81.92%; top: 8.39%; width: 13.27%; height: auto; border-radius: 50%; pointer-events: none; }
+.eff-phone.on .eff-play { display: none; }
+.eff-glare { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.08) 42%, transparent 54%); transform: translateX(var(--gx, 0px)); transition: transform 0.25s ease-out; }
+.eff-note { max-width: 330px; margin: 0; font-size: 15px; color: var(--effugium); }
+.eff-pro { margin: 0; font-size: 13px; color: var(--text-muted); }
+
+@media (max-width: 960px) {
+  .eff-card { grid-template-columns: 1fr; padding: 32px 22px; }
+  .eff-stage { transform: scale(0.86); margin: -36px 0; }
+}
+/* The home page's line naming Effugium Aura (Andrew, 2026-12-23, card x05 A): on phones only. */
+.home .hero .home-app-line { display: none; }
+@media (max-width: 560px) {
+  /* A stopgap on phones (card x05 A), until the home page is redone: the big globe hidden (the header keeps its small
+     one), the line naming Effugium Aura shown, and the store badges moved above the studio paragraph, so the app and
+     its badges are on the first screen. Computers keep the 17 Dec look. The paragraph has no links, so the Tab key
+     still meets the links in the order they're seen. */
+  .home .hero > svg { display: none; }
+  .home .hero .home-app-line { display: block; }
+  .home .hero > p:not(.home-app-line) { order: 1; }
+  .home .hero p { font-size: 18px; }
+  .home .hero .store-badges { --badge-h: 56px; }
+  .home .hero .button.ghost { min-height: 56px; font-size: 18px; padding: 0 28px; }
+  .eff-card .store-badges { --badge-h: 52px; }
+  .eff-stage { transform: scale(0.74); margin: -72px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eff-phone { transition: none; }
+}
+
+/* The Effugium page's guide links (2026-12-17) */
+.guide-links-section { padding-top: 24px; padding-bottom: 48px; text-align: center; }
+.guide-links-section h2 { font-size: 36px; margin-bottom: 20px; }
+.guide-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.guide-links a { display: inline-block; padding: 10px 18px; border-radius: 99px; background: var(--card); border: 2px solid var(--card-line); color: var(--text); font-weight: 700; text-decoration: none; }
+.guide-links a:hover { border-color: var(--effugium); color: var(--text); }
+
+/* The Effugium page's sections, balanced and centred (Andrew, 2026-12-17: the recordings too small and pushed left,
+   with empty space beside them): heading, words, recordings and feature notes all centred, the recordings bigger. */
+.eff-page .idea { text-align: center; }
+.eff-page .idea .lede { margin-left: auto; margin-right: auto; }
+.eff-page .idea .post-shots { justify-content: center; gap: 32px; }
+.eff-page .idea .post-shots figure { flex: 0 1 300px; }
+.eff-page .idea .post-shots figcaption { font-size: 16px; }
+.eff-page .idea .features { text-align: center; max-width: 1100px; margin-left: auto; margin-right: auto; }
+@media (max-width: 560px) { .eff-page .idea .post-shots figure { flex-basis: 44%; } }
+
+/* The Effugium page's link to the comparisons (2026-12-17), under the chips. */
+.eff-page .project-hero .eff-compare-btn { align-self: flex-start; }
+
+/* The Effugium page's Free line (Andrew, 2026-12-23, card x04 A): right under the store badges. The QR code that
+   build.mjs puts after the badges, the chips and the comparisons link come after it, so on computers the line sits
+   between the badges and the QR code. On phones the badges and the line also come before the paragraph, so they're on
+   the first screen. Only the order on screen changes: screen readers and the Tab key still meet the paragraph first,
+   and it has no links, so the links are met in the order they're seen. */
+.eff-page .project-hero .store-qr, .eff-page .project-hero .chips, .eff-page .project-hero .eff-compare-btn { order: 2; }
+@media (max-width: 560px) {
+  .eff-page .project-hero .eff-hero-lede { order: 1; }
+}
+
+/* The PRO tag (Andrew, 2026-12-23, card x04 A): the gold outline pill of the app and its store pictures, beside the
+   name of a feature that's all Pro (the Kicker, Loop Studio). A card that's mostly Free says what Pro adds in words
+   instead, so the tag never makes Free look smaller than it is. The word is "Pro" in the page, shown in capitals, so
+   screen readers say it as a word. */
+.pro-tag { display: inline-block; vertical-align: 0.2em; margin-left: 0.35em; padding: 1px 9px; border: 1.5px solid #ebd69e; border-radius: 99px; color: #ebd69e; font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; line-height: 1.5; text-transform: uppercase; }
+
+/* "How it compares" on the Effugium page: big cards, one per app (Andrew, 2026-12-18). Card look in compare.css. */
+.eff-compare { padding-top: 40px; padding-bottom: 56px; text-align: center; max-width: 980px; }
+.eff-compare h2 { font-size: clamp(32px, 4.6vw, 48px); }
+.eff-compare-lead { color: var(--text-soft); max-width: 640px; margin: 12px auto 0; }
+.eff-compare .cmp-grid { margin-top: 28px; }
+.eff-compare .button { margin-top: 26px; }
+
+/* How we use AI (/ai/): room above the Credits sub-headings */
+.page h3 { margin: 30px 0 8px; }
 
 /* Effugium Aura guides: long reading pages on top of the site's Ember Night styles (/styles.css).
    The project's teal marks guide accents; ember stays for the one button. */
@@ -423,12 +606,6 @@ fieldset legend { margin-bottom: 10px; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sky-raised); }
 .top .wrap { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; padding-bottom: 12px; }
 .top .brand { font-size: 18px; color: inherit; text-decoration: none; }
-/* Breadcrumb back to the website (Andrew, 2026-12-17) */
-.top .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; }
-.top .crumbs a { color: var(--amber); text-decoration: none; }
-.top .crumbs a:hover { text-decoration: underline; }
-.top .crumbs span[aria-hidden] { color: var(--text-muted, #b9a8d6); font-weight: 400; }
-.top .crumbs [aria-current] { color: inherit; }
 .top nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0 -16px; padding: 2px 16px; scroll-padding: 0 16px;
   mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%); }
 .top nav::-webkit-scrollbar { display: none; }
@@ -443,7 +620,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .pro, .tag { display: inline-block; vertical-align: 2px; margin: 0 2px; padding: 1px 9px; border-radius: 99px; font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }
 .pro { background: #3a2618; border: 1px solid var(--ember); color: var(--amber); }
 .tag { background: #1d3431; border: 1px solid var(--effugium); color: var(--effugium); }
-h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
+h1 .pro, h2 .pro, h2 .tag, h3 .pro, h3 .tag { font-size: 13px; vertical-align: 6px; }
+/* A topic's title (h2) and its headings (h3), drawn as the h1 and h2 they were before the page had one h1. */
+.guide-head h2 { font-size: clamp(34px, 5vw, 50px); text-wrap: balance; }
+.quick-answer h3 { font-size: 15px; font-family: var(--sans); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--effugium); }
+.view .guide-body h3 { font-size: 30px; margin: 44px 0 14px; text-wrap: balance; }
+@media (max-width: 560px) { .view .guide-body h3 { font-size: 26px; } }
+.more-journal { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); }
 .topic-groups { display: grid; gap: 8px; margin-top: 8px; }
 .topic-group h2 { font-size: 15px; font-family: var(--sans); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--effugium); margin: 28px 0 12px; }
 .guide-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
@@ -458,7 +641,6 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
 .pager a:hover { border-color: var(--effugium); }
 .view > .wrap > .note { margin-top: 28px; font-size: 14px; }
 
-
 /* Topics as a menu (Andrew, 2026-12-17: "more of a hamburger menu or clean directory", set apart from the breadcrumbs) */
 .top { border-top: 2px solid var(--line); }
 .top .wrap { flex-direction: row; align-items: center; }
@@ -471,6 +653,7 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
 .top .topics-menu nav { display: none; }
 .top .topics-menu[open] nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 14px 0 4px; padding: 0; overflow: visible; mask-image: none; -webkit-mask-image: none; }
 .top .topics-menu[open] nav a { text-align: left; border-radius: 14px; padding: 10px 14px; }
+
 </style>
 </head>
 <body>
@@ -478,8 +661,7 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
 <div class="sky" aria-hidden="true"></div>
 <div class="top"><div class="wrap">
   <details class="topics-menu"><summary><span aria-hidden="true">☰</span> Topics<span class="topics-now"></span></summary>
-  <nav aria-label="Topics"><a href="#start">Start</a><a href="#flat">Flat</a><a href="#gravity">Gravity</a><a href="#orbits">Orbits and turning</a><a href="#global">The Global sound</a><a href="#sounds">Sounds</a><a href="#folders">Folders</a><a href="#recorder">Field recorder</a><a href="#loops">Loop Studio</a><a href="#share">Sharing</a><a href="#stars">Shooting stars</a><a href="#kicker">Kicker</a><a href="#visualize">Visualize</a><a href="#beats">Binaural beats</a><a href="#sleep">Sleep timer</a><a href="#lock">Lock screen</a><a href="#watch">Apple Watch</a><a href="#scapes">Soundscapes</a><a href="#menu">Menu and settings</a><a href="#sideways">iPad and sideways</a><a href="#pro">Free and Pro</a></nav>
-  </details>
+  <nav aria-label="Topics"><a href="#start">Start</a><a href="#flat">Flat</a><a href="#gravity">Gravity</a><a href="#orbits">Orbits and turning</a><a href="#global">The Global sound</a><a href="#sounds">Sounds</a><a href="#edit">Trim, cut and clean up</a><a href="#folders">Folders</a><a href="#recorder">Field recorder</a><a href="#loops">Loop Studio</a><a href="#share">Sharing</a><a href="#stars">Shooting stars</a><a href="#kicker">Kicker</a><a href="#visualize">Visualize</a><a href="#tv">On a TV</a><a href="#beats">Binaural beats</a><a href="#sleep">Sleep timer</a><a href="#lock">Lock screen</a><a href="#watch">Apple Watch</a><a href="#scapes">Soundscapes</a><a href="#skins">Skins</a><a href="#menu">Menu and settings</a><a href="#sideways">iPad and sideways</a><a href="#pro">Free and Pro</a></nav></details>
 </div></div>
 <main id="main"><section class="view" id="view-start" data-view="start" aria-label="Start"><div class="wrap guide">
 <header class="guide-head">
@@ -491,126 +673,129 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
 <div class="guide-body">
   <h2>The main screen</h2>
   <ul>
-    <li><strong>The top bar</strong>: your soundscape's name, the 3D or Speaker switch, ☰ and Play. Below it, the volume, and Flat or Gravity.</li>
+    <li><strong>The top bar</strong>: your soundscape's name, the 3D or Speaker switch, the TV button (see <a href="#tv">On a TV</a>), ☰ and Play. Below it, the volume, and Flat or Gravity.</li>
     <li><strong>The circle</strong>: the space around you, with you in the middle. Under it, <strong>✦ Visualizers</strong>, then Show, Current sounds and +.</li>
     <li><strong>Below it</strong>: the Sleep timer, and when you tap <strong>+</strong>, your sounds in folders, with Record, Import and ⋯ (Folders, Manage).</li>
     <li><strong>☰</strong>: the menu.</li>
   </ul>
-  <p>Tap ☰ &gt; <strong>Take the tour again</strong> any time for the welcome tour, or ☰ &gt; <strong>Guided tour</strong> to be walked through the app one step at a time.</p>
+  <p>Tap ☰ › Help and feedback › <strong>See the welcome again</strong> any time for the welcome, or ☰ › Help and feedback › <strong>Guided tour</strong> to be walked through the app one step at a time.</p>
 </div>
 <div class="topic-groups">
-<section class="topic-group"><h2>The basics</h2><ul class="guide-list"><li><a href="#flat"><strong>Flat</strong><span>Place each sound around you.</span></a></li><li><a href="#gravity"><strong>Gravity</strong><span>Turn your mix into a sphere.</span></a></li><li><a href="#orbits"><strong>Orbits and turning</strong><span>Set sounds circling you, and turn the view.</span></a></li><li><a href="#global"><strong>The Global sound</strong><span>One sound all around you.</span></a></li></ul></section><section class="topic-group"><h2>Your sounds</h2><ul class="guide-list"><li><a href="#sounds"><strong>Sounds</strong><span>The built-in library, and bringing your own.</span></a></li><li><a href="#folders"><strong>Folders</strong><span>Sort your sounds your way.</span></a></li><li><a href="#recorder"><strong>Field recorder</strong><span>Record a sound, trim it, loop it.</span></a></li><li><a href="#loops"><strong>Loop Studio</strong><span>Help make any sound more seamlessly loop.</span></a></li><li><a href="#share"><strong>Sharing</strong><span>Send your sounds and soundscapes, and open what's sent to you.</span></a></li></ul></section><section class="topic-group"><h2>Extras</h2><ul class="guide-list"><li><a href="#stars"><strong>Shooting stars</strong><span>Sounds that pass by now and then.</span></a></li><li><a href="#kicker"><strong>Kicker</strong><span>A sound or a vibration on a timer.</span></a></li><li><a href="#visualize"><strong>Visualize</strong><span>Watch your mix full screen.</span></a></li><li><a href="#beats"><strong>Binaural beats</strong><span>Two tones, one in each ear.</span></a></li></ul></section><section class="topic-group"><h2>At night</h2><ul class="guide-list"><li><a href="#sleep"><strong>Sleep timer</strong><span>Fade the mix out when you choose.</span></a></li><li><a href="#lock"><strong>Lock screen</strong><span>Control it without unlocking.</span></a></li><li><a href="#watch"><strong>Apple Watch</strong><span>Play, pause and volume on your wrist.</span></a></li></ul></section><section class="topic-group"><h2>More</h2><ul class="guide-list"><li><a href="#scapes"><strong>Soundscapes</strong><span>Keep your mixes, and your favourites.</span></a></li><li><a href="#menu"><strong>Menu and settings</strong><span>Everything in the ☰ menu.</span></a></li><li><a href="#sideways"><strong>iPad and sideways</strong><span>On an iPad or a tablet, or with your phone turned.</span></a></li><li><a href="#pro"><strong>Free and Pro</strong><span>What each one includes.</span></a></li></ul></section></div><nav class="pager" aria-label="Previous and next topic"><span></span><a class="next" href="#flat"><span>Next</span>Flat</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-flat" data-view="flat" aria-label="Flat"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">The basics</p><h1>Flat</h1></header>
+<section class="topic-group"><h2>The basics</h2><ul class="guide-list"><li><a href="#flat"><strong>Flat</strong><span>Place each sound around you.</span></a></li><li><a href="#gravity"><strong>Gravity</strong><span>Turn your mix into a sphere.</span></a></li><li><a href="#orbits"><strong>Orbits and turning</strong><span>Set sounds circling you, and turn the view.</span></a></li><li><a href="#global"><strong>The Global sound</strong><span>One sound all around you.</span></a></li></ul></section><section class="topic-group"><h2>Your sounds</h2><ul class="guide-list"><li><a href="#sounds"><strong>Sounds</strong><span>The built-in library, and bringing your own.</span></a></li><li><a href="#edit"><strong>Trim, cut and clean up</strong><span>Cut a sound down, cut a part out, or clean it up.</span></a></li><li><a href="#folders"><strong>Folders</strong><span>Sort your sounds your way.</span></a></li><li><a href="#recorder"><strong>Field recorder</strong><span>Record a sound, trim it, loop it.</span></a></li><li><a href="#loops"><strong>Loop Studio</strong><span>Help make any sound more seamlessly loop.</span></a></li><li><a href="#share"><strong>Sharing</strong><span>Send your sounds and soundscapes, and open what's sent to you.</span></a></li></ul></section><section class="topic-group"><h2>Extras</h2><ul class="guide-list"><li><a href="#stars"><strong>Shooting stars</strong><span>Sounds that pass by now and then.</span></a></li><li><a href="#kicker"><strong>Kicker</strong><span>A sound or a vibration on a timer.</span></a></li><li><a href="#visualize"><strong>Visualize</strong><span>Watch your mix full screen.</span></a></li><li><a href="#tv"><strong>On a TV</strong><span>Play the sound on a TV or speaker, and see Visualize there too.</span></a></li><li><a href="#beats"><strong>Binaural beats</strong><span>Two tones, one in each ear.</span></a></li></ul></section><section class="topic-group"><h2>At night</h2><ul class="guide-list"><li><a href="#sleep"><strong>Sleep timer</strong><span>Fade the mix out when you choose, and a bedtime reminder.</span></a></li><li><a href="#lock"><strong>Lock screen</strong><span>Control it without unlocking.</span></a></li><li><a href="#watch"><strong>Apple Watch</strong><span>Play, pause and volume on your wrist.</span></a></li></ul></section><section class="topic-group"><h2>More</h2><ul class="guide-list"><li><a href="#scapes"><strong>Soundscapes</strong><span>Keep your mixes, and your favourites.</span></a></li><li><a href="#skins"><strong>Skins</strong><span>Change how the whole app looks.</span></a></li><li><a href="#menu"><strong>Menu and settings</strong><span>Everything in the ☰ menu.</span></a></li><li><a href="#sideways"><strong>iPad and sideways</strong><span>On an iPad or a tablet, or with your phone turned.</span></a></li><li><a href="#pro"><strong>Free and Pro</strong><span>What each one includes.</span></a></li></ul></section></div><nav class="pager" aria-label="Previous and next topic"><span></span><a class="next" href="#flat"><span>Next</span>Flat</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-flat" data-view="flat" aria-label="Flat"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">The basics</p><h2>Flat</h2></header>
 <p class="lede">Flat is where you build a mix. The circle is the space around you, with you in the middle, and each sound sits in its own position on it.</p>
-<aside class="quick-answer"><h2>In short</h2><p>Tap + under the circle, open a folder, then drag a sound onto a position, or tap the sound and then the position. Press Play.</p></aside>
+<aside class="quick-answer"><h3>In short</h3><p>Tap + under the circle, open a folder, then drag a sound onto a position, or tap the sound and then the position. Press Play.</p></aside>
 <div class="guide-body">
-  <h2>Place a sound</h2>
+  <h3>Place a sound</h3>
   <ol>
     <li>Tap <strong>+</strong> under the circle, then a folder to show its sounds.</li>
     <li>Hold a sound and drag it onto a position. Or tap the sound, then tap a position.</li>
     <li>Press <strong>Play</strong>. Each position holds one sound.</li>
   </ol>
   <p>Once it's placed, the sound's own controls take the place of the sounds you can add.</p>
-  <h2>The positions around you</h2>
+  <h3>The positions around you</h3>
   <p>Twelve positions ring the circle: <strong>Front</strong>, Front right, Right ahead, <strong>Right</strong>, Right behind, Back right, <strong>Behind</strong>, Back left, Left behind, <strong>Left</strong>, Left ahead and Front left. Two more sit <strong>Above</strong> and <strong>Below</strong> you, and <strong>Low tones</strong> is for deep sounds, like a rumble or brown noise.</p>
   <p>The names of the positions show while you're placing a sound, and always with <strong>Labels</strong>: tap <strong>Show</strong> under the circle for its switches, <strong>Names</strong>, <strong>Letters</strong> and <strong>Labels</strong>. Beside it, <strong>Current sounds</strong> lists every sound in your mix, in order round you: tap one to choose it and its controls open below. The bar under the circle changes its size: slide it up to make the circle smaller or close it, down to make it bigger, or tap it to close it and open it again. On the circle, only the sound you chose shows its name; <strong>Names</strong> shows them all, and <strong>Letters</strong> puts each sound's first letter on it.</p>
   <p>Free uses Front, Behind, Left, Right and Low tones. <span class="pro">Pro</span> adds the eight in between, Above and Below.</p>
-  <h2>The shelf under the names</h2>
+  <h3>The shelf under the names</h3>
   <p>Right under the names is one shelf for your sounds. It shows the sound you chose: its volume, Mute and Remove, and in Gravity its orbit too. For a sound of your own, <strong>Edit</strong> and <strong>Share</strong> sit beside Remove. Tap <strong>+</strong> and it shows the sounds you can add instead, with Record and Import. Place one and the shelf switches to it; tap <strong>×</strong> to go back.</p>
-  <h2>The top of the mixer</h2>
+  <h3>The top of the mixer</h3>
   <p>The top bar, the volume, Flat and Gravity, the circle, <strong>✦ Visualizers</strong> and the row under it (Show, Current sounds and +) stay at the top while the rest scrolls under them. The bar under the circle sizes it: slide it up to make the circle smaller or close it, down to make it bigger, or tap it to close it and open it again. Below, the shelf, the Sleep timer, Shooting stars and the Kicker (<span class="pro">Pro</span>) fold to one line each that says what it's set to. In Free, Shooting stars and the Kicker wear a gold dot: tap either to see what Pro adds. Tap a line to open it; the one that was open folds away.</p>
-  <h2>Random</h2>
+  <h3>Random</h3>
   <p>Tap <strong>Random</strong>, in Flat or Gravity, to shuffle your mix your way. Choose what changes (sounds, positions, volumes; in Gravity the movement too; with <span class="pro">Pro</span> shooting stars and the Kicker), how many sounds and which folders new ones come from, whether the sound you chose stays as it is, and how much changes, from a sound or two to a whole new mix. Then tap <strong>Shuffle</strong>. Tap Random again to <strong>Undo</strong> or <strong>Shuffle again</strong>. Your choices are kept for next time.</p>
-  <h2>Change a sound</h2>
+  <p>To start, Random fills your mix to 4 sounds. With <span class="pro">Pro</span>, Shooting stars is ticked too, with one star: a Shuffle puts it in place of the mix's own (Undo brings them back).</p>
+  <h3>Change a sound</h3>
   <ul>
     <li><strong>Tap a placed sound</strong>, on the circle or in the names, for its volume, Mute and Remove. For a sound of your own, <strong>Edit</strong> opens About this sound (its name, when and where) and <strong>Share</strong> sends it (see <a href="#share">Sharing</a>). Removed one by mistake? Tap <strong>Undo</strong> in the bar at the foot.</li>
     <li><strong>Drag it</strong> to another position, or onto Remove.</li>
     <li><strong>Hold a sound in the list</strong> for its options: rename, color, folders and more (see <a href="#sounds">Sounds</a>).</li>
   </ul>
-  <h2>Headphones or speakers</h2>
+  <h3>Headphones or speakers</h3>
   <p>In the top bar, beside ☰, the switch says <strong>3D</strong> for headphones or <strong>Speaker</strong>: tap it to change. With headphones, each sound seems to come from its own position around you. On the speaker, everything plays in front of you, and Above and Below need headphones to be heard as height.</p>
   <p><span class="tag">iPhone</span> With headphones on iPhone, Effugium uses Apple's spatial audio, and AirPods that support it can keep your sounds in place as you turn your head (see <a href="#menu">Head tracking</a>).</p>
   <p>Play fades in gently: about 2 seconds in the app, and about 10 from the lock screen, headphones or a car. After an hour or more paused, only Play in the app starts the mix again.</p>
+  <p>If your headphones, a speaker or your car disconnects, the mix pauses at once, with no sound from the phone's own speaker.</p>
   <p>Effugium always opens in Flat. To set sounds moving, switch to <a href="#gravity">Gravity</a>.</p>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#start"><span>Back</span>Start</a><a class="next" href="#gravity"><span>Next</span>Gravity</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-gravity" data-view="gravity" aria-label="Gravity"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">The basics</p><h1>Gravity</h1></header>
+  <p class="more-journal">More in the Journal: <a href="/journal/spatial-audio-sleep-sounds/">Spatial audio sleep sounds with AirPods and Android</a></p>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#start"><span>Back</span>Start</a><a class="next" href="#gravity"><span>Next</span>Gravity</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-gravity" data-view="gravity" aria-label="Gravity"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">The basics</p><h2>Gravity</h2></header>
 <p class="lede">Gravity turns your mix into a sphere around you. Each sound becomes a planet on its own ring, and can circle you.</p>
-<aside class="quick-answer"><h2>In short</h2><p>Build your mix in Flat, then tap Gravity at the top. Tap a planet to choose it, then Orbit to send it round you.</p></aside>
+<aside class="quick-answer"><h3>In short</h3><p>Build your mix in Flat, then tap Gravity at the top. Tap a planet to choose it, then Orbit to send it round you.</p></aside>
 <div class="guide-body">
-  <h2>Switch to Gravity</h2>
+  <h3>Switch to Gravity</h3>
   <ol>
     <li>Place your sounds in <a href="#flat">Flat</a>.</li>
     <li>Tap <strong>Gravity</strong> at the top. Tap <strong>Flat</strong> to go back.</li>
   </ol>
-  <h2>Add a sound in Gravity</h2>
+  <h3>Add a sound in Gravity</h3>
   <ol>
     <li>Tap <strong>+</strong> under the picture.</li>
     <li>Tap an empty position on the little map. Its ring and spot light up in the picture.</li>
     <li>Pick a sound, by folder. It floats up into its position.</li>
     <li>Drag it along its ring, or switch on <strong>Orbit</strong> and pick a speed. Then tap <strong>Add to mix</strong>. <strong>Back</strong> lets you pick another sound.</li>
   </ol>
-  <h2>What you see</h2>
-  <p>You're in the middle. Each sound is a planet on its own ring around you. Faint rings drawn in towards you show the pull; you can change them, or turn them off, under <a href="#menu">Rings around you</a>.</p>
+  <h3>What you see</h3>
+  <p>You're in the middle. Each sound is a planet on its own ring around you. Faint rings drawn in towards you show the pull; you can change them, or turn them off, in ☰ › Skins › <a href="#skins">Rings around you</a>.</p>
   <p>Tap a planet to choose it. Its name, and where it is or how it orbits, show in one line under the picture.</p>
-  <h2>What lives in Gravity</h2>
+  <h3>What lives in Gravity</h3>
   <ul>
     <li><a href="#orbits">Orbits</a>: sounds circling you, each at its own speed and tilt.</li>
     <li><a href="#stars">Shooting stars</a>: sounds that pass by now and then.</li>
     <li><a href="#kicker">The Kicker</a>: a sound or a vibration on a timer.</li>
   </ul>
   <p>With <span class="pro">Pro</span>, shooting stars and the Kicker play whenever the mix is playing, in Flat as well as Gravity. Open either's line for a short explanation.</p>
-  <h2>Free and Pro</h2>
+  <h3>Free and Pro</h3>
   <p>In Free, two sounds orbit at a time, at ear level. With <span class="pro">Pro</span>, every sound can orbit, on rings tilted over and under you.</p>
   <p>Height needs headphones. On speakers, sounds still sweep left and right.</p>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#flat"><span>Back</span>Flat</a><a class="next" href="#orbits"><span>Next</span>Orbits and turning</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-orbits" data-view="orbits" aria-label="Orbits and turning"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">The basics</p><h1>Orbits and turning</h1></header>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#flat"><span>Back</span>Flat</a><a class="next" href="#orbits"><span>Next</span>Orbits and turning</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-orbits" data-view="orbits" aria-label="Orbits and turning"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">The basics</p><h2>Orbits and turning</h2></header>
 <p class="lede">In Gravity, each sound can circle you on its own ring: forwards or backwards, slow or lively, flat or tilted over your head.</p>
-<aside class="quick-answer"><h2>In short</h2><p>In Gravity, tap a planet, then Orbit. Reverse turns it the other way, and Speed sets how fast.</p></aside>
+<aside class="quick-answer"><h3>In short</h3><p>In Gravity, tap a planet, then Orbit. Reverse turns it the other way, and Speed sets how fast.</p></aside>
 <div class="guide-body">
-  <h2>Set a sound orbiting</h2>
+  <h3>Set a sound orbiting</h3>
   <ol>
     <li>In <a href="#gravity">Gravity</a>, tap a planet to choose it.</li>
     <li>Tap <strong>Orbit</strong> to send it round you.</li>
     <li><strong>Reverse</strong> turns it the other way: forwards or backwards.</li>
     <li><strong>Speed</strong>: Slow, Calm or Lively.</li>
   </ol>
-  <h2>Tilt its ring <span class="pro">Pro</span></h2>
+  <h3>Tilt its ring <span class="pro">Pro</span></h3>
   <p>The <strong>Ring</strong> slider tilts a ring from <strong>Flat</strong>, at ear level, to <strong>Upright</strong>, passing over your head and under you.</p>
-  <h2>Move a sound on its ring</h2>
+  <h3>Move a sound on its ring</h3>
   <p>Drag a planet up or down its ring to move it.</p>
-  <h2>Turn the view</h2>
+  <h3>Turn the view</h3>
   <p>Drag sideways on the sky to turn the view round.</p>
-  <h2>Random and Reset</h2>
+  <h3>Random and Reset</h3>
   <ul>
     <li><strong>Random</strong> shuffles your mix your way; in Gravity it can also set sounds orbiting at random tilts, directions and speeds (see <a href="#flat">Random</a>).</li>
     <li><strong>Reset</strong> puts every sound back in its own position and ring. It asks first.</li>
   </ul>
   <p>In Free, two sounds orbit at a time, at ear level. <span class="pro">Pro</span> lets every sound orbit, at any tilt.</p>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#gravity"><span>Back</span>Gravity</a><a class="next" href="#global"><span>Next</span>The Global sound</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-global" data-view="global" aria-label="The Global sound"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">The basics</p><h1>The Global sound</h1></header>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#gravity"><span>Back</span>Gravity</a><a class="next" href="#global"><span>Next</span>The Global sound</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-global" data-view="global" aria-label="The Global sound"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">The basics</p><h2>The Global sound</h2></header>
 <p class="lede">Besides a sound in each position, a mix can have one <strong>Global sound</strong>: a sound recorded all around, which plays all around you instead of from one spot. <span class="pro">Pro</span></p>
-<aside class="quick-answer"><h2>In short</h2><p>Tap the handle on the ring around the positions (in Gravity, the sky), choose a sound recorded all around, and press Play.</p></aside>
+<aside class="quick-answer"><h3>In short</h3><p>Tap the handle on the ring around the positions (in Gravity, the sky), choose a sound recorded all around, and press Play.</p></aside>
 <div class="guide-body">
-  <h2>Put one in</h2>
+  <h3>Put one in</h3>
   <ol>
     <li>In Flat, a ring goes around the positions, with a <strong>+</strong> handle on it. In Gravity, the ring is the sky over everything.</li>
     <li>Tap the handle. Its card opens in the shelf.</li>
     <li>Choose a sound under <strong>Recorded all around</strong>, or one of your own stereo sounds under <strong>Stereo, spread wide</strong>.</li>
   </ol>
   <p>The ring takes the sound's color, and the Global sound is first in <strong>Current sounds</strong>.</p>
-  <h2>Its card</h2>
+  <h3>Its card</h3>
   <ul>
     <li><strong>Volume</strong> and <strong>Mute</strong>, as for any sound.</li>
     <li><strong>Turn</strong> turns the whole recording around you. The handle moves round the ring to show which way it faces, and <strong>As recorded</strong> puts it back.</li>
     <li><strong>Change</strong> picks another, and <strong>Remove</strong> takes it out (with Undo).</li>
     <li>For one of your own, <strong>Edit</strong> and <strong>Share</strong>.</li>
   </ul>
-  <h2>Sounds recorded all around</h2>
-  <p>Five come with the app, each recorded with microphones facing every way: rain in a forest at night, a beach before dawn, a stream with birds overhead, and two we recorded ourselves with Effugium's field recorder: snow in the mountains and a potbelly stove. You can bring your own four-channel AmbiX files, up to five minutes (three in Free), or <span class="tag">iPhone</span> record one (see <a href="#recorder">Field recorder</a>).</p>
-  <h2>Headphones</h2>
+  <h3>Sounds recorded all around</h3>
+  <p>Five come with the app, each recorded with microphones facing every way: rain in a forest at night, a beach before dawn, a stream with birds overhead, and two we recorded ourselves with Effugium's field recorder: snow in the mountains and a potbelly stove. You can bring your own four-channel AmbiX files, up to five minutes (three in Free), bring in four files from a recorder, one for each channel, as one sound (<span class="pro">Pro</span>, see <a href="#sounds">Sounds</a>), or <span class="tag">iPhone</span> record one (see <a href="#recorder">Field recorder</a>).</p>
+  <h3>Headphones</h3>
   <p>It plays all around you on headphones. <span class="tag">iPhone</span> With AirPods that support head tracking, it stays where it is as you turn your head. On the speaker, it spreads left and right.</p>
   <p>In Free, a Global sound plays from one spot, the way it's turned; <span class="pro">Pro</span> plays it all around you.</p>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#orbits"><span>Back</span>Orbits and turning</a><a class="next" href="#sounds"><span>Next</span>Sounds</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-sounds" data-view="sounds" aria-label="Sounds"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Your sounds</p><h1>Sounds</h1></header>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#orbits"><span>Back</span>Orbits and turning</a><a class="next" href="#sounds"><span>Next</span>Sounds</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-sounds" data-view="sounds" aria-label="Sounds"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Your sounds</p><h2>Sounds</h2></header>
 <p class="lede">Effugium is made for your own sounds: import a recording, or make one with the field recorder. A set of sounds comes with it to get you started, sorted into folders.</p>
-<aside class="quick-answer"><h2>In short</h2><p>Tap + under the circle for the sounds, in folders. Tap Import to bring in your own from Files, Record to make one, or ⋯ › Manage to look after them.</p></aside>
+<aside class="quick-answer"><h3>In short</h3><p>Tap + under the circle for the sounds, in folders. Tap Import to bring in your own from your phone's files, Record to make one, or ⋯ › Manage to look after them.</p></aside>
 <div class="guide-body">
-  <h2>The sounds to get you started</h2>
+  <h3>The sounds to get you started</h3>
   <div class="table-wrap"><table>
     <thead><tr><th scope="col">Folder</th><th scope="col">Sounds</th></tr></thead>
     <tbody>
@@ -625,7 +810,7 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
     </tbody>
   </table></div>
   <p>They're all in Free. The main idea, though, is your own sounds, below.</p>
-  <h2>Bring your own</h2>
+  <h3>Bring your own</h3>
   <ol>
     <li>Tap <strong>+</strong> under the circle, then <strong>Import</strong>. Or tap <strong>Import sounds</strong> in Your sounds.</li>
     <li>Pick one or more recordings from your phone's files.</li>
@@ -635,150 +820,198 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
   <p>Keep as many of your own sounds as you like: up to 3 minutes each in Free, up to 10 minutes each with <span class="pro">Pro</span>. Each file can be up to 250 MB, and each sound needs to be at least a second long.</p>
   <p>A longer sound can still come in: Effugium asks <strong>Keep the first … minutes?</strong> and keeps its first 3 minutes in Free; with <span class="pro">Pro</span>, its first 10, or 5 for a sound recorded all around. It fades out at the end. ⓘ <strong>Why up to 10 minutes?</strong> says why. Your original isn't changed.</p>
   <p>WAV, M4A, MP3, FLAC and other audio files work. Videos can't be picked, and songs from music apps or streaming services can't be brought in.</p>
-  <h2>Look after your sounds</h2>
-  <p>Open <strong>Your sounds</strong> from the ☰ menu, or tap <strong>+</strong> under the circle, then <strong>⋯</strong> and <strong>Manage</strong>. It shows how much room your sounds take on your phone, and when and where each was recorded if you noted it. Tap <strong>Play</strong> beside a sound to hear it there, with your mix turned down under it; tap it again to stop. Each sound of your own has <strong>Edit</strong> (its name, when and where), <strong>Trim</strong> and <strong>Share</strong> on its row. <strong>Make all seamless</strong> <span class="pro">Pro</span> asks first, and once they're done, <strong>Undo</strong> puts them back as they were for 10 seconds. Tap a sound's name, or hold one still in the mixer, for its options:</p>
+  <h3>Four files, one sound <span class="pro">Pro</span></h3>
+  <p>Some recorders save a recording made all around as four files, one for each channel. Import all four together, and Effugium asks <strong>Make these one all-around sound?</strong></p>
   <ul>
-    <li><strong>Make it seamless</strong> <span class="pro">Pro</span> (Undo follows), or <strong>Fine-tune in Loop Studio</strong> <span class="pro">Pro</span> (<strong>Choose a loop in Loop Studio</strong> if it has none yet)</li>
+    <li>It shows which file it thinks is which channel: All around, Front and back, Left and right, Above and below. If it couldn't tell from their names, it says so: tap one to change which file it is.</li>
+    <li><strong>Make one sound</strong> brings them in as one sound recorded all around, ready for the <a href="#global">Global sound</a>. <strong>Keep them as four sounds</strong> brings them in one by one.</li>
+  </ul>
+  <p>Your files aren't changed.</p>
+  <h3>Look after your sounds</h3>
+  <p>Open <strong>Your sounds</strong> from the ☰ menu, or tap <strong>+</strong> under the circle, then <strong>⋯</strong> and <strong>Manage</strong>. It shows how much room your sounds take on your phone, and when and where each was recorded if you noted it. Tap <strong>Play</strong> beside a sound to hear it there, with your mix turned down under it; tap it again to stop.</p>
+  <p>Each sound of your own has these on its row:</p>
+  <ul>
+    <li><strong>Edit</strong> (the pencil): About this sound, with its name, when and where. If parts of it were too loud when it was recorded, it says so, with a way to <a href="#edit">Clean up</a>.</li>
+    <li><strong>Trim</strong> (the scissors), <strong>Clean up</strong> (the broom) and <strong>Cut and lower</strong> <span class="pro">Pro</span>, or <strong>Channels</strong> <span class="pro">Pro</span> for a sound recorded all around: see <a href="#edit">Trim, cut and clean up</a>.</li>
+    <li><strong>Share</strong>: send it to someone (see <a href="#share">Sharing</a>).</li>
+  </ul>
+  <p><strong>Make all seamless</strong> <span class="pro">Pro</span> asks first, and once they're done, <strong>Undo</strong> puts them back as they were for 10 seconds. Tap a sound's name, or hold one still in the mixer, for its options:</p>
+  <ul>
+    <li><strong>Make it seamless</strong> <span class="pro">Pro</span>, which opens Loop Studio on its smoothest join, or <strong>Fine-tune in Loop Studio</strong> <span class="pro">Pro</span> once it has a loop</li>
     <li><strong>Folders</strong>: which folders it's in</li>
     <li><strong>Name, when and where</strong> (your own sounds): a name up to 80 characters, and if you like, when it was recorded and where: <strong>Use where I am</strong>, or <strong>Pick on the map</strong> (search for a town, or drag the map under the pin). They stay on your phone.</li>
     <li><strong>Color</strong> (your own sounds)</li>
     <li><strong>Remove from library</strong> (your own sounds): it's taken out of your library and every soundscape, with any loop you made for it. The file you imported from stays where it was.</li>
   </ul>
-  <h2>Trim a sound</h2>
+  <h3>Keep copies safe</h3>
+  <p>Turn on <strong>Copies to Files</strong> (on Android, <strong>Copies to a folder</strong>) and every sound you record, import or are sent is also copied to a folder you choose, so you'll always have it, whatever happens to the app. <span class="tag">iPhone</span> iCloud Drive keeps them even if your iPhone is lost or replaced; On My iPhone doesn't. Your sounds shows whether copies go, and where: tap <strong>Change</strong> to turn it on or off or pick the folder. After sounds come in, a card says where they're kept, with the choice right there and <strong>Don't show this again</strong>.</p>
+  <p>Sounds kept before it was on aren't copied. <strong>Export all my sounds</strong>, in Your sounds, saves every one to a folder you pick, with a list of their names. To move everything to a new phone, your mixes and settings too, make a <a href="#menu">Backup</a>.</p>
+  <p>To record a sound of your own, see the <a href="#recorder">Field recorder</a>.</p>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#global"><span>Back</span>The Global sound</a><a class="next" href="#edit"><span>Next</span>Trim, cut and clean up</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-edit" data-view="edit" aria-label="Trim, cut and clean up"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Your sounds</p><h2>Trim, cut and clean up</h2></header>
+<p class="lede">Your own sounds can be changed after they're kept: trim the ends, cut a part out or turn it down, and clean up a rumble, a hum or rough peaks. Each one is on the sound's row in <strong>Your sounds</strong>.</p>
+<aside class="quick-answer"><h3>In short</h3><p>Open Your sounds from the ☰ menu. On a sound's row, tap Trim, Clean up, or Cut and lower (Channels for a sound recorded all around). Nothing changes until you tap Save.</p></aside>
+<div class="guide-body">
+  <h3>Trim a sound</h3>
   <p>Cut a sound of your own down to the part you want to keep: the minute before you set the phone down, a door closing, the rain before it settles in. Trim is in Free.</p>
   <ol>
     <li>In <strong>Your sounds</strong>, tap <strong>Trim</strong> (the scissors) on its row.</li>
     <li>Drag the peach handles to the part to keep. Trim says how much stays, such as <em>Keeps 6:35 of 7:35</em>, and how much room it will take.</li>
     <li>To fine-tune, choose <strong>Start</strong> or <strong>End</strong> in the close-up, zoomed to two seconds, and nudge it.</li>
-    <li>Tap <strong>Play</strong> to hear the part kept.</li>
+    <li>Tap <strong>Play</strong> to hear the part kept. Once it's stopped, drag the white line to choose where Play starts.</li>
     <li>Tap <strong>Save</strong>. Only the part between the handles is kept. <strong>Undo</strong> puts it back as before, for a few seconds after.</li>
   </ol>
   <p>Nothing changes until you tap Save. An imported sound is saved as a WAV of the part kept, so it can take more room than it did; Trim says how much. If a sound's seamless loop is in the part you cut, Trim says so: once trimmed, it plays whole, on repeat, and you can make it seamless again (<span class="pro">Pro</span>). A sound can't be trimmed while it's being made seamless.</p>
-  <h2>Keep copies safe</h2>
-  <p>Turn on <strong>Copies to Files</strong> (on Android, <strong>Copies to a folder</strong>) and every sound you record, import or are sent is also copied to a folder you choose, so you'll always have it, whatever happens to the app. <span class="tag">iPhone</span> iCloud Drive keeps them even if your iPhone is lost or replaced; On My iPhone doesn't. Your sounds shows whether copies go, and where: tap <strong>Change</strong> to turn it on or off or pick the folder. After sounds come in, a card says where they're kept, with the choice right there and <strong>Don't show this again</strong>.</p>
-  <p>Sounds kept before it was on aren't copied. <strong>Export all my sounds</strong>, in Your sounds, saves every one to a folder you pick, with a list of their names, to carry to a new phone.</p>
-  <p>To record a sound of your own, see the <a href="#recorder">Field recorder</a>.</p>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#global"><span>Back</span>The Global sound</a><a class="next" href="#folders"><span>Next</span>Folders</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-folders" data-view="folders" aria-label="Folders"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Your sounds</p><h1>Folders</h1></header>
+  <h3>Cut a part out, or turn it down <span class="pro">Pro</span></h3>
+  <p>Take a cough, a car going by or a door out of the middle of a sound, or make a loud part quieter. The two sides join smoothly.</p>
+  <ol>
+    <li>In <strong>Your sounds</strong>, tap <strong>Cut and lower</strong> on its row.</li>
+    <li>Drag across your sound to mark a part. Tap <strong>Play</strong> to listen as you go.</li>
+    <li>Tap <strong>Lower</strong> to turn the marked part down, or <strong>Cut</strong> to take it out. <strong>Unmark</strong> clears the mark, and <strong>Undo</strong> takes your last change back.</li>
+    <li>Tap <strong>Save</strong>. For a few seconds after, <strong>Undo</strong> in Your sounds puts it back.</li>
+  </ol>
+  <p>If you cut a part out of a sound's loop, the loop goes: choose one again in <a href="#loops">Loop Studio</a> after.</p>
+  <h3>Channels, for a sound recorded all around <span class="pro">Pro</span></h3>
+  <p>A sound recorded all around opens in <strong>Channels</strong> instead, with its four channels one above the other: <strong>All around</strong>, <strong>Front and back</strong>, <strong>Left and right</strong> and <strong>Above and below</strong>.</p>
+  <ul>
+    <li>Each channel has its own volume (all the way down removes it) and <strong>Solo</strong>, to hear it alone.</li>
+    <li>Mark a part across all four, then <strong>Lower</strong> or <strong>Cut</strong> it, as above.</li>
+    <li><strong>Listen from</strong> a side to hear only what comes from there, to find where a sound is. <strong>Quieter from a side</strong> turns down what comes from one side, all through or in the part you marked.</li>
+    <li><strong>Play it flat</strong> keeps only left and right. Saved like that, it's no longer all around you: it plays from one spot in the mixer, like your other sounds.</li>
+  </ul>
+  <p>Changing one channel moves the whole space, so listen as you go, with headphones: on the phone's own speakers you hear left and right only.</p>
+  <h3>Clean up</h3>
+  <p>In <strong>Your sounds</strong>, tap <strong>Clean up</strong> (the broom) on a sound's row. Tap <strong>Play</strong>, then switch between <strong>Before</strong> and <strong>After</strong> while it plays to hear the difference. Its own <strong>Volume</strong> turns both up, for Before and After only: your mix stays as it is.</p>
+  <ul>
+    <li><strong>Rough peaks</strong>, for a sound with places that were too loud when it was recorded: <strong>On</strong> smooths them.</li>
+    <li><strong>Hum</strong>, for a sound with an electrical hum, from power lines, lights or a plugged-in mic: <strong>On</strong> takes the hum out, and the rest stays as it is.</li>
+    <li><strong>Low rumble</strong>: the same slider as in the <a href="#recorder">Field recorder</a>, from Off to Strongest.</li>
+    <li><strong>Steady background noise</strong> <span class="pro">Pro</span>: for a steady low sound, like traffic or an air vent. <strong>Light</strong>, <strong>Medium</strong> or <strong>Strong</strong> turns it down; birds and higher sounds stay as they are. In Free you can try it and hear it; saving with it on is part of Pro.</li>
+  </ul>
+  <p>Rough peaks and Hum show only for a sound that has them. Each change takes a moment to get ready before you hear it. <strong>Save</strong> changes the sound itself, and <strong>Undo</strong> is there for a few seconds after.</p>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#sounds"><span>Back</span>Sounds</a><a class="next" href="#folders"><span>Next</span>Folders</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-folders" data-view="folders" aria-label="Folders"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Your sounds</p><h2>Folders</h2></header>
 <p class="lede">Tap + under the circle and your sounds are listed in folders. Tap a folder to show its sounds, and tap it again to tuck them away.</p>
-<aside class="quick-answer"><h2>In short</h2><p>Tap + under the circle, then ⋯ and Folders, to sort your sounds. A sound can be in as many folders as you like.</p></aside>
+<aside class="quick-answer"><h3>In short</h3><p>Tap + under the circle, then ⋯ and Folders, to sort your sounds. A sound can be in as many folders as you like.</p></aside>
 <div class="guide-body">
-  <h2>The ready-made folders</h2>
+  <h3>The ready-made folders</h3>
   <p>Water, Weather, Nature, Fire, Home, Civilization, Technology, Noise and Kickers, plus Binaural for the binaural beats. The built-in sounds start filed in them (see <a href="#sounds">Sounds</a>). You can change them like your own.</p>
-  <h2>Make your own folders</h2>
+  <h3>Make your own folders</h3>
   <ol>
     <li>Tap <strong>+</strong> under the circle, then <strong>⋯</strong>, then <strong>Folders</strong>. Each folder stays closed until you tap it; inside are its sounds, and Rename, Color and Delete.</li>
     <li>Tap <strong>+ New</strong> and name it.</li>
     <li>Tap a sound to choose its folders. <strong>×</strong> takes it out of one.</li>
   </ol>
   <p>You can rename folders and change their colors too.</p>
-  <h2>Delete a folder</h2>
+  <h3>Delete a folder</h3>
   <p>Its sounds stay in your library, and in any other folders they're in. Effugium asks first.</p>
-  <h2>New recordings</h2>
+  <h3>New recordings</h3>
   <p>When you save a recording, Effugium asks which folders it goes in: pick one or more (see <a href="#recorder">Field recorder</a>).</p>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#sounds"><span>Back</span>Sounds</a><a class="next" href="#recorder"><span>Next</span>Field recorder</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-recorder" data-view="recorder" aria-label="Field recorder"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Your sounds</p><h1>Field recorder</h1></header>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#edit"><span>Back</span>Trim, cut and clean up</a><a class="next" href="#recorder"><span>Next</span>Field recorder</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-recorder" data-view="recorder" aria-label="Field recorder"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Your sounds</p><h2>Field recorder</h2></header>
 <p class="lede">Record a sound right in the app: the rain on your porch, a creek on a walk, the fan you're used to. Then trim it, make it loop and place it in your mix.</p>
-<aside class="quick-answer"><h2>In short</h2><p>Tap + under the circle, then Record, or ☰ > Field recorder. Tap the record button to start, then Stop and review.</p></aside>
+<aside class="quick-answer"><h3>In short</h3><p>Tap + under the circle, then Record, or ☰ › Field recorder. Tap the record button to start, then Stop and review.</p></aside>
 <div class="guide-body">
-  <h2>Before you record</h2>
+  <h3>Before you record</h3>
   <ul>
     <li>Nothing is recorded until you tap the record button.</li>
     <li>Hold the phone still, pointed at the sound, or set it down near it.</li>
-    <li><strong>Microphone</strong> chooses what records. <strong>Automatic</strong> lets the phone choose. Or pick one of the phone's own mics by where it is (on iPhone: bottom, back or front), a mic you've plugged in (a USB-C mic, or a wireless mic's receiver), or a Bluetooth mic, which records at phone-call quality (on iPhone, tap <strong>Look for Bluetooth mics</strong> first). The list shows only what your phone offers, with the level live at the top. Your choice is remembered, and the line under the clock names it.</li>
+    <li><strong>Microphone</strong> chooses what records. <strong>Automatic</strong> lets the phone choose. Or pick one of the phone's own mics by where it is (on iPhone: bottom, back or front), a mic you've plugged in (a USB-C mic, or a wireless mic's receiver), or a Bluetooth mic, which records at phone-call quality (on iPhone, tap <strong>Look for Bluetooth mics</strong> first). The list shows only what your phone offers, with the level live at the top. Your choice is remembered, and the line under the clock names it. <span class="tag">iPhone</span> On iOS 26 or later, AirPods that can record at high quality do so when you choose them in the list, which says when yours can.</li>
     <li>A wireless mic's receiver with two mics records both, then makes them one after you stop: both together, or just the one that's on.</li>
     <li><span class="tag">iPhone</span> <span class="pro">Pro</span> <strong>All around</strong>, on iPhones that can, records with all the phone's mics at once, in four channels. It's saved as a sound recorded all around, ready for the <a href="#global">Global sound</a>.</li>
     <li><strong>Low rumble</strong> is a slider from <strong>Off</strong> to <strong>Strongest</strong>. It starts at <strong>Light</strong>, which takes out the deepest rumble of wind and of the phone moving in your hand, below 80 hertz. Slide it to the right to take out more, up to all the sound below 300 hertz, like the far-off rumble of traffic or machines. From <strong>Strong</strong> (below 150 hertz) on, it also thins deep sounds like surf and voices. You can change it after you stop, to hear the difference.</li>
   </ul>
-  <h2>While you record</h2>
+  <h3>While you record</h3>
   <ul>
     <li>The meter and the dotted peak line show how loud it gets. It tells you if it's <em>a good level</em>, <em>very quiet</em> (move closer if you can) or <em>too loud</em> (move back a little).</li>
     <li>If wind or handling is reaching the mic, the line under the meter says so. Shield the phone from the wind, or hold it more still.</li>
     <li>Tap <strong>Mark</strong> at any moment you might want to cut at later.</li>
     <li><strong>Pause</strong> stops recording until you carry on.</li>
     <li>It keeps recording with the screen locked: up to three minutes at a time in Free, up to ten minutes with <span class="pro">Pro</span>.</li>
-    <li><strong>Timer</strong> <span class="pro">Pro</span>, beside the record button, stops recording by itself after 1, 2, 5 or 10 minutes, so you can leave the phone somewhere. When it stops, a chime and a vibration tell you; the chime isn't in the recording.</li>
+    <li><strong>Timer</strong> <span class="pro">Pro</span>, beside the record button, starts and stops recording by itself, so you can leave the phone somewhere. <strong>Start after</strong> counts down first, 10 or 30 seconds or 1 or 2 minutes, so you can walk away: the countdown isn't kept in the recording. <strong>Stop after</strong> stops it after 1, 2, 5 or 10 minutes. When it stops, a chime (Temple bell, Singing bowl or Wind chimes) and a vibration tell you; the chime isn't in the recording.</li>
     <li><span class="tag">iPhone</span> <span class="pro">Pro</span> Recording <strong>All around</strong>, it asks at 5 minutes whether to keep going: longer ones take more room (about 23 MB a minute) and a lot of memory to play, which can close Effugium on older iPhones. Tap <strong>Stop here</strong>, or <strong>Keep recording</strong> to carry on. If you don't answer, it keeps recording, up to 10 minutes or your timer. With the timer at 10 minutes, a note says so before you start: in the timer's choices, and beside the timer where there's room.</li>
     <li>When a recording stops by itself, at the timer's time or the longest one can be (3 minutes in Free, 10 with <span class="pro">Pro</span>), the review says so, and a chime, a vibration and, on iPhone, a notification tell you. Turn each on or off under <strong>Timer</strong>, in Free too.</li>
     <li>Record at least a couple of seconds to keep it, and 4 seconds or more to make it loop.</li>
   </ul>
-  <h2>After you stop</h2>
+  <h3>After you stop</h3>
   <ul>
     <li>The whole recording stays on the tape. Tap <strong>Play</strong> to hear it.</li>
-    <li>Drag the two peach handles to leave out the start or the end. It zooms in so you can fine-tune. Once it's saved, <strong>Trim</strong> in Your sounds can cut it again (see <a href="#sounds">Sounds</a>).</li>
+    <li>Drag the two peach handles to leave out the start or the end. It zooms in so you can fine-tune. Once it's saved, <strong>Trim</strong> in Your sounds can cut it again (see <a href="#edit">Trim, cut and clean up</a>).</li>
     <li><strong>Fades</strong> softens the start and the end. Give it a <strong>Name</strong>.</li>
     <li><strong>When</strong> is noted as you tap the record button; change or clear it. <strong>Where</strong> is yours to add: <strong>Use where I am</strong> or <strong>Pick on the map</strong>. Turn on <strong>Add where I am to every recording</strong> to have it noted as each recording starts. Location is only used when you ask, and it stays on your phone.</li>
     <li><strong>Make it seamless</strong> <span class="pro">Pro</span>: the tape wraps into a ring, starting at the top like a clock, and the loop helper finds where the end can flow back into the start. Tap the middle of the ring to hear it going round. <em>Longest</em> repeats least often, <em>Smoothest</em> has the join that's hardest to hear. <strong>Hear the join</strong> plays the moment it starts again, <strong>Blend</strong> sets how gently it fades across, and <strong>Undo</strong> unwraps it.</li>
     <li><strong>Split at the marks</strong> saves each part between your marks as a sound of its own.</li>
+    <li>Clean it up before you keep it: <strong>Low rumble</strong>, <strong>Steady background noise</strong> (<span class="pro">Pro</span> to keep), and <strong>Hum</strong> for a recording with an electrical hum, as in <a href="#edit">Clean up</a>. When the recorder hears a steady low rumble or a hum, a line under Play says so, with <strong>Turn it down</strong> or <strong>Take it out</strong>. <strong>Before</strong> and <strong>After</strong> let you hear the difference.</li>
   </ul>
-  <h2>Keeping it</h2>
+  <h3>Keeping it</h3>
   <p>When you save, it asks which folders the recording goes in. Then <strong>Saved</strong> shows: type a new name right there, tap <strong>When and where</strong> to change them, or <strong>Share it</strong> to send it (see <a href="#share">Sharing</a>). <strong>Place it in the mix</strong> puts it in your mix, <strong>Record another</strong> starts again, and <strong>Done</strong>, at the top, goes back to your mix. Discarding asks first.</p>
-  <h2>Storage</h2>
+  <h3>Storage</h3>
   <p>It records in mono at 48 kHz, without losing detail. While you record, the take uses about 9 MB a minute until you save or discard it. <span class="tag">iPhone</span> <span class="pro">Pro</span> Recorded <strong>All around</strong>, it's four channels: the take uses about 35 MB a minute, and the saved sound about 23 MB a minute. The recorder shows what you're recording (WAV · 48 kHz · mono) and how much room it takes, while you record, after Stop and once it's saved. Your recordings stay on your phone, and nothing is uploaded. <strong>+</strong>, then <strong>⋯</strong> and <strong>Manage</strong>, shows how much room each one takes and lets you remove them.</p>
-  <p>Tap ⓘ in the recorder for <strong>How the recorder works</strong>.</p>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#folders"><span>Back</span>Folders</a><a class="next" href="#loops"><span>Next</span>Loop Studio</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-loops" data-view="loops" aria-label="Loop Studio"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Your sounds</p><h1>Loop Studio</h1></header>
+  <p>The recorder takes the look of the skin you're using (see <a href="#skins">Skins</a>). Tap ⓘ in the recorder for <strong>How the recorder works</strong>.</p>
+  <p class="more-journal">More in the Journal: <a href="/journal/record-your-own-sleep-sounds-iphone/">How to record your own sleep sounds on iPhone</a></p>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#folders"><span>Back</span>Folders</a><a class="next" href="#loops"><span>Next</span>Loop Studio</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-loops" data-view="loops" aria-label="Loop Studio"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Your sounds</p><h2>Loop Studio</h2></header>
 <p class="lede">Loop Studio is Effugium's loop helper. It helps a recording play on and on, more seamlessly where it starts again. <span class="pro">Pro</span></p>
-<aside class="quick-answer"><h2>In short</h2><p>Open ☰ > Loop Studio and pick a sound. Choose where it joins, hear Before and After, then tap Use this loop.</p></aside>
+<aside class="quick-answer"><h3>In short</h3><p>Open ☰ › Loop Studio and pick a sound. Choose where it joins, hear Before and After, then tap Use this loop.</p></aside>
 <div class="guide-body">
-  <h2>What it does</h2>
+  <h3>What it does</h3>
   <ul>
     <li>It trims any silence from the start and the end.</li>
     <li>It listens through the whole sound for two moments that sound almost the same, and joins the end back to the start there, blending one into the other.</li>
     <li>It checks what would happen if the recording simply repeated: a click, a gap of silence or a jump in loudness.</li>
     <li>It notices sudden sounds, like a bark or a car door, and tells you if one would repeat every time round.</li>
   </ul>
-  <h2>Open it</h2>
+  <h3>Open it</h3>
   <ul>
-    <li>☰ menu &gt; <strong>Loop Studio</strong>, then pick a sound.</li>
-    <li>Hold a sound in the list, then <strong>Fine-tune in Loop Studio</strong>.</li>
-    <li>After you import, with <span class="pro">Pro</span>, <strong>Make seamless</strong> opens Loop Studio on each new sound in turn; fine-tune it here any time.</li>
+    <li>☰ › <strong>Loop Studio</strong>, then pick a sound.</li>
+    <li>Hold a sound in the list, then <strong>Make it seamless</strong>, or <strong>Fine-tune in Loop Studio</strong> once it has a loop.</li>
+    <li>After you import, <strong>Make seamless</strong> opens Loop Studio on each new sound in turn.</li>
   </ul>
-  <h2>Where should it join?</h2>
+  <h3>Where should it join?</h3>
   <ul>
     <li><strong>Smoothest join</strong>: the hardest to hear where it starts again.</li>
     <li><strong>Longer</strong> and <strong>Longest</strong>: repeat less often. Shorter ones repeat more often.</li>
     <li><strong>Without the sudden sounds</strong>: leaves out a bark or a bang so it won't come round again.</li>
     <li><strong>The whole sound</strong>: everything, from start to end.</li>
   </ul>
-  <h2>Hear the difference</h2>
-  <p><strong>Play Before, then After</strong>: <em>Before</em> is the recording just repeating, <em>After</em> is your loop.</p>
-  <h2>Blend at the join</h2>
+  <h3>Hear the difference</h3>
+  <p><strong>Play Before, then After</strong>: <em>Before</em> is the recording just repeating, <em>After</em> is your loop. Tap the ring to hear your loop go round: it keeps looping while you listen. When it's paused, drag the line to any spot to play from there.</p>
+  <h3>Blend at the join</h3>
   <p>How long the end and the start overlap. Longer is softer; shorter keeps it crisp. Then pick how they blend:</p>
   <ul>
     <li><strong>Steady level</strong> keeps the loudness even through the join. Best for rain, wind, fans and other rushing sounds.</li>
     <li><strong>Exact match</strong> lines the sound up exactly at the join, so even a short blend is enough. Best for steady hums and tones.</li>
   </ul>
-  <h2>Endless</h2>
+  <h3>Endless</h3>
   <p>Plays random parts of the sound, each blending into the next, so it never repeats the same way. Good for short sounds.</p>
-  <h2>Finish</h2>
-  <p><strong>Use this loop · Next sound</strong> keeps it and moves on. You can skip a sound for now, or go <strong>Back to the automatic loop</strong>. Tap ⓘ for <strong>How the loop helper works</strong>.</p>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#recorder"><span>Back</span>Field recorder</a><a class="next" href="#share"><span>Next</span>Sharing</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-share" data-view="share" aria-label="Sharing"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Your sounds</p><h1>Sharing</h1></header>
+  <h3>Finish</h3>
+  <p><strong>Use this loop · Next sound</strong> keeps it and moves on. You can skip a sound for now, or go <strong>Back to the automatic loop</strong>. Tap ⓘ for <strong>How the loop helper works</strong>. Your original recording is never changed.</p>
+  <p class="more-journal">More in the Journal: <a href="/journal/seamless-audio-loop/">How to make a seamless audio loop from your own recording</a></p>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#recorder"><span>Back</span>Field recorder</a><a class="next" href="#share"><span>Next</span>Sharing</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-share" data-view="share" aria-label="Sharing"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Your sounds</p><h2>Sharing</h2></header>
 <p class="lede">Send a sound you made, or a whole soundscape, to someone else. It goes through your phone's own share sheet, like a photo: Messages, Mail, AirDrop and the rest. Nothing goes through us, and there's no account.</p>
-<aside class="quick-answer"><h2>In short</h2><p>Choose a sound of your own and tap Share on its shelf, or tap the send button beside a soundscape in ☰ > Soundscapes. A sound or soundscape sent to you opens in Effugium Aura.</p></aside>
+<aside class="quick-answer"><h3>In short</h3><p>Choose a sound of your own and tap Share on its shelf, or tap the send button beside a soundscape in ☰ › Soundscapes. A sound or soundscape sent to you opens in Effugium Aura.</p></aside>
 <div class="guide-body">
-  <h2>Share a sound</h2>
+  <h3>Share a sound</h3>
   <ol>
     <li>Choose a sound of your own: one you recorded or imported.</li>
     <li>Tap <strong>Share</strong> on its shelf. It's in <strong>Your sounds</strong> too, and right after you keep a recording, <strong>Share it</strong> does the same.</li>
     <li>Pick how to send it.</li>
   </ol>
   <p>It goes as an ordinary audio file anyone can play. A recording keeps its name, color and loop inside the file, so a seamless loop stays seamless when it's opened in Effugium. If it has when or where it was recorded, Effugium asks first whether to send them too; they never go unless you say so, and soundscapes never carry them. The sounds that come with the app aren't shared this way: everyone with Effugium has them already.</p>
-  <h2>Send a soundscape</h2>
+  <h3>Send a soundscape</h3>
   <ol>
-    <li>Open ☰ &gt; <strong>Soundscapes</strong>.</li>
+    <li>Open ☰ › <strong>Soundscapes</strong>.</li>
     <li>Tap the send button beside a soundscape, then pick how to send it.</li>
   </ol>
   <p>It goes as one <strong>.effugium</strong> file: the soundscape, and the sounds of your own it uses. The sounds that come with the app stay behind.</p>
-  <h2>Open what's sent to you</h2>
+  <h3>Open what's sent to you</h3>
   <ul>
     <li><strong>On iPhone and iPad</strong>: open the file from Messages, Mail, Files or AirDrop and choose <strong>Effugium Aura</strong> (in the share menu, if it isn't offered straight away).</li>
     <li><strong>On Android</strong>: open it with <strong>Effugium Aura</strong>, or share it to Effugium Aura.</li>
   </ul>
   <p>Effugium asks first, then adds it. A sound joins your sounds, with its loop. A soundscape brings its sounds and opens. In Free, a sound can be up to 3 minutes long (see <a href="#pro">Free and Pro</a>).</p>
   <p>Sharing is in Free, both sending and opening.</p>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#loops"><span>Back</span>Loop Studio</a><a class="next" href="#stars"><span>Next</span>Shooting stars</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-stars" data-view="stars" aria-label="Shooting stars"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Extras</p><h1>Shooting stars</h1></header>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#loops"><span>Back</span>Loop Studio</a><a class="next" href="#stars"><span>Next</span>Shooting stars</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-stars" data-view="stars" aria-label="Shooting stars"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Extras</p><h2>Shooting stars</h2></header>
 <p class="lede">A shooting star is a sound that passes by now and then in a straight line, like a far-off train in the night. It plays once, then waits for its next pass. <span class="pro">Pro</span></p>
-<aside class="quick-answer"><h2>In short</h2><p>Under the picture, open Shooting stars and tap Add, in Flat or Gravity. Pick a sound, which way it passes and how often.</p></aside>
+<aside class="quick-answer"><h3>In short</h3><p>Under the picture, open Shooting stars and tap Add, in Flat or Gravity. Pick a sound, which way it passes and how often.</p></aside>
 <div class="guide-body">
-  <h2>Add a shooting star</h2>
+  <h3>Add a shooting star</h3>
   <ol>
     <li>Under the picture, tap <strong>Shooting stars</strong>, in Flat or <a href="#gravity">Gravity</a>.</li>
     <li>Tap <strong>Add</strong>.</li>
@@ -791,11 +1024,11 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
   </ol>
   <p>The first pass comes a couple of seconds after you add it, while the mix is playing. You can have up to six. Tap one to change it, or <strong>Remove this shooting star</strong>.</p>
   <p>Up and down needs headphones.</p>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#share"><span>Back</span>Sharing</a><a class="next" href="#kicker"><span>Next</span>Kicker</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-kicker" data-view="kicker" aria-label="Kicker"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Extras</p><h1>Kicker</h1></header>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#share"><span>Back</span>Sharing</a><a class="next" href="#kicker"><span>Next</span>Kicker</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-kicker" data-view="kicker" aria-label="Kicker"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Extras</p><h2>Kicker</h2></header>
 <p class="lede">The Kicker is a cue on a timer, above everything else: a sound, a vibration, or both. Use it as a bell to come back to while you meditate, or as a cue for lucid dream practice. <span class="pro">Pro</span></p>
-<aside class="quick-answer"><h2>In short</h2><p>Under the picture, open Kicker and tap Add, in Flat or Gravity. Choose what it does and how often, then tap Add the Kicker.</p></aside>
+<aside class="quick-answer"><h3>In short</h3><p>Under the picture, open Kicker and tap Add, in Flat or Gravity. Choose what it does and how often, then tap Add the Kicker.</p></aside>
 <div class="guide-body">
-  <h2>Add the Kicker</h2>
+  <h3>Add the Kicker</h3>
   <ol>
     <li>Under the picture, tap <strong>Kicker</strong>, in Flat or <a href="#gravity">Gravity</a>.</li>
     <li>Tap <strong>Add</strong>.</li>
@@ -804,7 +1037,7 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
     <li>Tap <strong>Add the Kicker</strong>.</li>
   </ol>
   <p>The first one comes one interval after you add it. The timer waits while the mix is paused, and the Kicker shows when the next one is due.</p>
-  <h2>The sound</h2>
+  <h3>The sound</h3>
   <ul>
     <li>The sounds made for it come first: Singing bowl, Temple bell and Wind chimes. <strong>All sounds ›</strong> shows the rest.</li>
     <li><strong>Timing and volume</strong>, folded until you tap it, shows what's set, and holds:</li>
@@ -813,7 +1046,7 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
     <li><strong>Volume</strong>: its own level, above the mix. The phone's volume changes it, and it fades out with your mix when the sleep timer ends.</li>
     <li><strong>Lower the other sounds while it plays</strong>: the mix dips gently, then comes back as the sound fades.</li>
   </ul>
-  <h2>Vibrations</h2>
+  <h3>Vibrations</h3>
   <p>Pick <strong>Vibrate</strong> or <strong>Both</strong> and a <strong>Vibration</strong> row opens with these, folding away again when you tap it:</p>
   <ul>
     <li><strong>Vibrate on</strong>: Phone, Watch or Both. Watch shows when your iPhone has an Apple Watch paired. On Android, it vibrates your phone.</li>
@@ -821,7 +1054,7 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
     <li><strong>Vibrations each time</strong>: one, two or three, a few seconds apart.</li>
     <li><strong>Try it now</strong> (or <strong>Hear it now</strong>), above Add, plays or vibrates it once, as set.</li>
   </ul>
-  <h2>On your Apple Watch <span class="tag">iPhone</span></h2>
+  <h3>On your Apple Watch <span class="tag">iPhone</span></h3>
   <ul>
     <li>Your watch vibrates while your iPhone is locked. If the phone is in your hand, the phone shows the kick instead.</li>
     <li>Each vibration arrives as a quiet notification named Kick 1, Kick 2, Kick 3. Tap <strong>Allow notifications</strong> when asked.</li>
@@ -829,11 +1062,24 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
     <li>If your watch chimes as well, turn on its Silent Mode: press the side button, then tap the bell.</li>
     <li><strong>Send a test vibration in 10 s</strong>, then lock your phone, to check it.</li>
   </ul>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#stars"><span>Back</span>Shooting stars</a><a class="next" href="#visualize"><span>Next</span>Visualize</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-visualize" data-view="visualize" aria-label="Visualize"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Extras</p><h1>Visualize</h1></header>
+  <h3>Without a mix <span class="pro">Pro</span></h3>
+  <p>Set to <strong>Vibrate</strong>, the Kicker can run on its own, with no mix playing, for 30 minutes to 8 hours.</p>
+  <ol>
+    <li>Open the Kicker and set <strong>Kick with</strong> to <strong>Vibrate</strong>.</li>
+    <li>Under <strong>Without a mix</strong>, pick how long: 30 min, or 1, 2, 4 or 8 hours.</li>
+    <li>Tap <strong>Start</strong>.</li>
+  </ol>
+  <p>While it runs, it shows when the next one comes, which one of how many, and until when, with <strong>Stop</strong>. Playing a mix with a Kicker stops it.</p>
+  <ul>
+    <li><span class="tag">iPhone</span> With your iPhone locked, each vibration comes as a notification, on your Apple Watch if you wear it. Your iPhone plays its sound too, unless Silent Mode is on. If notifications for Effugium are off, it says so, with <strong>Open Settings</strong>. If you pick a long time with a short gap, it may say there are too many vibrations at once: pick a shorter time or a longer gap.</li>
+    <li><strong>On Android</strong>: it keeps going with the screen off, with <strong>Stop</strong> on its notification.</li>
+  </ul>
+  <p>Your Apple Watch can also vibrate on its own, from the watch (see <a href="#watch">Apple Watch</a>).</p>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#stars"><span>Back</span>Shooting stars</a><a class="next" href="#visualize"><span>Next</span>Visualize</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-visualize" data-view="visualize" aria-label="Visualize"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Extras</p><h2>Visualize</h2></header>
 <p class="lede">Visualize shows your mix full screen: visualizers that follow your sounds, and animated scenes to add your sounds to. Levels is free; the other visualizers and the scenes are part of <span class="pro">Pro</span>.</p>
-<aside class="quick-answer"><h2>In short</h2><p>Tap ✦ Visualizers, under the picture, read the short note, and pick a visualizer or a scene. Tap the screen for its controls, and ✕ to come back to the mixer.</p></aside>
+<aside class="quick-answer"><h3>In short</h3><p>Tap ✦ Visualizers, under the picture, read the short note, and pick a visualizer or a scene. Tap the screen for its controls, and ✕ to come back to the mixer.</p></aside>
 <div class="guide-body">
-  <h2>Open it</h2>
+  <h3>Open it</h3>
   <ol>
     <li>Tap <strong>Play</strong>, so there is something to watch.</li>
     <li>Tap <strong>✦ Visualizers</strong>, under the picture.</li>
@@ -841,83 +1087,137 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
     <li>Pick a visualizer or a scene from the list.</li>
   </ol>
   <p>Tap the screen for its controls: <strong>✕</strong> closes it, the name beside it changes to another one, <strong>Options</strong> opens its settings, and Play is at the bottom. They fade away again while you watch.</p>
-  <h2>Visualizers</h2>
+  <h3>Visualizers</h3>
   <p>Every visualizer follows your sounds: where each one is, how loud it is and its color. Orbits move it, shooting stars cross it, and the Kicker sends a soft wave through it.</p>
   <ul>
-    <li><strong>Deep orbit</strong>: your sounds orbit you in rings of light, under a sky of stars: Nebula, Dust lane or Deep field.</li>
+    <li><strong>Deep orbit</strong>: your sounds orbit you in rings of light, under a sky of stars. Its Options pick the sky: Nebula, Dust lane or Deep field.</li>
     <li><strong>Fractal flight</strong>: a slow flight through 3D shapes.</li>
+    <li><strong>Your system</strong>: your sounds as planets around the sun. It opens from outside; tap the sun, or <strong>Be the sun</strong>, to stand in the middle and look round at them.</li>
+    <li><strong>Through space</strong>: a flight through the stars; orbiting sounds pass as planets.</li>
     <li><strong>Levels</strong>: classic bars that follow the sound.</li>
     <li><strong>Aurora</strong>: curtains of light in your sounds' colors.</li>
     <li><strong>Scope</strong>: a glowing trace of the sound.</li>
     <li><strong>Murmuration</strong>: specks flocking round your sounds.</li>
     <li><strong>Kaleidoscope</strong>: mirrored patterns in your colors.</li>
-    <li><strong>Your system</strong>: your sounds as planets around the sun. It opens from outside; tap the sun, or <strong>Be the sun</strong>, to stand in the middle and look round at them.</li>
-    <li><strong>Through space</strong>: a flight through the stars; orbiting sounds pass as planets.</li>
+    <li><strong>Rainy window</strong>: rain on a window at night, over an old harbor town; your sounds are the lights outside.</li>
+    <li><strong>Lantern lake</strong>: your sounds as paper lanterns on a still lake at night.</li>
   </ul>
-  <h2>A scene</h2>
+  <h3>Scenes</h3>
   <ul>
     <li><strong>Campfire</strong>: a fire at night by a river, under the stars.</li>
+    <li><strong>Snowy village</strong>: a snowy mountain village at night, seen from high above.</li>
   </ul>
-  <h2>Options</h2>
+  <h3>Options</h3>
   <ul>
-    <li><strong>Colors</strong>: <em>From the mix</em> (your sounds' own colors), <em>Random</em>, <em>Drifting</em> into new ones, or <em>Every color</em> in turn.</li>
+    <li><strong>Colors</strong>, first in Options on every visualizer: <em>From the mix</em> (each sound in its own color), <em>Prismatic</em> (bright colors from all round the rainbow, in a random order; <strong>New colors</strong> picks again), <em>Drifting</em> (bright colors that change into new ones by themselves) or <em>All colors, shifting</em> (every color of the rainbow, shifting round by itself). Levels and Scope have <em>Classic</em> too, Campfire calls its own fire's colors <em>Natural</em>, and Snowy village its village's own warm lights.</li>
+    <li><strong>Color speed</strong>, for Drifting and All colors, shifting: <em>Gradual</em>, <em>Moderate</em> or <em>Brisk</em>. With Reduce Motion on, or Gentler or Slow motion, the colors change no faster than Gradual.</li>
     <li><strong>Brightness</strong>: how bright the picture is: <em>Dim</em>, <em>Medium</em> or <em>Full</em>. Each visualizer keeps its own; Fractal flight and Kaleidoscope start at Medium.</li>
     <li><strong>Motion</strong>: how fast it moves: <em>Fast</em>, <em>Quick</em>, <em>Gentle</em>, <em>Gentler</em> or <em>Slow</em>, or <em>Chaotic</em>, which changes speed by itself every few seconds.</li>
-    <li><strong>Fade to black</strong>: Never, 15 min, 30 min, 1 hour, or <strong>Your own time</strong>, up to 12 hours. The picture fades and stops drawing, to save battery. Your sounds keep playing; tap to bring it back.</li>
-    <li><strong>Detail</strong>: the sharpest picture that stays smooth, the sharpest, or a battery saver. Some visualizers ask a lot of your phone and may stutter on older models: lower Detail if one does, and if it still isn't smooth, tell us with <strong>Send feedback</strong> (it includes your phone's model).</li>
+    <li><strong>Fade to black</strong>: Never, 15 min, 30 min, 1 hour, or <strong>Your own time</strong>, from 5 minutes to 12 hours. The picture fades and stops drawing, to save battery. Your sounds keep playing; tap to bring it back.</li>
+    <li><strong>Detail</strong>: how sharp the picture is. Fractal flight has <em>Sharpest that stays smooth</em>, <em>Sharpest</em> or <em>Battery saver</em>. Your system, Through space, Rainy window, Lantern lake, Snowy village and Campfire have <em>Sharpest</em> (every pixel your screen has, where your phone keeps up), <em>Sharper</em>, <em>Standard</em> or <em>Lighter on the battery</em>. <span class="tag">iPhone</span> While your screen is mirrored to a TV, a picture whose Detail you haven't changed draws at its sharpest by itself. Some visualizers ask a lot of your phone and may stutter on older models: lower Detail if one does, and if it still isn't smooth, tell us with ☰ › Help and feedback › <strong>Send feedback</strong> (it includes your phone's model).</li>
+    <li><strong>On a TV</strong>: the TV button plays only the sound; how to mirror your screen to see Visualize on the TV (see <a href="#tv">On a TV</a>).</li>
     <li><strong>About light sensitivity</strong> shows the note again.</li>
   </ul>
-  <p>Some visualizers have a choice or two of their own, such as Shape or Look.</p>
-  <h2>Sideways and looking around</h2>
+  <p>Some visualizers have choices of their own, such as Fractal flight's Shape. The three newest have more:</p>
+  <ul>
+    <li><strong>Rainy window</strong>: Rain, In focus, Lights, Fog, Lightning (now and then, a soft flash in the far cloud), Clouds, Cloud darkness and Harbor (its waves: Smooth, Choppy or Rough).</li>
+    <li><strong>Lantern lake</strong>: Lanterns, Moon (New, Crescent, Half, Nearly full, Full or None), Moon size, Night (Darker, Standard or Brighter), Reflections, Mist and Mist thickness.</li>
+    <li><strong>Snowy village</strong>: Snow (Still, Falling or Blizzard), Drift, Moon, Stars and Christmas: string lights on the houses and a big tree in the square.</li>
+  </ul>
+  <h3>Sideways and looking around</h3>
   <ul>
     <li><strong>Turn your phone or iPad sideways</strong> and Visualize fills the screen. The mixer turns too: see <a href="#sideways">iPad and sideways</a>.</li>
     <li><strong>Look around</strong> <span class="tag">iPhone</span>: with AirPods Pro, or other headphones that follow your head, turn your head in Deep orbit, Fractal flight, Your system, Through space or Campfire to look around. Options lists them too.</li>
   </ul>
-  <h2>In the tours</h2>
-  <p>☰ &gt; <strong>Guided tour</strong> has a Visualize chapter that walks you through opening it, and the welcome tour (☰ &gt; <strong>Take the tour again</strong>) has a page about it.</p>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#kicker"><span>Back</span>Kicker</a><a class="next" href="#beats"><span>Next</span>Binaural beats</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-beats" data-view="beats" aria-label="Binaural beats"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Extras</p><h1>Binaural beats</h1></header>
-<p class="lede">A binaural beat is two plain tones, one in each ear, a few hertz apart. You hear the difference between them as a slow beat. Effugium plays them; it makes no claims about what they do.</p>
-<aside class="quick-answer"><h2>In short</h2><p>Open the Binaural folder and drop a beat on Left or Right: its pair fills the other side. Use headphones.</p></aside>
+  <h3>In each skin</h3>
+  <p>The visualizers and scenes look the same whichever skin you use; Visualize's buttons and Options take the skin's colors. With Red light, Retro green or Retro amber, turn on <strong>Skin over visualizers</strong> to see the pictures in the skin's colors too (see <a href="#skins">Skins</a>).</p>
+  <h3>In the tours</h3>
+  <p>☰ › Help and feedback › <strong>Guided tour</strong> has a Visualize chapter that walks you through opening it, and the welcome (☰ › Help and feedback › <strong>See the welcome again</strong>) names every visualizer among Pro's tools.</p>
+  <p class="more-journal">More in the Journal: <a href="/journal/music-visualizer-your-own-sounds/">Music visualizer for your own sounds: watch your soundscape</a></p>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#kicker"><span>Back</span>Kicker</a><a class="next" href="#tv"><span>Next</span>On a TV</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-tv" data-view="tv" aria-label="On a TV"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Extras</p><h2>On a TV</h2></header>
+<p class="lede">The TV button plays your mix on a TV or speaker: the sound only. To see Visualize on the TV too, use your phone's own screen mirroring.</p>
+<aside class="quick-answer"><h3>In short</h3><p>Tap the TV button at the top and pick a TV or speaker. For the picture too, mirror your screen: Screen Mirroring on iPhone; Smart View, Screen cast or Screen mirroring on Android.</p></aside>
 <div class="guide-body">
-  <h2>The five beats</h2>
-  <p>From the slowest to the fastest: <strong>Delta</strong> (3 beats a second), <strong>Theta</strong> (6), <strong>Alpha</strong> (10), <strong>Beta</strong> (16) and <strong>Gamma</strong> (40). All five, and journeys, are in Free.</p>
-  <h2>Add a beat</h2>
+  <h3>The sound on a TV or speaker</h3>
+  <ol>
+    <li>Tap the <strong>TV button</strong> at the top, beside ☰ in the mixer and beside Options in Visualize. On iPhone it's the AirPlay button; on Android it's the Cast button, which finds Google Cast speakers and TVs, streaming sticks and many smart TVs on your Wi-Fi.</li>
+    <li>Pick the TV or speaker. If the TV asks to allow your phone, choose <strong>Allow</strong> on the TV.</li>
+  </ol>
+  <p>The TV plays a few seconds behind your phone, in Speaker mode. A bar at the foot of the screen says where it plays, with Pause: tap it for the TV's volume and the Sleep timer. On Android, <strong>Stop playing on the TV</strong> is there too; on iPhone, tap the AirPlay button and choose iPhone to play on your phone again.</p>
+  <p><strong>Not starting?</strong> On a Samsung TV, open Settings, then General (or Connection), then External Device Manager, then Device Connection Manager, and allow your phone. Still nothing? Unplug the TV for a minute, then try again.</p>
+  <h3>See Visualize on the TV</h3>
+  <p>The TV button sends only the sound. Your phone's own screen mirroring shows your screen on the TV, so Visualize shows there too, and the sound goes with it.</p>
+  <ul>
+    <li><span class="tag">iPhone</span> Open Control Center, tap <strong>Screen Mirroring</strong> and pick the screen you want. Then open Visualize.</li>
+    <li><strong>On Android</strong>: swipe down from the top of the screen (twice on some phones, or from the top right), tap <strong>Smart View</strong> (or <strong>Screen cast</strong>, or <strong>Screen mirroring</strong>: each phone names it its own way) and pick the TV. If your mix stops, play it again, then open Visualize.</li>
+  </ul>
+  <p><strong>Not listed?</strong> A Pixel's Screen cast finds only TVs with Google Cast built in.</p>
+  <p>Visualize's Options has the steps too, under <strong>On a TV</strong>.</p>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#visualize"><span>Back</span>Visualize</a><a class="next" href="#beats"><span>Next</span>Binaural beats</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-beats" data-view="beats" aria-label="Binaural beats"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Extras</p><h2>Binaural beats</h2></header>
+<p class="lede">A binaural beat is two plain tones, one in each ear, a few hertz apart. You hear the difference between them as a slow beat. Effugium plays them; it makes no claims about what they do.</p>
+<aside class="quick-answer"><h3>In short</h3><p>Open the Binaural folder and drop a beat on Left or Right: its pair fills the other side. Use headphones, or play it as a pulse on a speaker.</p></aside>
+<div class="guide-body">
+  <h3>The five beats</h3>
+  <p>From the slowest to the fastest: <strong>Delta</strong> (3 beats a second), <strong>Theta</strong> (6), <strong>Alpha</strong> (10), <strong>Beta</strong> (16) and <strong>Gamma</strong> (40). All five, your own beat and journeys are in Free.</p>
+  <h3>Add a beat</h3>
   <ol>
     <li>Tap <strong>+</strong> under the circle, then the <strong>Binaural</strong> folder.</li>
     <li>Drop a beat on <strong>Left</strong> or <strong>Right</strong>, or tap it, then Left or Right. Its pair fills the other side.</li>
-    <li>Tap it for its <strong>Volume</strong>, or <strong>Remove</strong> the pair.</li>
+    <li>Tap it for its panel: its <strong>Volume</strong>, how it plays, the beat, or <strong>Remove</strong> the pair.</li>
   </ol>
-  <p>A beat stays in place: it doesn't move, turn or orbit.</p>
-  <h2>Headphones</h2>
-  <p>Binaural beats need headphones. On speakers, the same beat plays as a soft pulse from both sides.</p>
-  <h2>Journeys</h2>
+  <p>A beat stays in place: it doesn't move, turn or orbit. It fades in as it starts.</p>
+  <h3>How it plays</h3>
+  <ul>
+    <li><strong>Binaural</strong>: a tone in each ear. Use headphones.</li>
+    <li><strong>Soft pulse</strong>: one tone that swells and fades.</li>
+    <li><strong>Sharp pulse</strong>: one tone that switches on and off.</li>
+  </ul>
+  <p>The two pulses play on any speaker or TV. In Speaker mode a beat starts as a soft pulse: binaural needs headphones, so on a speaker choose Soft pulse or Sharp pulse to hear the beat.</p>
+  <h3>Your own beat and tone</h3>
+  <ul>
+    <li><strong>Your own</strong>, beside the five, sets a steady beat of your choosing, from 1 to 40 a second, on a slider.</li>
+    <li><strong>Tone pitch</strong>, from <strong>Deep</strong> to <strong>Bright</strong>, sets how low or high the tones are.</li>
+  </ul>
+  <h3>Journeys</h3>
   <p>A journey rides from one beat to the next, gliding gently between them.</p>
   <ol>
-    <li>Drop <strong>Journey</strong> from the Binaural folder on Left or Right.</li>
-    <li>Set the <strong>layers, in order</strong>: which beat, and for how many minutes. <strong>+ Add a layer</strong> adds another.</li>
-    <li>Choose whether to <strong>Glide between layers</strong>, then <strong>Start the journey</strong>.</li>
+    <li>In the beat's panel, tap <strong>Journey</strong>. Or drop <strong>Journey</strong> from the Binaural folder on Left or Right.</li>
+    <li>Choose <strong>A set session</strong> of 10, 20 or 30 minutes, or <strong>Your own timing</strong>: set the <strong>layers, in order</strong>, which beat and for how many minutes (<strong>+ Add a layer</strong> adds another), and how to <strong>Glide between layers</strong>: Quick, Gentle or Slow.</li>
+    <li>Tap <strong>Start the journey</strong>.</li>
   </ol>
-  <p>It starts from the top each time, and waits while the mix is paused. You can change the journey or end it from the beat's panel.</p>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#visualize"><span>Back</span>Visualize</a><a class="next" href="#sleep"><span>Next</span>Sleep timer</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-sleep" data-view="sleep" aria-label="Sleep timer"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">At night</p><h1>Sleep timer</h1></header>
+  <p>It starts from the top each time, waits while the mix is paused, and fades out over its last minute. <strong>Change the journey</strong> and <strong>End the journey</strong> are in the beat's panel.</p>
+  <p class="more-journal">More in the Journal: <a href="/journal/spatial-vs-binaural/">Spatial audio vs binaural beats: the difference</a></p>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#tv"><span>Back</span>On a TV</a><a class="next" href="#sleep"><span>Next</span>Sleep timer</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-sleep" data-view="sleep" aria-label="Sleep timer"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">At night</p><h2>Sleep timer</h2></header>
 <p class="lede">Play your mix all night, or set a sleep timer that fades it slowly to silence. It keeps working with the screen off.</p>
-<aside class="quick-answer"><h2>In short</h2><p>Below your sounds, tap Sleep timer, then pick 15 or 30 minutes, an hour, two hours, or Other.</p></aside>
+<aside class="quick-answer"><h3>In short</h3><p>Below your sounds, tap Sleep timer, then pick 15 or 30 minutes, an hour, two hours, or Other.</p></aside>
 <div class="guide-body">
-  <h2>Set it</h2>
+  <h3>Set it</h3>
   <ol>
     <li>Below your sounds, tap <strong>Sleep timer</strong>. The row says what's set; tapping it shows the choices.</li>
     <li>Pick <strong>15 min</strong>, <strong>30 min</strong>, <strong>1 hour</strong> or <strong>2 hours</strong>, or turn it off. <strong>Other</strong> sets any length from a minute to 12 hours on hours-and-minutes wheels; once used, it shows the length you last chose.</li>
   </ol>
   <p>It shows the time it will be silent by: <em>Fades out until silent at about…</em></p>
-  <h2>How the fade works</h2>
+  <h3>How the fade works</h3>
   <p>The fade takes up the last part of the timer: a third of it, up to ten minutes. A 15-minute timer fades over its last 5 minutes; 30 minutes or more fade over the last 10. Then the mix stops.</p>
   <p>The Kicker's sound fades out with your mix.</p>
-  <h2>Fade out now</h2>
+  <h3>A bell at the end</h3>
+  <p>Under <strong>At the end</strong>, choose <strong>Silence</strong>, or <strong>A soft bell</strong>, rung once the mix has faded out: <strong>Temple bell</strong>, <strong>Singing bowl</strong> or <strong>Wind chimes</strong>. Tap a bell to hear it once.</p>
+  <h3>Fade out now</h3>
   <p><span class="tag">iPhone</span> On the lock screen, <strong>Fade out now</strong> fades the mix over a minute, then stops it. <strong>Cancel fade out</strong> changes your mind (see <a href="#lock">Lock screen</a>).</p>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#beats"><span>Back</span>Binaural beats</a><a class="next" href="#lock"><span>Next</span>Lock screen</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-lock" data-view="lock" aria-label="Lock screen"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">At night</p><h1>Lock screen</h1></header>
+  <h3>Bedtime reminder</h3>
+  <p>One notification a day, at the time you pick. Tap it to open your mix.</p>
+  <ol>
+    <li><span class="tag">iPhone</span> Open ☰ › Sleep and listening › <strong>Bedtime reminder</strong>. On Android, open ☰ › <strong>Bedtime reminder</strong>.</li>
+    <li>Turn on <strong>Remind me at bedtime</strong> and set the <strong>Time</strong>.</li>
+    <li><strong>Opens</strong>: the soundscape it opens, or <strong>Your last mix</strong>.</li>
+  </ol>
+  <p>It stays quiet while a mix is playing, and if the sleep timer ended one in the 3 hours before. After a week without opening the app, it stops until you open it again. A Focus (on Android, Do Not Disturb) can keep it quiet. If notifications for Effugium are off, the page says so, with <strong>Open Settings</strong>.</p>
+  <p class="more-journal">More in the Journal: <a href="/journal/sleep-sounds-that-fade-out/">Sleep sounds that fade out instead of stopping</a></p>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#beats"><span>Back</span>Binaural beats</a><a class="next" href="#lock"><span>Next</span>Lock screen</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-lock" data-view="lock" aria-label="Lock screen"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">At night</p><h2>Lock screen</h2></header>
 <p class="lede">Effugium keeps playing with the screen off, and you can pause it, change the volume or fade it out without unlocking your phone.</p>
-<aside class="quick-answer"><h2>In short</h2><p>While a mix plays, its controls show on your lock screen. On iPhone, they show in StandBy too.</p></aside>
+<aside class="quick-answer"><h3>In short</h3><p>While a mix plays, its controls show on your lock screen. On iPhone, they show in StandBy too.</p></aside>
 <div class="guide-body">
-  <h2>On iPhone <span class="tag">iPhone</span></h2>
+  <h3>On iPhone <span class="tag">iPhone</span></h3>
   <p>While a mix plays, a panel shows on your lock screen, with a picture of your mix, when it fades, and:</p>
   <ul>
     <li><strong>Pause</strong> and <strong>Play</strong></li>
@@ -927,62 +1227,114 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
   <p><strong>StandBy</strong>: with your iPhone charging on its side, the same panel shows large.</p>
   <p><strong>Widgets</strong>: <em>Last played</em> starts your last mix, and <em>Favourites</em> shows the soundscapes you've starred (see <a href="#scapes">Soundscapes</a>). Add them from your home screen or StandBy.</p>
   <p>If Live Activities are turned off for Effugium, the app tells you, with a button to open Settings.</p>
-  <h2>Siri and Shortcuts <span class="tag">iPhone</span></h2>
-  <p>Ask Siri to play your mix or a soundscape, pause, or set the sleep timer (iOS 17 and later). It works from Shortcuts and the Action button too, and from Control Center on iOS 18 and later.</p>
-  <h2>On Android</h2>
+  <h3>Siri and Shortcuts <span class="tag">iPhone</span></h3>
+  <p>Ask Siri to play your mix or a soundscape, pause, or set the sleep timer (iOS 17 and later), and with <span class="pro">Pro</span> to turn the Kicker on or off. It works from Shortcuts and the Action button too. On iOS 18 and later, Control Center can have <strong>Play or pause your mix</strong> and <strong>Sleep timer</strong>.</p>
+  <h3>On Android</h3>
   <p>The first time you press Play, Android asks whether Effugium can send notifications. Choose <strong>Allow</strong>: that's how its playback controls show on your lock screen and when you swipe down from the top of the screen.</p>
-  <h2>Volume</h2>
-  <p>The volume slider in the app is your phone's own volume. The side buttons move it, and so do Quieter and Louder on the lock screen, and the crown on your Apple Watch.</p>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#sleep"><span>Back</span>Sleep timer</a><a class="next" href="#watch"><span>Next</span>Apple Watch</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-watch" data-view="watch" aria-label="Apple Watch"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">At night</p><h1>Apple Watch</h1></header>
-<p class="lede"><span class="tag">iPhone</span> Effugium's Apple Watch app plays and pauses your mix, sets the volume and the sleep timer, and with <span class="pro">Pro</span> runs the Kicker on your wrist and starts and stops the recorder.</p>
-<aside class="quick-answer"><h2>In short</h2><p>Open Effugium on your iPhone, then open it on your watch. Turn the crown for the volume.</p></aside>
+  <h3>Volume</h3>
+  <p>The volume slider in the app is your phone's own volume. The side buttons move it, and so do Quieter and Louder on the lock screen, and with iPhone, the crown on your Apple Watch.</p>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#sleep"><span>Back</span>Sleep timer</a><a class="next" href="#watch"><span>Next</span>Apple Watch</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-watch" data-view="watch" aria-label="Apple Watch"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">At night</p><h2>Apple Watch</h2></header>
+<p class="lede"><span class="tag">iPhone</span> Effugium's Apple Watch app works with Effugium on your iPhone. Your sounds play from your iPhone; the watch plays and pauses them, sets the volume and the sleep timer, and with <span class="pro">Pro</span> runs the Kicker on your wrist and starts and stops the recorder.</p>
+<aside class="quick-answer"><h3>In short</h3><p>Open Effugium on your iPhone, then open it on your watch. Turn the crown for the volume.</p></aside>
 <div class="guide-body">
-  <h2>Now playing</h2>
+  <h3>Now playing</h3>
   <ul>
     <li>Your watch shows the sounds in your mix, with <strong>Play</strong> and <strong>Pause</strong>.</li>
     <li>Turn the <strong>Digital Crown</strong> for the volume. It's your iPhone's own volume.</li>
     <li>On Series 9, Ultra 2 and newer, a double tap of finger and thumb plays and pauses.</li>
     <li>If it asks you to, open Effugium on your iPhone first.</li>
   </ul>
-  <h2>Soundscapes</h2>
+  <h3>Soundscapes</h3>
   <p>Your soundscapes are listed on the watch, with your favourites starred. Tap one to play it.</p>
-  <h2>Sleep timer</h2>
+  <h3>Sleep timer</h3>
   <p>Tap <strong>Sleep</strong> for 15 or 30 minutes, 1 or 2 hours, or Off. While the mix plays, <strong>Fade out now</strong> is there too.</p>
-  <h2>The Kicker on your wrist <span class="pro">Pro</span></h2>
-  <p>Set the Kicker to vibrate your watch, and feel it while your iPhone is locked (see <a href="#kicker">The Kicker</a>).</p>
-  <h2>The field recorder <span class="pro">Pro</span></h2>
-  <p>With the recorder open on your iPhone, the watch shows <strong>Record</strong>, then <strong>Stop</strong> with the take's time. Record waits for the recorder to be open on the phone. A double tap presses Record or Stop too.</p>
-  <h2>On your watch face</h2>
+  <h3>The Kicker on your wrist <span class="pro">Pro</span></h3>
+  <p>Set your mix's Kicker to vibrate your watch, and feel it while your iPhone is locked (see <a href="#kicker">The Kicker</a>).</p>
+  <p>Your watch can also vibrate on its own, with no mix playing.</p>
+  <ol>
+    <li>On the watch, tap <strong>Kicker</strong>.</li>
+    <li>Under <strong>Vibrate on your wrist</strong>, pick <strong>Every</strong> (2, 5, 10, 15 or 30 minutes, or an hour) and <strong>For</strong> (30 minutes up to 8 hours).</li>
+    <li>Tap <strong>Start</strong>. The first time, tap <strong>Allow</strong>: each vibration arrives as a quiet notification.</li>
+  </ol>
+  <p>The watch shows the time to the next vibration and which one of how many, with <strong>Stop</strong>.</p>
+  <h3>The field recorder <span class="pro">Pro</span></h3>
+  <p>With the recorder open on your iPhone, the watch shows <strong>Record</strong>, then <strong>Stop</strong> with the take's time. Record waits for the recorder to be open on the phone. A double tap presses Record or Stop too. With <strong>Start after</strong> set on the recorder's Timer, the watch counts down first.</p>
+  <h3>On your watch face</h3>
   <p>Add Effugium to your watch face: the soundscape's name, Playing or Paused, and the sleep timer counting down. Tap it to open the watch app.</p>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#lock"><span>Back</span>Lock screen</a><a class="next" href="#scapes"><span>Next</span>Soundscapes</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-scapes" data-view="scapes" aria-label="Soundscapes"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">More</p><h1>Soundscapes</h1></header>
+  <p>The watch app and its place on your watch face take the skin you use on your iPhone (see <a href="#skins">Skins</a>).</p>
+  <p class="more-journal">More in the Journal: <a href="/journal/sleep-sounds-on-apple-watch/">Sleep sounds on Apple Watch, from your wrist</a></p>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#lock"><span>Back</span>Lock screen</a><a class="next" href="#scapes"><span>Next</span>Soundscapes</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-scapes" data-view="scapes" aria-label="Soundscapes"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">More</p><h2>Soundscapes</h2></header>
 <p class="lede">A soundscape is a mix you keep: which sounds, where they sit and how they move.</p>
-<aside class="quick-answer"><h2>In short</h2><p>Open ☰ > Soundscapes to play, rename, duplicate or delete one, or start a new one.</p></aside>
+<aside class="quick-answer"><h3>In short</h3><p>Open ☰ › Soundscapes to play, rename, duplicate or delete one, or start a new one.</p></aside>
 <div class="guide-body">
-  <h2>Your soundscapes</h2>
+  <h3>Your soundscapes</h3>
   <ul>
     <li>Tap one to open it.</li>
     <li><strong>New soundscape</strong> starts another, with a name of your own.</li>
-    <li><strong>Clear all sounds</strong> takes every sound off the open one at once, the binaural beat and the Global sound too; shooting stars and the Kicker stay. It's also the clear button beside <strong>+</strong> under the picture, in Flat and Gravity, which asks first. A bar at the foot of the screen offers <strong>Undo</strong> for 10 seconds. Shooting stars and the Kicker stay.</li>
+    <li><strong>Clear all sounds</strong> takes every sound off the open one at once, the binaural beat and the Global sound too; shooting stars and the Kicker stay. It's also the clear button beside <strong>+</strong> under the picture, in Flat and Gravity, which asks first. A bar at the foot of the screen offers <strong>Undo</strong> for 10 seconds.</li>
     <li><strong>Rename</strong>, <strong>Duplicate</strong> or <strong>Delete</strong> one. Deleting can't be undone, but your sounds stay in your library.</li>
     <li><strong>Send</strong> one to someone, with the sounds of your own it uses (see <a href="#share">Sharing</a>).</li>
   </ul>
-  <h2>Favourites <span class="tag">iPhone</span></h2>
+  <h3>Favourites <span class="tag">iPhone</span></h3>
   <p>Star your favourites to put them in the <strong>Favourites</strong> widget, for your home screen and StandBy, and to star them on your Apple Watch.</p>
   <p>Keep as many soundscapes as you like, in Free and <span class="pro">Pro</span>.</p>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#watch"><span>Back</span>Apple Watch</a><a class="next" href="#menu"><span>Next</span>Menu and settings</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-menu" data-view="menu" aria-label="Menu and settings"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">More</p><h1>Menu and settings</h1></header>
-<p class="lede">☰ opens the menu: your tools, how Effugium looks and sounds, sharing and feedback.</p>
-<aside class="quick-answer"><h2>In short</h2><p>Tap ☰ on the main screen.</p></aside>
+  <p class="more-journal">More in the Journal: <a href="/journal/build-your-own-soundscape/">Build your own soundscape: a soundscape creator app</a></p>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#watch"><span>Back</span>Apple Watch</a><a class="next" href="#skins"><span>Next</span>Skins</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-skins" data-view="skins" aria-label="Skins"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">More</p><h2>Skins</h2></header>
+<p class="lede">A skin changes how Effugium looks. Your sounds and mixes stay the same.</p>
+<aside class="quick-answer"><h3>In short</h3><p>Open ☰ › Skins and tap one. Dusk and Space are in Free; Pro adds eight more.</p></aside>
 <div class="guide-body">
-  <h2>Your tools</h2>
+  <h3>The skins</h3>
   <ul>
+    <li><strong>Dusk</strong>: soft colors on a night sky. Effugium's own look.</li>
+    <li><strong>Space</strong>: glowing white on black, under the stars.</li>
+    <li><strong>Prismatic</strong> <span class="pro">Pro</span>: every color at once, like light through a prism.</li>
+    <li><strong>Ink &amp; Paper</strong> <span class="pro">Pro</span>: black ink on warm paper.</li>
+    <li><strong>Glass</strong> <span class="pro">Pro</span>: see-through glass over soft, moving color.</li>
+    <li><strong>Forest</strong> <span class="pro">Pro</span>: pine, moss and fern.</li>
+    <li><strong>Ember</strong> <span class="pro">Pro</span>: clay, sand and firelight.</li>
+    <li><strong>Red light</strong> <span class="pro">Pro</span>: dim red on black, for a dark room.</li>
+    <li><strong>Retro green</strong> and <strong>Retro amber</strong> <span class="pro">Pro</span>: glowing green or amber on black, like an old computer screen.</li>
+  </ul>
+  <h3>Change the skin</h3>
+  <ol>
+    <li>Open ☰ › <strong>Skins</strong>.</li>
+    <li>Tap a skin. Your mix pauses, and the app opens again in the new skin in about a second.</li>
+    <li>Press <strong>Play</strong> to start your mix again.</li>
+  </ol>
+  <p>On Free, the Pro skins are in the list with a <span class="pro">Pro</span> tag: tap one to see what Pro adds. If Pro ends, Effugium is back in Dusk the next time it opens.</p>
+  <h3>A skin's own switches <span class="pro">Pro</span></h3>
+  <p>They show under the skins while a skin they're for is in use.</p>
+  <ul>
+    <li><strong>CRT effect</strong> and <strong>Scanlines</strong>, with Retro green or Retro amber: a soft glow and darker edges, like an old tube screen, and fine lines across the screen. Both are on until you turn them off.</li>
+    <li><strong>Skin over visualizers</strong>, with Red light, Retro green or Retro amber: the visualizers in the skin's colors too. It's off until you turn it on.</li>
+  </ul>
+  <h3>Where it shows</h3>
+  <ul>
+    <li>Every screen in the app, the field recorder and Loop Studio too, and Visualize's buttons and Options.</li>
+    <li>The visualizers and scenes look the same in every skin, unless <strong>Skin over visualizers</strong> is on.</li>
+    <li><span class="tag">iPhone</span> The home screen and StandBy widgets, the lock screen, the Dynamic Island and Control Center, and the Apple Watch app with iPhone, on your watch face too.</li>
+  </ul>
+  <h3>Rings around you</h3>
+  <p>At the foot of ☰ › Skins. How the rings look in Gravity: <strong>Lying flat</strong> (faint rings lie flat around you and are drawn in), <strong>Dotted</strong> (rings of dots crowd together as they're drawn in) or <strong>Off</strong> (a still pool: just you and your sounds).</p>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#scapes"><span>Back</span>Soundscapes</a><a class="next" href="#menu"><span>Next</span>Menu and settings</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-menu" data-view="menu" aria-label="Menu and settings"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">More</p><h2>Menu and settings</h2></header>
+<p class="lede">☰ opens the menu: your plan, your tools, how Effugium looks, help and settings.</p>
+<aside class="quick-answer"><h3>In short</h3><p>Tap ☰ on the main screen. Your plan is at the top, then your tools, Skins, and pages for sleep, accessibility, help and settings.</p></aside>
+<div class="guide-body">
+  <h3>The list</h3>
+  <ul>
+    <li>Your plan, on a card of its own at the top: <strong>See Pro</strong> on Free, or <strong>Switch to Lifetime</strong> and <strong>Manage</strong> on the monthly plan.</li>
     <li><a href="#recorder"><strong>Field recorder</strong></a>: record a sound to loop and place.</li>
-    <li><a href="#loops"><strong>Loop Studio</strong></a>: help make a sound more seamlessly loop.</li>
+    <li><a href="#loops"><strong>Loop Studio</strong></a> <span class="pro">Pro</span>: help make a sound more seamlessly loop.</li>
     <li><a href="#sounds"><strong>Your sounds</strong></a>: import, play, name, make seamless.</li>
     <li><a href="#scapes"><strong>Soundscapes</strong></a>: open, rename or start a new one.</li>
+    <li><a href="#skins"><strong>Skins</strong></a>: how the whole app looks, and Rings around you.</li>
+    <li><span class="tag">iPhone</span> <strong>Sleep and listening</strong>: the <a href="#sleep">bedtime reminder</a> and head tracking. On Android, <strong>Bedtime reminder</strong> is in the list itself.</li>
+    <li><strong>Accessibility</strong>: Color vision.</li>
+    <li><strong>Help and feedback</strong>: the guided tour, the welcome, feedback, and rating the app.</li>
+    <li><strong>Settings</strong>: Backup, Privacy, Restore purchases, the Terms of Use and the privacy policy.</li>
   </ul>
-  <h2>Rings around you</h2>
-  <p>How the rings look in Gravity: <strong>Lying flat</strong> (faint rings lie flat around you and are drawn in), <strong>Dotted</strong> (rings of dots crowd together as they're drawn in) or <strong>Off</strong> (a still pool: just you and your sounds).</p>
-  <h2>Accessibility</h2>
+  <p>The app's version is at the foot of the list.</p>
+  <h3>Accessibility</h3>
   <p>☰ › <strong>Accessibility</strong> is a page of its own. In <strong>Color vision</strong>:</p>
   <ul>
     <li><strong>Sound colors</strong>: <strong>Standard</strong>, or a set made for <strong>Protanopia or protanomaly</strong>, <strong>Deuteranopia or deuteranomaly</strong>, <strong>Tritanopia or tritanomaly</strong>, or <strong>Achromatopsia</strong>.</li>
@@ -990,13 +1342,28 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
     <li><strong>Whole app</strong>: <strong>High contrast</strong>, for brighter words and stronger edges everywhere.</li>
   </ul>
   <p>They change only how sounds look on your phone. <strong>Show</strong>, under the circle, has Names, Letters and Labels too: Letters there is the same switch.</p>
-  <h2>Head tracking <span class="tag">iPhone</span></h2>
-  <p>With AirPods that support it, your sounds can stay in place in the room as you turn your head. Turn it on or off in ☰ › <strong>Head tracking</strong>. The first time, iPhone asks to use Motion &amp; Fitness; allow it for head tracking.</p>
+  <h3>Head tracking <span class="tag">iPhone</span></h3>
+  <p>With AirPods that support it, your sounds can stay in place in the room as you turn your head. Turn it on or off in ☰ › Sleep and listening › <strong>Head tracking</strong>. The first time, iPhone asks to use Motion &amp; Fitness; allow it for head tracking.</p>
   <p>While it's following your AirPods, <strong>Recenter audio</strong> shows at the top: tap it to make the way you're facing now the front.</p>
   <p><strong>Works with:</strong> AirPods (3rd generation) and newer, every AirPods Pro, and AirPods Max.</p>
   <p><strong>You don't need it.</strong> Your sounds are placed around you in 3D on any headphones. Head tracking just adds another fun layer of immersion. It's in Free and Pro.</p>
-  <h2>Privacy</h2>
-  <p>On unless you turn it off (☰ › Privacy). While it's on, Effugium sends anonymous analytics about once a day, and only these:</p>
+  <h3>Help and feedback</h3>
+  <ul>
+    <li><strong>Guided tour</strong>: be walked through the app one step at a time.</li>
+    <li><strong>See the welcome again</strong>: the welcome, from its first page.</li>
+    <li><strong>Send feedback</strong>: a note to the people who make the app. It goes with the app's version and build, and your phone's model and system version. Nothing else goes with it: no name, no email, and links can't be sent. It's anonymous, so we can't reply.</li>
+    <li><strong>Rate Effugium Aura</strong>: write a review on the App Store (Google Play on Android).</li>
+  </ul>
+  <h3>Backup</h3>
+  <p>☰ › Settings › <strong>Backup</strong> makes one file with everything you've made, to keep somewhere safe or to move to a new phone, iPhone or Android. It's in Free and Pro.</p>
+  <ul>
+    <li>In it: your sounds (with their names, colors, folders, and when and where), your soundscapes and the mix you have on, the Kicker and shooting stars, and your settings, like Color vision and the sleep timer.</li>
+    <li><strong>Make a backup</strong>, then choose where to keep the file.</li>
+    <li><strong>Restore from a backup</strong> on the new phone adds what's in it. Nothing on that phone is removed, and sounds already there aren't added twice.</li>
+    <li>Pro isn't in the file. <strong>Restore purchases</strong> brings it back on a phone with the same Apple or Google account.</li>
+  </ul>
+  <h3>Privacy</h3>
+  <p>On unless you turn it off (☰ › Settings › Privacy). While it's on, Effugium sends anonymous analytics about once a day, and only these:</p>
   <ul>
     <li>How long you played each night, and at what time of day</li>
     <li>Flat or Gravity, headphones or speakers, and Apple's 3D audio on iPhone</li>
@@ -1010,41 +1377,36 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
   </ul>
   <p>Never your sounds or recordings, their names, or your mixes' names. No account, no ID that links one day to the next, no ads, nothing sold. <strong>Show the last one sent</strong> shows exactly what went.</p>
   <p>In some countries there's a second switch, <strong>Usage counts to PostHog</strong>: which features get used, with a new random ID each day, on EU servers. A card asks the first time, with <strong>Turn off</strong>.</p>
-  <h2>Send feedback</h2>
-  <p>A note to the people who make the app. It goes with the app's version and build, and your phone's model and system version. Nothing else goes with it: no name, no email, and links can't be sent. It's anonymous, so we can't reply.</p>
-  <h2>Also here</h2>
+  <h3>Also in Settings</h3>
   <ul>
-    <li><strong>Take the tour again</strong></li>
-    <li><strong>Guided tour</strong></li>
-    <li><strong>Rate Effugium Aura</strong>: write a review on the App Store (Google Play on Android)</li>
-    <li>Your plan, on a card of its own at the top: <strong>See Pro</strong> on Free, or <strong>Switch to Lifetime</strong> and <strong>Manage</strong> on the monthly plan</li>
-    <li>At the foot: the app's version, <strong>Restore purchases</strong> while you're on Free, <strong>Terms of Use</strong> and <strong>Privacy</strong></li>
+    <li><strong>Restore purchases</strong>, while you're on Free.</li>
+    <li><strong>Terms of Use</strong> and the <strong>Privacy policy</strong>, at the foot.</li>
   </ul>
-  <h2>On the main screen</h2>
+  <h3>On the main screen</h3>
   <ul>
     <li><strong>3D</strong> or <strong>Speaker</strong>, the switch in the top bar (see <a href="#flat">Flat</a>).</li>
     <li><strong>Flat</strong> or <strong>Gravity</strong>, at the top.</li>
     <li>The volume, which is your phone's own volume (see <a href="#lock">Lock screen</a>).</li>
   </ul>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#scapes"><span>Back</span>Soundscapes</a><a class="next" href="#sideways"><span>Next</span>iPad and sideways</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-sideways" data-view="sideways" aria-label="iPad and sideways"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">More</p><h1>iPad and sideways</h1></header>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#skins"><span>Back</span>Skins</a><a class="next" href="#sideways"><span>Next</span>iPad and sideways</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-sideways" data-view="sideways" aria-label="iPad and sideways"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">More</p><h2>iPad and sideways</h2></header>
 <p class="lede">Effugium Aura fits an iPad, an Android tablet or an open foldable, and works with your phone on its side. Hold it whichever way you like.</p>
-<aside class="quick-answer"><h2>In short</h2><p>Upright on a phone, the picture is at the top and the controls are under it. On an iPad held upright, they're in one column down the middle. Turned on its side, the picture is on the left and the controls are in a panel beside it.</p></aside>
+<aside class="quick-answer"><h3>In short</h3><p>Upright on a phone, the picture is at the top and the controls are under it. On an iPad held upright, they're in one column down the middle. Turned on its side, the picture is on the left and the controls are in a panel beside it.</p></aside>
 <div class="guide-body">
-  <h2>Upright</h2>
+  <h3>Upright</h3>
   <ul>
     <li><strong>On a phone</strong>: the picture is at the top and the controls are under it. Drag the bar under the picture to make it bigger or smaller. Close it all the way and a slice of it stays at the top: tap the slice, or pull it down, to show the mix again.</li>
     <li><strong>On an iPad, a tablet or an open foldable</strong>: the mixer is one column down the middle of the screen.</li>
   </ul>
-  <h2>Sideways</h2>
+  <h3>Sideways</h3>
   <ul>
     <li>Turn your iPad, tablet or phone on its side, and the picture moves to the left, as big as the screen's height allows. Every control is in a panel beside it: scroll the panel for the rest. The top bar stays at the top of the panel.</li>
     <li>Turning keeps your place: the open card, the chosen sound and what's playing.</li>
-    <li>The field recorder and the welcome pages work sideways too. While the guided tour runs (☰ &gt; <strong>Guided tour</strong>), a phone stays upright.</li>
+    <li>The field recorder and the welcome pages work sideways too. While the guided tour runs (☰ › Help and feedback › <strong>Guided tour</strong>), a phone stays upright.</li>
     <li><a href="#visualize">Visualize</a> fills the screen either way.</li>
   </ul>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#menu"><span>Back</span>Menu and settings</a><a class="next" href="#pro"><span>Next</span>Free and Pro</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section><section class="view" id="view-pro" data-view="pro" aria-label="Free and Pro"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">More</p><h1>Free and Pro</h1></header>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#menu"><span>Back</span>Menu and settings</a><a class="next" href="#pro"><span>Next</span>Free and Pro</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-pro" data-view="pro" aria-label="Free and Pro"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">More</p><h2>Free and Pro</h2></header>
 <p class="lede">Effugium is free to use. Pro unlocks every tool and control, and lifts Free's limits.</p>
-<aside class="quick-answer"><h2>In short</h2><p>Every built-in sound, the sleep timer, playing with the screen off, the lock screen controls and head tracking are in Free. Pro adds the rest.</p></aside>
+<aside class="quick-answer"><h3>In short</h3><p>Every built-in sound, the sleep timer, playing with the screen off, the lock screen controls, head tracking, binaural beats and Backup are in Free. Pro adds the rest.</p></aside>
 <div class="guide-body">
   <div class="table-wrap"><table>
     <thead><tr><th scope="col"></th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
@@ -1052,21 +1414,26 @@ h1 .pro, h2 .pro, h2 .tag { font-size: 13px; vertical-align: 6px; }
       <tr><td>Visualize</td><td>Levels</td><td>Every visualizer and the scenes</td></tr>
       <tr><td>Positions round you</td><td>5</td><td>15</td></tr>
       <tr><td>Gravity</td><td>Ear level, 2 orbiting</td><td>Any tilt, all orbiting</td></tr>
-      <tr><td>Shooting stars, the Kicker</td><td>—</td><td>Yes</td></tr>
+      <tr><td>Shooting stars, the Kicker</td><td>—</td><td>Yes, and the Kicker on its own</td></tr>
       <tr><td>A Global sound</td><td>From one spot</td><td>All around you</td></tr>
       <tr><td>Your own sounds</td><td>Any number, up to 3 min</td><td>Any number, up to 10 min</td></tr>
+      <tr><td>Trim</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Cut and lower, Channels, four files as one</td><td>—</td><td>Yes</td></tr>
+      <tr><td>Clean up</td><td>Rough peaks, Hum, Low rumble</td><td>Plus Steady background noise</td></tr>
       <tr><td>Seamless loops, Loop Studio</td><td>—</td><td>Yes</td></tr>
       <tr><td>Field recorder</td><td>3 min a clip</td><td>10 min, Timer, seamless, all around (iPhone)</td></tr>
       <tr><td>Soundscapes</td><td>No limit</td><td>No limit</td></tr>
-      <tr><td>Apple Watch (iPhone)</td><td>Play, volume, sleep timer</td><td>Plus the Kicker and the recorder</td></tr>
-      <tr><td>Binaural beats</td><td>All five, journeys</td><td>All five, journeys</td></tr>
+      <tr><td>Skins</td><td>Dusk and Space</td><td>All ten</td></tr>
+      <tr><td>Apple Watch (with iPhone)</td><td>Play, volume, sleep timer</td><td>Plus the Kicker and the recorder</td></tr>
+      <tr><td>Binaural beats</td><td>Every beat, your own, journeys</td><td>Every beat, your own, journeys</td></tr>
       <tr><td>Sharing sounds and soundscapes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Backup</td><td>Yes</td><td>Yes</td></tr>
     </tbody>
   </table></div>
   <p>How smoothly Visualize runs depends on your phone. Some visualizers run best on recent models.</p>
   <p><strong>Why up to 10 minutes?</strong> Every sound in your mix plays at once, on your phone. Longer sounds take more room and memory, and a mix of several can make Effugium close on older phones. Ten minutes still loops well and keeps a full mix playing. Free keeps sounds up to 3 minutes; Pro keeps up to 10.</p>
   <p>Throughout this guide, <span class="pro">Pro</span> marks the parts that need Pro.</p>
-</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#sideways"><span>Back</span>iPad and sideways</a><span></span></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android is a trademark of Google LLC.</p></aside></div></section></main>
+</div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#sideways"><span>Back</span>iPad and sideways</a><span></span></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section></main>
 <footer class="site-footer"><div class="wrap"><span>© 2026 Creatio Aura Ltd.</span><nav aria-label="Footer"><a href="https://creatio-aura.com/effugium/">Effugium Aura</a><a href="https://creatio-aura.com/privacy/effugium/">Privacy</a><a href="https://creatio-aura.com/ai/">How we use AI</a><a href="mailto:contact@creatio-aura.com">contact@creatio-aura.com</a></nav></div></footer>
 <script>
 // The fixed stars: decoration only, drawn into the .sky layer of each page. Each glitters at its

@@ -1,6 +1,6 @@
 ---
-title: How to reduce wind noise when recording on a phone
-description: Why wind roars on a phone mic, how to shelter the phone when you record outdoors, what a foam cover does, and how to cut the low rumble afterwards.
+title: How to reduce wind noise on a phone recording
+description: Why wind roars on an iPhone or Android mic, how to shelter the phone outdoors, what a sock or foam cover does, and how to cut the low rumble afterwards.
 summary: Why wind and hands make a phone recording rumble, how to shelter and cover the mic, and what a low cut can and can't fix afterwards.
 date: 2026-12-21
 related: record-rain-and-nature-sounds, record-your-own-sleep-sounds-iphone
@@ -73,7 +73,7 @@ For a recording of rain, a creek or the trees in Voice Memos, choose the mic mod
 - **Gusty:** shelter, a loose cover and the phone set down. Record longer, and trim the gusts out.
 - **Strong wind:** record from inside a doorway, or from a parked car with the engine off and a window open a little, or come back on a calmer day.
 - **Wind in the trees is the sound you want:** shelter the phone behind a trunk or a wall, so it hears the trees, not the air on the mic.
-- **Indoors, by a fan or a heater:** the same rumble comes from moving air. Move the phone out of the airflow, as in [How to record your own sleep sounds on iPhone](/journal/record-your-own-sleep-sounds-iphone/) and [on Android](/journal/record-sounds-android/).
+- **Indoors, by a fan or a heater:** the same rumble comes from moving air. Move the phone out of the airflow, as in [How to record your own sleep sounds on iPhone](/journal/record-your-own-sleep-sounds-iphone/) and [how to record sleep sounds on Android](/journal/record-sounds-android/).
 
 ## Try it in Effugium Aura
 

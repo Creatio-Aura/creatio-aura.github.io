@@ -17,15 +17,26 @@
     "timers": "Timers, fades and cues",
     "more": "Noise, meditation and more"
   },
+  "popular": ["spatial-audio-sleep-sounds", "sleep-sounds-on-apple-watch", "record-rain-and-nature-sounds", "white-noise-for-snoring-partner"],
+  "popularNote": "The most-searched posts (website scrub, 2026-12-30): \"More from the Journal\" never marks them down for being shown in other posts' boxes already. Still never on their own page, and a post's related: still comes first.",
   "llmsTxt": {
+    "studioPages": [
+      ["How we use AI", "/ai/", "where Creatio Aura uses AI and where it doesn't: real recordings in Effugium Aura, labelled placeholders in Ignis Aura, and how this website is written"],
+      ["Ignis Aura", "/ignis/", "a fantasy tabletop adventure with a companion app that runs the game. Plays with no internet. In testing on iPhone, Android and the web"]
+    ],
     "projects": ["effugium"],
+    "facts": {
+      "effugium": "Free to download. Pro: $8 a month (a free week for new Monthly subscribers, where offered) or Lifetime $60 until 31 January 2027, then $80. The Apple Watch app works with iPhone."
+    },
     "pages": [
       ["Effugium Aura", "/effugium/", "what it is, the tour, Free and Pro, and the store links"],
       ["Effugium Aura user guide", "/effugium/guide/", "every feature, step by step"],
+      ["Compare", "/compare/", "Effugium Aura beside 9 sleep sound apps and Apple's Background Sounds: features and prices"],
+      ["Effugium Aura press kit", "/effugium/press/", "facts, descriptions, the app icon and screenshots to download, and who to contact"],
       ["Support", "/support/", "help and how to reach us"],
       ["Effugium Aura privacy", "/privacy/effugium/", "what the app keeps and what it sends"]
     ],
-    "note": "build.mjs writes /llms.txt from this: the studio line, then for each project listed its about, these pages and every post with its summary."
+    "note": "build.mjs writes /llms.txt from this: the studio line and studioPages, then for each project listed its about, its facts line, these pages and every post with its summary."
   },
   "shareImage": {
     "url": "/images/share-creatio-aura.png",

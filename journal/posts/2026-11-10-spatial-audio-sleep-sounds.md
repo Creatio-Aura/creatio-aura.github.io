@@ -1,12 +1,13 @@
 ---
-title: Spatial audio sleep sounds with AirPods and Android (2026)
-description: Which Android phones have spatial audio, what Android 13 added, how to turn it on with AirPods, and how to put rain or a fan in its own place around you.
+title: Android and iPhone spatial audio for sleep sounds (2026)
+description: Which Android phones have spatial audio, what Android 13 added, where it is on a Pixel or Galaxy, AirPods on iPhone, and how to place rain or a fan around you.
 summary: Rain behind you, the fan to your left: how spatial audio and head tracking work, and how to arrange your sounds around you.
 date: 2026-11-10
-related: sleep-sounds-on-apple-watch
+related: spatial-vs-binaural, record-sounds-android, build-your-own-soundscape
 updated: 2026-12-17
 kind: guide
 project: effugium
+featured: true
 topic: spatial
 guide_topic: flat
 quick_answer: Spatial audio makes headphones sound as if sounds come from places around you, not from inside your head. On iPhone, put in your AirPods, open Control Center, touch and hold the volume control, tap Spatial Audio and choose Fixed or Head Tracked. On Android, spatial audio came with Android 13 but depends on the phone: on a Pixel it's in Settings > Sound & vibration > Spatial audio, and on a Galaxy it's 360 audio, in the Wearable app with Galaxy Buds. These settings work with apps and content that support them, so to put each sound exactly where you want it, use an app that places sounds one by one. Effugium Aura does that: it places your sounds around you by itself, on any headphones, with no setting to turn on.

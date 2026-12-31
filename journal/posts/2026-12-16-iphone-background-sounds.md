@@ -76,6 +76,8 @@ You can keep Background Sounds too. With **Use When Media Is Playing** turned on
 | A slow fade to silence instead of a sudden stop | An app with a sleep timer that fades |
 | Several sounds at once, each at its own volume | A sound mixer app |
 
+For the two side by side, see [Effugium Aura vs Background Sounds](/compare/background-sounds/).
+
 ## Try it in Effugium Aura
 
 Effugium Aura plays your own recordings the way Background Sounds plays Apple's: on repeat, with the screen locked, until the sleep timer fades them out.

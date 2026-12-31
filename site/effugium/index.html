@@ -67,8 +67,8 @@
  "@graph": [
   {
    "@type": "VideoObject",
-   "name": "Effugium Aura: the opening tour",
-   "description": "Effugium Aura's opening tour, recorded from the app: its seven steps",
+   "name": "Effugium Aura: the 1.0 welcome tour",
+   "description": "Effugium Aura's 1.0 welcome tour, recorded from the app: its seven steps",
    "thumbnailUrl": "https://creatio-aura.com/effugium/media/tour-poster.jpg",
    "contentUrl": "https://creatio-aura.com/effugium/media/tour.mp4",
    "uploadDate": "2026-12-16T14:30:00-07:00"
@@ -100,7 +100,7 @@
   {
    "@type": "VideoObject",
    "name": "Effugium Aura: Loop Studio",
-   "description": "Loop Studio: the sound wraps into a ring while Effugium listens through it, then offers the smoothest join, a longer loop or the whole sound",
+   "description": "Loop Studio: the sound wraps into a ring while Effugium Aura listens through it, then offers the smoothest join, a longer loop or the whole sound",
    "thumbnailUrl": "https://creatio-aura.com/effugium/media/loop-studio-poster.jpg",
    "contentUrl": "https://creatio-aura.com/effugium/media/loop-studio.mp4",
    "uploadDate": "2026-11-27T12:00:00-07:00"
@@ -108,7 +108,7 @@
   {
    "@type": "VideoObject",
    "name": "Effugium Aura: making a recording seamless",
-   "description": "Make it seamless: a new recording wraps into a ring, Effugium listens for the smoothest join and joins the ends",
+   "description": "Make it seamless: a new recording wraps into a ring, Effugium Aura listens for the smoothest join and joins the ends",
    "thumbnailUrl": "https://creatio-aura.com/effugium/media/recorder-seamless.jpg",
    "contentUrl": "https://creatio-aura.com/effugium/media/recorder-seamless.mp4",
    "uploadDate": "2026-11-27T12:00:00-07:00"
@@ -139,29 +139,6 @@
   }
  ]
 }
-  </script>
-  <!-- The two main recordings of the app, so they can show in video results (2026-12-18). -->
-  <script type="application/ld+json">
-[
- {
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "name": "Effugium Aura: a tour of the app",
-  "description": "A recording of Effugium Aura on iPhone: choosing sounds, placing each one around you in 3D, and playing the mix.",
-  "thumbnailUrl": "https://creatio-aura.com/effugium/media/tour-poster.jpg",
-  "contentUrl": "https://creatio-aura.com/effugium/media/tour.mp4",
-  "uploadDate": "2026-12-16"
- },
- {
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "name": "Effugium Aura: the mixer",
-  "description": "A recording of Effugium Aura's mixer on iPhone: each sound's volume and its place around you.",
-  "thumbnailUrl": "https://creatio-aura.com/effugium/media/mixer-poster.jpg",
-  "contentUrl": "https://creatio-aura.com/effugium/media/mixer.mp4",
-  "uploadDate": "2026-12-16"
- }
-]
   </script>
   <script src="/stars.js?v=2026-12-07" defer></script>
   <script src="/video-steps.js" defer></script>
@@ -199,22 +176,22 @@
              No prices here. On phones the badges and this line come before the paragraph above, so they're on the first
              screen; on computers the line sits under the badges, before the QR code (styles.css, "The Effugium page's
              Free line"). -->
-        <p class="eff-free-line">Free to start. No account, no ads. Pro is monthly, or Lifetime with one payment. <a href="/effugium/guide/#pro">See what's free →</a></p>
+        <p class="eff-free-line">Free to start. No account, no ads. Pro is monthly, with a free week to start where offered, or Lifetime with one payment. <a href="/effugium/guide/#pro">See what's free →</a></p>
         <span class="chips"><span>iPhone</span><span>iPad</span><span>Apple Watch (with iPhone)</span><span>Android</span><span>Free to start</span></span>
         <a class="button ghost eff-compare-btn" href="/compare/">How it compares with other apps →</a>
       </div>
     </section>
 
-    <!-- The tour, as the app shows it on first launch. The steps follow the video (video-steps.js);
+    <!-- The tour, as the app showed it on first launch in 1.0 (since 2.0.0 the app opens with a new welcome). The steps follow the video (video-steps.js);
          the times are where each step starts in tour.mp4. "Take the tour" links land on #tour, the section
          itself, so on a phone (the recording above its steps) the recording is what's on screen. -->
     <section class="wrap tour" id="tour" aria-labelledby="tour-title">
       <div class="phone">
-        <video id="tour-video" data-steps="tour-steps" src="/effugium/media/tour.mp4" poster="/effugium/media/tour-poster.jpg" muted loop playsinline preload="metadata" aria-label="Effugium Aura's opening tour, recorded from the app: its seven steps"></video>
+        <video id="tour-video" data-steps="tour-steps" src="/effugium/media/tour.mp4" poster="/effugium/media/tour-poster.jpg" muted loop playsinline preload="metadata" aria-label="Effugium Aura's 1.0 welcome tour, recorded from the app: its seven steps"></video>
       </div>
       <div class="tour-side">
         <h2 id="tour-title">Take the tour</h2>
-        <p class="lede">The tour the app opens with, recorded on iPhone. Pick a step to jump to it.</p>
+        <p class="lede">A tour of Effugium Aura, recorded on iPhone in version 1.0. Pick a step to jump to it.</p>
         <ol id="tour-steps" class="video-steps">
           <li><button type="button" data-at="0"><span class="n">1</span><span><span class="k">Effugium Aura</span><span class="t">Your sounds, all around you</span></span></button></li>
           <li><button type="button" data-at="8.5"><span class="n">2</span><span><span class="k">Your sounds</span><span class="t">Bring your own sounds</span></span></button></li>
@@ -262,7 +239,7 @@
       <h2 style="font-size: 36px; margin-bottom: 12px">What you can do</h2>
       <p class="lede">Effugium Aura is all about control: your sounds, where they sit, how they move, and when they stop.</p>
       <div class="features">
-        <div><h3>Your own sounds</h3><p>The point is your sounds: the fan you're used to, the rain on your porch, a creek you recorded. Record one in the app or import what you have, and with Pro, Effugium helps it loop seamlessly. A few free sounds come with it to start you off.</p></div>
+        <div><h3>Your own sounds</h3><p>The point is your sounds: the fan you're used to, the rain on your porch, a creek you recorded. Record one in the app or import what you have, and with Pro, Effugium Aura helps it loop seamlessly. A few free sounds come with it to start you off.</p></div>
         <!-- What's Pro, said on each card (Andrew, 2026-12-23, card x04 A; the words are the website audit's card 1): a
              gold PRO tag only on a card that's all Pro, and a clause on a card that's mostly Free. -->
         <div><h3>All around you</h3><p>Put each sound in front of you, behind you or to either side, with a Low tones spot for deep sounds. Pro adds the positions between, above and below. With headphones, each one sounds like it's where you put it.</p></div>
@@ -293,13 +270,13 @@
 
     <section class="wrap idea" id="seamless" aria-labelledby="seamless-title">
       <h2 id="seamless-title" style="font-size: 36px; margin-bottom: 12px">Seamless loops</h2>
-      <p class="lede">A sound that repeats all night should flow back into itself. Effugium helps find where each sound's end can join its start more seamlessly.</p>
+      <p class="lede">A sound that repeats all night should flow back into itself. Effugium Aura helps find where each sound's end can join its start more seamlessly.</p>
       <div class="post-shots">
-          <figure><video src="/effugium/media/loop-studio.mp4" data-poster="/effugium/media/loop-studio-poster.jpg" muted loop playsinline preload="none" data-lazy aria-label="Loop Studio: the sound wraps into a ring while Effugium listens through it, then offers the smoothest join, a longer loop or the whole sound"></video><img class="still" src="/effugium/media/loop-studio-poster.jpg" alt="Loop Studio: the sound wraps into a ring while Effugium listens through it, then offers the smoothest join, a longer loop or the whole sound" loading="lazy"><figcaption>Loop Studio</figcaption></figure>
-          <figure><video src="/effugium/media/recorder-seamless.mp4" data-poster="/effugium/media/recorder-seamless.jpg" muted loop playsinline preload="none" data-lazy aria-label="Make it seamless: a new recording wraps into a ring, Effugium listens for the smoothest join and joins the ends"></video><img class="still" src="/effugium/media/recorder-seamless.jpg" alt="Make it seamless: a new recording wraps into a ring, Effugium listens for the smoothest join and joins the ends" loading="lazy"><figcaption>Make it seamless</figcaption></figure>
+          <figure><video src="/effugium/media/loop-studio.mp4" data-poster="/effugium/media/loop-studio-poster.jpg" muted loop playsinline preload="none" data-lazy aria-label="Loop Studio: the sound wraps into a ring while Effugium Aura listens through it, then offers the smoothest join, a longer loop or the whole sound"></video><img class="still" src="/effugium/media/loop-studio-poster.jpg" alt="Loop Studio: the sound wraps into a ring while Effugium Aura listens through it, then offers the smoothest join, a longer loop or the whole sound" loading="lazy"><figcaption>Loop Studio</figcaption></figure>
+          <figure><video src="/effugium/media/recorder-seamless.mp4" data-poster="/effugium/media/recorder-seamless.jpg" muted loop playsinline preload="none" data-lazy aria-label="Make it seamless: a new recording wraps into a ring, Effugium Aura listens for the smoothest join and joins the ends"></video><img class="still" src="/effugium/media/recorder-seamless.jpg" alt="Make it seamless: a new recording wraps into a ring, Effugium Aura listens for the smoothest join and joins the ends" loading="lazy"><figcaption>Make it seamless</figcaption></figure>
       </div>
       <div class="features" style="margin-top: 32px">
-        <div><h3>Make seamless</h3><p>With Pro, when you record or import a sound, Effugium offers to make it loop more seamlessly. In Free, every sound still loops on its own, with the silent ends trimmed and a short blend where it starts again. Your originals are never changed.</p></div>
+        <div><h3>Make seamless</h3><p>With Pro, when you record or import a sound, Effugium Aura offers to make it loop more seamlessly. In Free, every sound still loops on its own, with the silent ends trimmed and a short blend where it starts again. Your originals are never changed.</p></div>
         <div><h3>Loop Studio <span class="pro-tag">Pro</span></h3><p>Part of Pro. The sound wraps into a ring. Pick Smoothest join, the one that's hardest to hear, or Longer or Longest, which repeat less often. Play Before, then After, and go back to the automatic loop any time.</p></div>
         <div><h3>Trim, fade and split</h3><p>Leave out the start or the end, soften both with a fade, or split a recording at your marks into sounds of their own. Pro adds cutting and editing your sounds: cut a part out or turn it down, and the two sides join smoothly.</p></div>
       </div>
@@ -307,7 +284,7 @@
 
     <section class="wrap idea" id="visualize" aria-labelledby="visualize-title">
       <h2 id="visualize-title" style="font-size: 36px; margin-bottom: 12px">Watch your mix</h2>
-      <p class="lede">Visualize shows your sounds full screen, many ways: visualizers that follow each sound, where it is, how loud and its color, and a campfire to watch while they play. Levels is free. With Pro you get every visualizer and the scenes.</p>
+      <p class="lede">Visualize shows your sounds full screen, many ways: visualizers that follow each sound, where it is, how loud and its color, like lights through a rainy window or paper lanterns on a still lake, and two scenes to watch while they play: a campfire and a snowy village. Levels is free. With Pro you get every visualizer and both scenes.</p>
       <div class="post-shots">
           <figure><video src="/effugium/media/visualize-system.mp4" data-poster="/effugium/media/visualize-system.jpg" muted loop playsinline preload="none" data-lazy aria-label="Your system: a sun in the middle with the sounds as planets around it"></video><img class="still" src="/effugium/media/visualize-system.jpg" alt="Your system: a sun in the middle with the sounds as planets around it" loading="lazy"><figcaption>Your system</figcaption></figure>
           <figure><video src="/effugium/media/visualize-levels.mp4" data-poster="/effugium/media/visualize-levels.jpg" muted loop playsinline preload="none" data-lazy aria-label="Levels: bars rising and falling with the sounds"></video><img class="still" src="/effugium/media/visualize-levels.jpg" alt="Levels: bars rising and falling with the sounds" loading="lazy"><figcaption>Levels</figcaption></figure>
@@ -325,7 +302,8 @@
       <div class="panel beta-note">
         <!-- An h2 with an h3's look (.panel h2): a part of the page of its own, not a part of "Watch your mix" (2026-12-14). -->
         <h2>Out now on iPhone, iPad and Android</h2>
-        <p>Effugium Aura is on the <a href="https://apps.apple.com/app/id6831839400">App Store</a> for iPhone and iPad and on <a href="https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura">Google Play</a> for Android phones and tablets. On iPhone it also follows your head with AirPods, works with Siri and Shortcuts, and with Pro the Kicker can vibrate your Apple Watch.</p>
+        <p>Effugium Aura is on the <a href="https://apps.apple.com/app/id6831839400">App Store</a> for iPhone and iPad and on <a href="https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura">Google Play</a> for Android phones and tablets. On iPhone it also follows your head with AirPods, works with Siri and Shortcuts, and with Pro the Kicker can vibrate your Apple Watch. Play your mix on a TV or speaker: AirPlay on iPhone and iPad, the Cast button on Android.</p>
+        <p>What's new: <a href="/news/effugium-aura-2-0/">Effugium Aura 2.0: new visualizers, cut and loop</a>.</p>
         <p>Questions, tips and news are in the <a href="https://www.facebook.com/groups/1623208122429248">Effugium Aura Facebook group</a>.</p>
       </div>
     </section>
@@ -355,12 +333,16 @@
     <section class="wrap guide-links-section" aria-labelledby="eff-guides">
       <h2 id="eff-guides">Guides</h2>
       <ul class="guide-links">
-        <li><a href="/journal/sleep-sounds-on-apple-watch/">Sleep sounds on Apple Watch</a></li>
+        <li><a href="/journal/sleep-sounds-on-apple-watch/">Sleep sounds with Apple Watch (with iPhone)</a></li>
         <li><a href="/journal/white-noise-for-snoring-partner/">White noise for snoring</a></li>
         <li><a href="/journal/white-vs-pink-vs-brown-noise/">Brown vs white vs pink noise</a></li>
         <li><a href="/journal/record-your-own-sleep-sounds-iphone/">Record your own sleep sounds on iPhone</a></li>
+        <li><a href="/journal/record-sounds-android/">Record sleep sounds on Android</a></li>
+        <li><a href="/journal/record-rain-and-nature-sounds/">Record rain and nature sounds on your phone</a></li>
         <li><a href="/journal/seamless-audio-loop/">Make a seamless audio loop</a></li>
-        <li><a href="/journal/spatial-audio-sleep-sounds/">Spatial audio sleep sounds</a></li>
+        <li><a href="/journal/build-your-own-soundscape/">Build your own soundscape</a></li>
+        <li><a href="/journal/spatial-audio-sleep-sounds/">Spatial audio with AirPods and Android</a></li>
+        <li><a href="/journal/music-visualizer-your-own-sounds/">A music visualizer for your own sounds</a></li>
         <li><a href="/journal/sleep-sounds-that-fade-out/">Sleep sounds that fade out</a></li>
         <li><a href="/journal/iphone-background-sounds/">Your own sounds in iPhone Background Sounds</a></li>
       </ul>
@@ -372,7 +354,7 @@
     <section class="wrap closing" id="get">
       <span id="beta"></span>
       <h2>Get Effugium Aura</h2>
-      <p>Free to start, on iPhone and iPad (with an Apple Watch app) and on Android phones and tablets.</p>
+      <p>Free to start, on iPhone (with an Apple Watch app) and iPad, and on Android phones and tablets.</p>
       <div class="actions store-badges"><a class="store-badge app-store" href="https://apps.apple.com/app/id6831839400"><img src="/images/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a><a class="store-badge google-play" href="https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura"><img src="/images/badges/google-play.png" alt="Get it on Google Play" width="646" height="250"></a></div>
       <!-- One plain line about rating the app (Andrew, 2026-12-13, decisions card v04 B); the Journal's posts end with the same line. -->
       <p class="small rating-note">If Effugium Aura is useful to you, a rating on the <a href="https://apps.apple.com/app/id6831839400">App Store</a> or <a href="https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura">Google Play</a> helps other people find it.</p>

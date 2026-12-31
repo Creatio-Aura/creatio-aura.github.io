@@ -4,6 +4,7 @@ description: How people practise with a lucid dreaming cue, sound or vibration, 
 summary: A soft sound, a tap on your wrist, or both, on a timer you set: for lucid dream practice, and for meditating without drifting off.
 date: 2026-11-17
 updated: 2026-12-13
+related: meditation-interval-bell, sleep-sounds-on-apple-watch, sleep-sounds-that-fade-out
 kind: guide
 project: effugium
 topic: timers
@@ -70,14 +71,14 @@ It's your choice, and you can change it any night.
 
 Effugium Aura is out now on iPhone and Android, and its Kicker plays a cue for you: a sound, a vibration or both, on a timer you set, above whatever else is playing. The Kicker is part of Pro. Here's how to try it as a lucid dreaming cue:
 
-1. **Pick or make a quiet soundscape, and press Play.** The Kicker plays while the mix is playing, in Flat or Gravity.
+1. **Pick or make a quiet soundscape, and press Play.** The Kicker plays while the mix is playing, in Flat or Gravity. With Pro and an Apple Watch (with iPhone), the Kicker on your watch can also tap your wrist on its own, with no mix playing.
 2. **Under the picture, tap Kicker, then Add.**
 3. **Choose Sound, Vibrate or Both.** On an iPhone with an Apple Watch paired, you can vibrate the phone, the watch or both. On Android, it vibrates the phone.
 4. **Pick a sound, like the Singing bowl or Wind chimes.**
 5. **Set How often**, from every minute up to every two hours.
 6. **Tap Hear it now** (**Try it now** if it vibrates), **then Add the Kicker.**
 
-With Both, you can have the vibration come a few seconds before the sound, as a heads-up. If you chose your watch, tap **Allow notifications** when asked: the taps arrive as quiet notifications. If you use Sleep Focus, add Effugium under Apps in Settings, Focus, Sleep, or the taps wait until morning.
+With Both, you can have the vibration come a few seconds before the sound, as a heads-up. If you chose your watch, tap **Allow notifications** when asked: the taps arrive as quiet notifications. If you use Sleep Focus, add Effugium Aura under Apps in Settings, Focus, Sleep, or the taps wait until morning.
 
 If you also set a sleep timer, the Kicker stops when the mix does, so leave the timer off for cues all night.
 

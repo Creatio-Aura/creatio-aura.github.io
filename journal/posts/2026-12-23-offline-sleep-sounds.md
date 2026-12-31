@@ -52,7 +52,7 @@ The sound you'd most like on a trip is often one from home: your fan, the heater
 
 - **On a plane:** turn on Airplane Mode when the crew asks, then check your earbuds are connected (step 4 above). Wired headphones need no Bluetooth at all.
 - **In a tent or a cabin with no charger:** charge the phone fully and bring a power bank. Low Power Mode on iPhone (in **Settings** > **Battery**) or Battery Saver on Android stretches the battery further.
-- **Sharing a tent or a room:** play it through earbuds so only you hear it. If it's someone's snoring you'd like to cover, see [White noise for snoring](/journal/white-noise-for-snoring-partner/).
+- **Sharing a tent or a room:** play it through earbuds so only you hear it. If someone snores, see [White noise for snoring](/journal/white-noise-for-snoring-partner/).
 
 ## How to choose
 

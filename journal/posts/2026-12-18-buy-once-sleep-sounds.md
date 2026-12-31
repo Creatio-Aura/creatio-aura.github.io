@@ -37,12 +37,12 @@ From each app's US App Store page, checked 17 December 2026. Prices change, so c
 | App | Free version | What it sells | Pay once? |
 |---|---|---|---|
 | Effugium Aura | Yes, no ads | Pro: $8 a month, or Lifetime $60 once (launch price until 31 January, then $80) | Yes, Lifetime |
-| White Noise Lite | Yes, with ads | A paid full version that removes ads; its page lists no prices | The full version, says its listing |
-| Rain Rain Sleep Sounds | Yes, with a banner ad | Premium $9.99 a month or $29.99 to $35.99 a year; sound packs $4.99 each | Sound packs only |
-| BetterSleep | Free to download | Premium $11.99 to $99.99; with its sleep tracker $52.99 to $69.99 | Not on its listing |
-| Calm | Free to download | Calm Premium $14.99 to $79.99 | Not on its listing |
+| [White Noise Lite](/compare/white-noise-lite/) | Yes, with ads | A paid full version that removes ads; its page lists no prices | The full version, says its listing |
+| [Rain Rain Sleep Sounds](/compare/rain-rain/) | Yes, with a banner ad | Premium $9.99 a month or $29.99 to $35.99 a year; sound packs $4.99 each | Sound packs only |
+| [BetterSleep](/compare/bettersleep/) | Free to download | Premium $11.99 to $99.99; with its sleep tracker $52.99 to $69.99 | Not on its listing |
+| [Calm](/compare/calm/) | Free to download | Calm Premium $14.99 to $79.99 | Not on its listing |
 
-"Not on its listing" means we didn't see a one-time option on its App Store page, not that one never exists. For a side-by-side of each, see our [comparisons](/compare/).
+"Not on its listing" means we didn't see a one-time option on its App Store page, not that one never exists. For a side-by-side of each, see [Effugium Aura compared with other sleep sound apps](/compare/).
 
 ## Free options already on your phone
 

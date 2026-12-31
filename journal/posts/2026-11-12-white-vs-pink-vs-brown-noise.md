@@ -3,7 +3,7 @@ title: "Brown vs white vs pink noise: what's the difference?"
 description: Brown noise vs white noise vs pink, side by side: what each one sounds like, which sounds each covers, and how to pick and mix yours on your phone.
 summary: Hiss, rain or rumble. What the noise colors mean, and a simple way to pick yours.
 date: 2026-11-12
-related: white-noise-for-snoring-partner
+related: white-noise-for-snoring-partner, build-your-own-soundscape, white-noise-machine-app-your-own-sounds
 updated: 2026-12-17
 kind: guide
 project: effugium
@@ -51,7 +51,7 @@ You may come across grey, green or blue noise too. Grey noise is tuned so every 
 1. **Think about what you want to cover.** Noise covers a sound best when it shares its pitch. Voices, birds or a TV next door are higher sounds, so try white or pink. Traffic, a neighbor's bass or a furnace are low sounds, so try brown.
 2. **Listen side by side.** Play each one for a minute at about the same volume, and keep the one you like.
 3. **Set the volume yourself.** Use the lowest level that covers what you want covered, and keep a speaker away from your head.
-4. **Mix them, if you like.** A low brown noise underneath with rain on top is a common mix. There are no rules.
+4. **Mix them, if you like.** A low brown noise underneath with rain on top is a common mix. There are no rules. Here's how to [create your own soundscape](/journal/build-your-own-soundscape/).
 5. **Choose how long it plays:** all night, or a timer that stops it or fades it out.
 
 For a baby's room, keep the machine well away from the crib and the volume low. For a partner's snoring, see [White noise for snoring](/journal/white-noise-for-snoring-partner/): which noise to start with, earbuds or a speaker, and how loud.

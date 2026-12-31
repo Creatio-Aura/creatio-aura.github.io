@@ -1,12 +1,13 @@
 ---
-title: "Sleep sounds on Apple Watch, from your wrist (2026)"
-description: How to control white noise and sleep sounds from your Apple Watch at night, put them on your watch face, and set Focus so the watch stays quiet.
+title: "Sleep sounds on Apple Watch: control them from your wrist (2026)"
+description: "Your iPhone plays the sound and your Apple Watch controls it: play, pause and volume from your wrist, a sleep timer with some apps, and which Focus to use."
 summary: Play, pause, the volume and a sleep timer from your wrist, without picking up your phone: how sleep sounds work with an Apple Watch.
 date: 2026-12-08
 related: sleep-sounds-that-fade-out, white-noise-for-snoring-partner
-updated: 2026-12-17
+updated: 2026-12-30
 kind: guide
 project: effugium
+featured: true
 topic: timers
 guide_topic: watch
 quick_answer: Your iPhone plays the sound and your Apple Watch controls it. For any app, open Now Playing on the watch to play, pause and turn the Digital Crown for the volume. A sleep sounds app with its own watch app can do more from your wrist, like a sleep timer and a complication on your watch face. Effugium Aura's watch app does both.
@@ -73,13 +74,13 @@ Effugium Aura is out now on iPhone and Android, and on iPhone it comes with an A
 1. **Open Effugium Aura on your iPhone, then on your watch.** If the watch asks you to, open the app on your iPhone first.
 2. **Play or pause** on the watch, and **turn the Digital Crown** for the volume. It's your iPhone's own volume.
 3. **Pick a soundscape.** Your soundscapes are listed on the watch, with your favourites starred. Tap one to play it.
-4. **Set the sleep timer.** Tap **Sleep** and pick 15 or 30 minutes, 1 or 2 hours, or Off. The mix fades out at the end, then stops. While it plays, **Fade out now** is there too.
+4. **Set the sleep timer.** Tap **Sleep** and pick 15 or 30 minutes, 1 or 2 hours, or Off. The mix [fades out at the end](/journal/sleep-sounds-that-fade-out/), then stops. While it plays, **Fade out now** is there too.
 5. **Add it to your watch face.** The complication shows the soundscape's name, Playing or Paused, and the sleep timer counting down. Tap it to open the watch app.
 6. **On Series 9, Ultra 2 and newer**, a double tap plays and pauses, outside Sleep Focus.
 
 With Pro, the watch does two more things:
 
-- **The Kicker on your wrist:** set the Kicker to vibrate your watch, a tap every few minutes, and feel it while your iPhone is locked. See [A meditation bell on a timer](/journal/meditation-interval-bell/) for how to set one up. Some people also practise with a tap like this at night, as a [lucid dreaming cue](/journal/lucid-dreaming-cues/).
+- **The Kicker on your wrist:** set the Kicker to vibrate your watch, a tap every few minutes, and feel it while your iPhone is locked. Since 2.0, the Kicker on your watch can also tap your wrist on its own, every few minutes for as long as you set, with no mix playing. See [A meditation bell on a timer](/journal/meditation-interval-bell/) for how to set one up. Some people also practise with a tap like this at night, as a [lucid dreaming cue](/journal/lucid-dreaming-cues/).
 - **The field recorder:** with the recorder open on your iPhone, the watch shows **Record**, then **Stop** with the take's time, so once the recorder is open you can start and stop it from your wrist. A double tap presses Record or Stop too.
 
 The Apple Watch app is for iPhone. On Android, the playback controls in your notifications play and pause your mix.

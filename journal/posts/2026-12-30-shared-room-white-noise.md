@@ -103,7 +103,7 @@ Effugium Aura is a sound machine app for iPhone and Android that plays white noi
 1. **Tap +** under the circle, open the **Noise** folder, and drag **White** or **Pink** onto **Front**. For your fan from home, tap **Record** or **Import** instead.
 2. **Check the switch in the top bar:** **3D** for earbuds, or **Speaker** for a speaker. Tap it to change.
 3. **Press Play** and set the volume. It fades in gently.
-4. **On earbuds, add a second sound if you like**, such as Rain on **Behind**. Each one plays from its own place around you.
+4. **On earbuds, add a second sound if you like**, such as Rain on **Behind**. Each one plays from its own place around you. [Spatial audio on AirPods and Android](/journal/spatial-audio-sleep-sounds/) explains how that works.
 5. **Below your sounds, tap Sleep timer** and pick a length. A timer of 30 minutes or more fades out over its last 10. Or leave it off, and it plays all night. The timer can also end with a soft bell; leave that off if someone's asleep near you.
 6. **Lock your phone.** To pause it later, use the lock screen. On iPhone, **Fade out now** is there too, and fades the mix over a minute.
 

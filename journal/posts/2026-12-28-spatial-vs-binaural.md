@@ -35,7 +35,7 @@ There are two common ways to get it:
 - **Your phone's own setting**, with films, shows and songs made for it. On iPhone, that's Spatial Audio in Control Center with AirPods.
 - **An app that places each sound itself**, so you choose where the rain goes.
 
-[Spatial audio sleep sounds](/journal/spatial-audio-sleep-sounds/) has the steps for AirPods, Pixel and Galaxy, and explains head tracking and 8D audio.
+[Spatial audio on Android and with AirPods](/journal/spatial-audio-sleep-sounds/) has the steps for AirPods, Pixel and Galaxy, and explains head tracking and 8D audio.
 
 ## What binaural beats are
 
@@ -84,7 +84,7 @@ Effugium Aura does both on iPhone and Android: it places your sounds around you,
 2. **Place a sound.** Tap **+** under the circle, open the **Water** folder, and drag **Rain** onto **Behind**. Press **Play**.
 3. **Add a beat.** Tap **+** again, open the **Binaural** folder, and drag a beat onto **Left** or **Right**. Its pair fills the other side.
 4. **Compare them.** Tap each one for its volume and **Mute**. Mute the beat to hear the rain on its own, then swap.
-5. **Try another speed.** There are five: **Delta** (3 beats a second), **Theta** (6), **Alpha** (10), **Beta** (16) and **Gamma** (40). **Journey**, in the same folder, moves from one to the next over the minutes you set.
+5. **Try another speed.** There are five: **Delta** (3 beats a second), **Theta** (6), **Alpha** (10), **Beta** (16) and **Gamma** (40). **Journey**, in the same folder, moves from one to the next over the minutes you set. Or set your own rate and tone.
 6. **Move the rain.** Drag it to **Front** and listen for the change. The beat stays where it is: it doesn't move or orbit.
 
 All five beats and journeys are in Free, along with five positions: Front, Right, Behind, Left and Low tones. All 15 positions, with above and below, are part of Pro.
@@ -99,7 +99,7 @@ Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) fo
 They overlap. Spatial audio is the wider name for sound placed around you, on headphones or on several speakers. Binaural audio is sound made for two ears, so it's how spatial audio usually reaches you on headphones. Binaural beats are something else: two tones and a pulse.
 
 ### Do binaural beats need headphones?
-Yes, with one side in each ear. On a speaker, both ears hear both tones. They mix in the air, and you may hear a pulse, but it isn't a binaural beat. In Effugium Aura, set to **Speaker**, the same beat plays as a soft pulse from both sides.
+Yes, with one side in each ear. On a speaker, both ears hear both tones. They mix in the air, and you may hear a pulse, but it isn't a binaural beat. In Effugium Aura, you can choose how a beat plays: for headphones, or as a soft or sharp pulse on speakers.
 
 ### Do I need AirPods, or a Spatial Audio setting, for binaural beats?
 No. Any headphones that play left and right separately will do, wired or wireless. The beat is already in the two tones, so there's no setting to turn on.

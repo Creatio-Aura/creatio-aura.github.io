@@ -3,6 +3,7 @@ title: "A meditation audio player for your own recordings, with a timer"
 description: How to play your own meditation audio on your phone, from a guided recording to a sound you recorded, with a timer that ends your sit and a bell if you like.
 summary: Guided tracks, music, or your own sounds on a loop: how to play your meditation audio with a timer, and which kind of player fits.
 date: 2026-11-15
+related: meditation-interval-bell, sleep-sounds-that-fade-out, music-visualizer-your-own-sounds
 updated: 2026-12-13
 kind: guide
 project: effugium

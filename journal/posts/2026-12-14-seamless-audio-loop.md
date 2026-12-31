@@ -1,8 +1,10 @@
 ---
-title: How to make a seamless audio loop from your own recording
-description: Why a looped recording clicks, gaps or jumps, how to make a clean join by hand in any audio editor, and how to loop rain or a fan on your phone.
+title: How to make a seamless audio loop (no click or gap)
+description: Why a loop clicks, gaps or jumps where it repeats, how to make a clean join by hand in any audio editor, and how long to make a loop of rain, a fan or a hum.
 summary: Why a loop clicks or gaps, how to fix the join by hand in any editor, and how long a loop should be for rain, a fan or a hum.
 date: 2026-12-14
+updated: 2026-12-30
+related: record-your-fan-noise, record-rain-and-nature-sounds, build-your-own-soundscape
 kind: guide
 project: effugium
 topic: machine
@@ -75,7 +77,7 @@ Effugium Aura records, loops and plays your own sounds in one place. In Free, ev
 
 1. Record with the field recorder, or tap **+** under the circle, then **Import**, to bring in a recording you already have. A recording needs 4 seconds or more to make it loop.
 2. After you stop, tap **Make it seamless**. The recording wraps into a ring, and the loop helper finds where the end can flow back into the start. Tap the middle of the ring to hear it going round, **Hear the join** to hear the moment it starts again, and **Blend** to set how gently it fades across.
-3. For more control, open the ☰ menu, then **Loop Studio**, and pick a sound. Choose where it should join, such as **Smoothest join**, the hardest to hear, or **Longer** and **Longest**, which repeat less often. If the sound has a bark or a bang in it, **Without the sudden sounds** leaves it out. Play **Before**, then **After**, to hear the difference.
+3. For more control, open the ☰ menu, then **Loop Studio**, and pick a sound. Since 2.0, **Make it seamless** on a sound of yours opens Loop Studio too. Choose where it should join, such as **Smoothest join**, the hardest to hear, or **Longer** and **Longest**, which repeat less often. If the sound has a bark or a bang in it, **Without the sudden sounds** leaves it out. Play **Before**, then **After**, to hear the difference.
 4. Under **Blend at the join**, pick **Steady level** for rain, wind and fans, or **Exact match** for steady hums and tones. Then tap **Use this loop**.
 
 <div class="post-shots">

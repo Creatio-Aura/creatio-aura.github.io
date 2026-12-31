@@ -607,6 +607,15 @@ function shortCampaign(name) {
 const campaignsSeen = new Map(); // campaign name -> page, so two pages never share one
 const appStoreRe = STORE.appStoreId ? new RegExp(`href="https://apps\\.apple\\.com/app/id${STORE.appStoreId}"`, 'g') : null;
 const playRe = STORE.playId ? new RegExp(`href="https://play\\.google\\.com/store/apps/details\\?id=${STORE.playId.replace(/\./g, '\\.')}"`, 'g') : null;
+// Taps on our store badges and links (Andrew, 2026-12-31: "yes we need to start tracking badge clicks"). The links still
+// go straight to the stores; as one is tapped (or middle-clicked), the page sends its campaign name, the store, and
+// badge or link to the sign-up service (config.storeLinks.tapService; worker/src/badges.ts), which adds 1 to that
+// day's count and keeps nothing else. A text body, so no preflight; sendBeacon survives the page closing. Only our own
+// app's links count: the compare pages link to other apps too.
+const TAPS = STORE.tapService || '';
+const ourAppleRe = STORE.appStoreId ? new RegExp(`apps\\.apple\\.com/app/(?:apple-store/)?id${STORE.appStoreId}`) : null;
+const ourPlayRe = STORE.playId ? new RegExp(`play\\.google\\.com/store/apps/details\\?id=${STORE.playId.replace(/\./g, '\\.')}(?:&|$)`) : null;
+const tapScript = (ct) => !TAPS || !ourAppleRe || !ourPlayRe ? '' : `<script data-store-taps>/* Store taps: this page, the store, badge or link. No cookies, nothing about you (see /privacy/). */(function(){var u=${JSON.stringify(TAPS)},c=${JSON.stringify(ct)},A=${JSON.stringify(ourAppleRe.source)},P=${JSON.stringify(ourPlayRe.source)};function t(e){if(e.type==="auxclick"&&e.button!==1)return;var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.href||"",s=new RegExp(A).test(h)?"appstore":new RegExp(P).test(h)?"play":"";if(!s)return;var b=JSON.stringify({c:c,s:s,p:/(^|\\s)store-badge(\\s|$)/.test(a.className)?"badge":"link"});try{if(!(navigator.sendBeacon&&navigator.sendBeacon(u,b)))fetch(u,{method:"POST",body:b,keepalive:true,mode:"no-cors"})}catch(_){}}document.addEventListener("click",t,true);document.addEventListener("auxclick",t,true)})();</script>\n`;
 const beacon = CF ? `<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: CF })}'></script>\n` : '';
 for (const rel of readdirSync(OUT, { recursive: true })) {
   if (!rel.endsWith('.html')) continue;
@@ -636,6 +645,11 @@ for (const rel of readdirSync(OUT, { recursive: true })) {
     const source = STORE.utmSource || 'creatio-aura.com';
     const ref = encodeURIComponent(`utm_source=${source}&utm_medium=website&utm_campaign=${ct}`);
     out = out.replace(playRe, `href="https://play.google.com/store/apps/details?id=${STORE.playId}&amp;utm_source=${encodeURIComponent(source)}&amp;utm_medium=website&amp;utm_campaign=${ct}&amp;referrer=${ref}"`);
+  }
+  const taps = tapScript(ct);
+  if (taps && !out.includes('data-store-taps') && ((ourAppleRe && ourAppleRe.test(out)) || (ourPlayRe && ourPlayRe.test(out)))) {
+    if (!/<\/body>/i.test(out)) throw new Error(`${rel} has no </body> to put the store tap counter before`);
+    out = out.replace(/<\/body>/i, `${taps}</body>`);
   }
   if (beacon && !out.includes('static.cloudflareinsights.com')) {
     if (!/<\/body>/i.test(out)) throw new Error(`${rel} has no </body> to put the visit counter before`);

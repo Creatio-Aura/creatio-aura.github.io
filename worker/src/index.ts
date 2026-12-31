@@ -42,6 +42,7 @@ import { guests } from "./guests";
 import { appleNotice, googleNotice } from "./sales";
 import { internal } from "./play";
 import { tryRoute } from "./try";
+import { badgeTap } from "./badges";
 import { waitlistConfirm, waitlistLeave, waitlists, waitlistSignup } from "./waitlist";
 import {
   announcementEmail,
@@ -279,6 +280,8 @@ export default {
     }
     try {
       if (url.pathname === "/signup") return await signup(env, request, body, okOrigin);
+      // A tap on a store badge or store link on our site (badges.ts): counts only, nothing about who tapped.
+      if (url.pathname === "/badge") return await badgeTap(env, request, body, cors(okOrigin));
       if (url.pathname === "/waitlist") return await waitlistSignup(env, request, body, cors(okOrigin), limits(env).signups);
       if (url.pathname === "/feedback") return await feedback(env, request, body, cors(okOrigin), ctx, limits(env).feedback);
       // Guest creators, from the online creator (on the same site).

@@ -138,6 +138,8 @@
     "appStorePt": "129741885",
     "playId": "com.creatioaura.effugiumaura",
     "utmSource": "creatio-aura.com",
+    "tapService": "https://creatio-aura-beta.creatio-aura.workers.dev/badge",
+    "tapNote": "build.mjs adds a small script to every page with our store links: as one is tapped, it sends the page's campaign name, the store, and badge or link to tapService, which adds 1 to that day's count (worker/src/badges.ts; Andrew, 2026-12-31: \"yes we need to start tracking badge clicks\"). No cookies, nothing about who tapped. Remove tapService to turn it off.",
     "note": "build.mjs tags every App Store and Google Play link with the page it's on (ct / utm_campaign). appStorePt is our provider token from App Store Connect (App Analytics > Campaign generator, pt=); App Store links stay plain until it's set."
   },
   "webAnalytics": {

@@ -1,0 +1,104 @@
+/* The BackTick page (/backtick/), on top of styles.css. BackTick's own colours are the app's "Amber ribbon": amber for
+   marks, green for done (the icon's ribbon and dots). Laid out like the Effugium page: a hero, then centred sections. */
+.bt-page { --bt: #f7b955; --bt-deep: #ec9632; --bt-done: #4cba84; --bt-ink: #1d1205; }
+
+/* Hero: the words on the left, the Mac app on the right (above the words' end on a phone) */
+.bt-hero { align-items: center; }
+@media (min-width: 960px) { .bt-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); } }
+.bt-hero-text { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.bt-icon { display: block; width: 112px; height: 112px; margin: -10px 0 -14px -10px; }
+.project-hero h1.bt-title { color: var(--bt); }
+.bt-lede { max-width: 34em; }
+.bt-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.bt-actions .button { white-space: nowrap; }
+.button.bt-buy { background: var(--bt); color: var(--bt-ink); }
+.button.bt-buy:hover { background: #ffcf7d; color: var(--bt-ink); }
+.bt-soon { display: flex; gap: 10px; align-items: baseline; font-size: 16px; font-weight: 700; color: var(--text); margin-top: -4px; }
+.bt-soon::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--bt); box-shadow: 0 0 10px 2px rgba(247, 185, 85, 0.5); transform: translateY(-1px); }
+.project-hero p.bt-free-line { font-size: 16px; color: var(--text-soft); }
+.bt-free-line a { font-weight: 700; white-space: nowrap; }
+
+/* A screen of the Mac app, in a dark frame like its window */
+.bt-window { margin: 0; min-width: 0; }
+.bt-window img { display: block; width: 100%; height: auto; border-radius: 14px; background: #1e1e20; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(237, 231, 246, 0.14); }
+.bt-credit { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+.bt-credit a { color: var(--text-soft); }
+.bt-wide { max-width: 1040px; margin: 0 auto; }
+
+/* Sections, centred as on the Effugium page */
+.bt-page .idea { text-align: center; }
+.bt-page .idea > h2 { font-size: 36px; margin-bottom: 12px; text-wrap: balance; }
+.bt-page .idea .lede { margin-left: auto; margin-right: auto; }
+.bt-page .idea .features { max-width: 1100px; margin-left: auto; margin-right: auto; }
+.bt-page .features.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px 32px; }
+.bt-page .features .pro-tag { color: var(--bt); border-color: var(--bt); }
+
+/* How it works: three steps, each with its picture */
+.bt-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; text-align: left; }
+.bt-step { display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 24px; border-radius: 24px; background: var(--card); border: 2px solid var(--card-line); }
+.bt-step-pic { display: grid; place-items: center; aspect-ratio: 16 / 9; margin-bottom: 8px; padding: 16px; border-radius: 16px; background: radial-gradient(120% 120% at 50% 0%, #2b2440, #0f0c18 70%); overflow: hidden; }
+.bt-step-pic img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 12px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
+.bt-step-head { display: flex; align-items: center; gap: 12px; padding: 0 6px; }
+.bt-step .n { flex: none; width: 32px; height: 32px; border-radius: 16px; display: grid; place-items: center; font-weight: 700; font-size: 15px; background: rgba(247, 185, 85, 0.16); color: var(--bt); }
+.bt-step h3 { font-size: 22px; }
+.bt-step p { padding: 0 6px; color: var(--text-soft); font-size: 16px; }
+kbd { display: inline-block; min-width: 1.6em; padding: 0 0.45em; border-radius: 6px; border: 1px solid #4a3f5e; border-bottom-width: 2px; background: #241d38; color: var(--text); font-family: var(--sans); font-size: 0.86em; font-weight: 700; line-height: 1.5; text-align: center; white-space: nowrap; }
+
+/* A picture beside its words (the courses, the browser popup) */
+.bt-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px 56px; align-items: center; max-width: 1040px; margin: 48px auto 0; text-align: left; }
+.bt-split.flip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.bt-split.flip > :first-child { order: 2; }
+.bt-split h3 { font-size: 26px; margin-bottom: 10px; }
+.bt-split p { color: var(--text-soft); }
+.bt-split p + p { margin-top: 10px; }
+.bt-split .features { margin-top: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); text-align: left; }
+.bt-split .features h3 { font-size: 20px; margin-bottom: 6px; }
+.bt-shot { margin: 0; }
+.bt-shot img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(237, 231, 246, 0.14); }
+.bt-shot.popup { max-width: 360px; margin: 0 auto; }
+.bt-shot.popup img { border-radius: 18px; }
+.bt-shot figcaption { margin-top: 10px; font-size: 14px; color: var(--text-muted); text-align: center; }
+
+/* Price: Free and the $4.99 unlock side by side */
+.bt-price { padding-top: 72px; padding-bottom: 40px; text-align: center; }
+.bt-price > h2 { font-size: clamp(32px, 4.6vw, 44px); margin-bottom: 12px; }
+.bt-price > .lede { font-size: 20px; color: var(--text-soft); max-width: 640px; margin: 0 auto 32px; }
+.bt-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; max-width: 880px; margin: 0 auto; text-align: left; }
+.bt-plan { display: flex; flex-direction: column; gap: 14px; padding: 30px; border-radius: 26px; background: var(--card); border: 2px solid var(--card-line); }
+.bt-plan.unlock { border-color: rgba(247, 185, 85, 0.55); background: radial-gradient(120% 100% at 0% 0%, rgba(247, 185, 85, 0.12), transparent 60%), var(--card); box-shadow: 0 30px 80px -30px rgba(247, 185, 85, 0.3); }
+.bt-plan h3 { font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+.bt-plan.unlock h3 { color: var(--bt); }
+.bt-plan .price { font-family: var(--serif); font-variation-settings: "SOFT" 100; font-weight: 650; font-size: 52px; line-height: 1; color: var(--text); }
+.bt-plan .price small { font-family: var(--sans); font-size: 18px; font-weight: 700; color: var(--text-soft); margin-left: 6px; }
+.bt-plan .sum { color: var(--text-soft); }
+.bt-plan ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.bt-plan li { position: relative; padding-left: 28px; color: var(--text-soft); }
+.bt-plan li::before { content: ""; position: absolute; left: 2px; top: 0.42em; width: 14px; height: 14px; border-radius: 4px; background: var(--bt-done); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.4l3 3 6-6.6' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.4l3 3 6-6.6' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.bt-plan.unlock li::before { background: var(--bt); }
+.bt-no { margin-top: 26px; font-weight: 700; font-size: 18px; color: var(--text); }
+.bt-how-to-buy { max-width: 700px; margin: 14px auto 0; color: var(--text-soft); }
+.bt-how-to-buy + .bt-how-to-buy { margin-top: 10px; }
+
+/* What you need */
+.bt-needs { max-width: 880px; margin: 40px auto 0; text-align: left; }
+.bt-needs h3 { font-size: 24px; margin-bottom: 12px; }
+.bt-needs ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; color: var(--text-soft); }
+.bt-needs p { margin-top: 12px; font-size: 15px; color: var(--text-muted); }
+
+/* The closing */
+.bt-page .closing .bt-actions { justify-content: center; }
+.bt-page .closing .bt-soon { justify-content: center; text-align: left; }
+.bt-page .closing .small a { color: var(--text-soft); }
+
+@media (max-width: 860px) {
+  .bt-split, .bt-split.flip { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .bt-split.flip > :first-child { order: 0; }
+}
+@media (max-width: 560px) {
+  .bt-icon { width: 88px; height: 88px; margin: -8px 0 -12px -8px; }
+  .bt-page .idea > h2 { font-size: 30px; }
+  .bt-plan { padding: 24px 22px; }
+  .bt-plan .price { font-size: 44px; }
+  .bt-actions { align-self: stretch; justify-content: center; }
+  .bt-actions .button { flex: 1 1 150px; padding: 0 16px; }
+}

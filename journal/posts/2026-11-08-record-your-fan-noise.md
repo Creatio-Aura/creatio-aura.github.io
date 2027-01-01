@@ -99,7 +99,7 @@ There's no account, and we never receive your recordings. We'd like to hear how 
 - Can you hear the join, or does it sound like the real fan?
 - Did it keep playing with the screen locked, all the way through?
 
-Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu, tap **Help and feedback**, then **Send feedback**.
 
 ## Questions people ask
 

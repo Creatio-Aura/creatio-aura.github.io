@@ -1,5 +1,5 @@
 ---
-title: "Sleep sounds on Apple Watch: control them from your wrist (2026)"
+title: "Sleep sounds on Apple Watch: control them from your wrist (2027)"
 description: "Your iPhone plays the sound and your Apple Watch controls it: play, pause and volume from your wrist, a sleep timer with some apps, and which Focus to use."
 summary: Play, pause, the volume and a sleep timer from your wrist, without picking up your phone: how sleep sounds work with an Apple Watch.
 date: 2026-12-08
@@ -85,7 +85,7 @@ With Pro, the watch does two more things:
 
 The Apple Watch app is for iPhone. On Android, the playback controls in your notifications play and pause your mix.
 
-Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu, tap **Help and feedback**, then **Send feedback**.
 
 ## Questions people ask
 

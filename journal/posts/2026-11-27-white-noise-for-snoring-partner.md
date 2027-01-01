@@ -1,5 +1,5 @@
 ---
-title: "White noise for snoring: what to play, and how (2026)"
+title: "White noise for snoring: what to play, and how (2027)"
 description: Brown, pink or white noise for a partner's snoring: which to try first, earbuds or a speaker, how loud, and how to keep it playing all night on your phone.
 summary: Which noise to try for a partner's snoring, earbuds or a speaker, how loud, and how to set your phone up for the night.
 date: 2026-11-27
@@ -76,7 +76,7 @@ We'd like to hear how it went:
 - Did it play all night with your phone locked?
 - What would make it easier to set up at bedtime?
 
-Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu, tap **Help and feedback**, then **Send feedback**.
 
 ## Questions people ask
 

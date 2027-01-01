@@ -93,7 +93,7 @@ We'd like to hear how it went:
 - If you sat with Do Not Disturb or another Focus on, did the taps still reach your watch?
 - Was anything about setting it up confusing?
 
-Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu, tap **Help and feedback**, then **Send feedback**.
 
 ## Questions people ask
 
@@ -113,7 +113,7 @@ One you like hearing. Many people choose a singing bowl or a soft bell that ring
 Yes, with an app that taps it on a timer. Put the watch in Silent Mode to keep the taps and mute the chimes; Do Not Disturb stops both, so check that the taps get through. In Effugium Aura, the Kicker can vibrate your Apple Watch while your iPhone is locked. Try it and tell us whether every tap arrived.
 
 ### Will the bell ring with my phone locked?
-That depends on the app, so try a short sit with the screen locked before a long one. In Effugium Aura, if a bell didn't come, tell us with Send feedback, in the app's ☰ menu.
+That depends on the app, so try a short sit with the screen locked before a long one. In Effugium Aura, if a bell didn't come, tell us with Send feedback, under Help and feedback in the app's ☰ menu.
 
 ### Can I meditate with rain or other sounds playing?
 Yes, if you like. Keep them low, and let the bell ring above them.

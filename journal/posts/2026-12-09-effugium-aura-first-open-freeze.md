@@ -120,7 +120,7 @@ Nothing crashed and every screen worked on its own; it took two cards arriving a
 
 ### How do I report a problem?
 
-In the app, open the ☰ menu and tap **Send feedback**. We read every one.
+In the app, open the ☰ menu, tap **Help and feedback**, then **Send feedback**. We read every one.
 
 ## Bottom line
 
@@ -128,4 +128,4 @@ Bugs happen; how we handle them is what counts. Find the root cause, patch the h
 
 A bug every new iPhone user would hit is about the worst kind there is, and it got through because none of our tests started where a new user starts. We went from the first report to a fix submitted to Apple in about four hours, and 1.0.1 was live for everyone by morning. If Effugium Aura froze on you the first time, update and give it another go.
 
-Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu, tap **Help and feedback**, then **Send feedback**.

@@ -1,5 +1,5 @@
 ---
-title: How to record sleep sounds on Android (2026)
+title: How to record sleep sounds on Android (2027)
 description: Record a fan, rain or white noise on your Android phone with the screen off, then trim it to play all night. Steps for Pixel and other Android phones.
 summary: Which recorder your Android phone already has, how to keep it recording with the screen off, where to put the phone, and how to trim it and play it on repeat.
 date: 2026-12-18
@@ -97,7 +97,7 @@ We'd like to hear how it went:
 - Which phone do you have, and which mics did it list?
 - Did it keep recording all the way through with the screen locked?
 
-Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu, tap **Help and feedback**, then **Send feedback**.
 
 ## Questions people ask
 

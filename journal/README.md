@@ -52,7 +52,7 @@ The page adds, by itself: the byline and reading time, the quick-answer box, a c
 
 ## A guide's shape (what works for Vaultaire, in our words)
 
-1. A title someone would search, with the year when it's about a current version ("on iPhone (2026)").
+1. A title someone would search, with the year when it's about a current version ("on iPhone (2027)").
 2. The quick answer.
 3. Sections that walk through it: steps, a short table if comparing, "How to choose" when there are options.
 4. How the app does it, plainly, as one way among others.

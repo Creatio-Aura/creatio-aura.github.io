@@ -1,5 +1,5 @@
 ---
-title: "Sleep sounds that fade out instead of stopping (2026)"
+title: "Sleep sounds that fade out instead of stopping (2027)"
 description: How to make white noise or sleep sounds stop on a timer on iPhone and Android, and how to get a slow fade to silence instead of a sudden stop.
 summary: All night, a timer, or a slow fade: how to make your sleep sounds stop after you fall asleep, on iPhone and Android.
 date: 2026-11-16
@@ -77,7 +77,7 @@ We'd like to hear how it went:
 - Do the timer lengths fit your nights, with **Other** for any length?
 - Did it keep playing, and fade, with the screen locked?
 
-Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu, tap **Help and feedback**, then **Send feedback**.
 
 ## Questions people ask
 

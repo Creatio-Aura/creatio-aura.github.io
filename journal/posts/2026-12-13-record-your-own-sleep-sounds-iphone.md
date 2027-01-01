@@ -1,5 +1,5 @@
 ---
-title: How to record your own sleep sounds on iPhone (2026)
+title: How to record your own sleep sounds on iPhone (2027)
 description: Record white noise, a fan, rain or the hum of your own home on your iPhone. What's worth recording, where to put the phone, and how to play it all night.
 summary: What's worth recording, where to put your iPhone for each sound, how long to record, and how to trim it and play it on repeat.
 date: 2026-12-13
@@ -95,7 +95,7 @@ We'd like to hear how it went:
 - Did the meter help you find a good spot?
 - Which mics did your iPhone list?
 
-Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu, tap **Help and feedback**, then **Send feedback**.
 
 ## Questions people ask
 

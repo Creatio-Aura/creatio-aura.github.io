@@ -86,7 +86,7 @@ Effugium Aura records, loops and plays your own sounds in one place. In Free, ev
 
 Loop Studio also points out sudden sounds, like a bark or a car door, and tells you if one would repeat every time round.
 
-Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu, tap **Help and feedback**, then **Send feedback**.
 
 ## Questions people ask
 

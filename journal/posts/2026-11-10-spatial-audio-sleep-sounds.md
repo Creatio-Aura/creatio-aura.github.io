@@ -1,5 +1,5 @@
 ---
-title: Android and iPhone spatial audio for sleep sounds (2026)
+title: Android and iPhone spatial audio for sleep sounds (2027)
 description: Which Android phones have spatial audio, what Android 13 added, where it is on a Pixel or Galaxy, AirPods on iPhone, and how to place rain or a fan around you.
 summary: Rain behind you, the fan to your left: how spatial audio and head tracking work, and how to arrange your sounds around you.
 date: 2026-11-10
@@ -111,7 +111,7 @@ Effugium Aura is out now on iPhone and Android, and putting sounds around you is
 1. **Put on headphones**, and check the switch in the top bar says **3D**, not Speaker.
 2. **Tap +** under the circle, open a folder, and drag a sound onto a position around you: in front, behind, to either side, above or below. Free has five positions: in front, behind, left, right and Low tones. Above, below and the positions in between are part of Pro.
 3. **Add a few more**, and tap each one to set its volume. Then press **Play**.
-4. **On iPhone with AirPods** (AirPods 3 or newer, any AirPods Pro, or AirPods Max), head tracking is on from the start: your sounds stay put in the room as you turn your head. If you'd rather they turn with you, switch it off in ☰ > **Head tracking**.
+4. **On iPhone with AirPods** (AirPods 3 or newer, any AirPods Pro, or AirPods Max), head tracking is on from the start: your sounds stay put in the room as you turn your head. If you'd rather they turn with you, switch it off in ☰ > **Sleep and listening** > **Head tracking**.
 5. **Settled in a new direction?** While head tracking is following your AirPods, **⟲ Recenter audio** shows at the top. Tap it to make the way you're facing now the front, so the sounds you put ahead of you are ahead of you again.
 6. **To set a sound moving**, tap **Gravity** at the top, tap the sound, then **Orbit**.
 
@@ -122,7 +122,7 @@ We'd like to hear how it went:
 - With AirPods, did head tracking feel right in bed, or would you rather have it off? Did **Recenter audio** put the front where you wanted it?
 - On Android, does it feel like the sounds are around you, or does it need more?
 
-Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu, tap **Help and feedback**, then **Send feedback**.
 
 ## Questions people ask
 
@@ -133,7 +133,7 @@ Android 13 added spatial audio for apps, but your phone has it only if its maker
 Phone settings place sound that's made for it, such as films with 5.1 or higher audio tracks. Google's developer guide says Android doesn't spatialize stereo content by default, and most sleep sound tracks are stereo. Samsung's 360 audio also stops when the screen is off.
 
 ### Do I need to turn on Spatial Audio for Effugium Aura?
-No, on iPhone or Android. Effugium Aura places your sounds around you by itself, on any headphones, so there's no phone setting to turn on first, and your phone doesn't need spatial audio of its own. On iPhone, the Spatial Audio choice in Control Center doesn't change it either: with AirPods, the app's own ☰ > **Head tracking** is what keeps your sounds in place as you turn your head.
+No, on iPhone or Android. Effugium Aura places your sounds around you by itself, on any headphones, so there's no phone setting to turn on first, and your phone doesn't need spatial audio of its own. On iPhone, the Spatial Audio choice in Control Center doesn't change it either: with AirPods, the app's own ☰ > **Sleep and listening** > **Head tracking** is what keeps your sounds in place as you turn your head.
 
 ### Do I need AirPods for spatial audio sleep sounds?
 You need headphones or earbuds, but not always AirPods. Apple's head tracking needs AirPods that support it. Apps that place sounds themselves can work on other headphones: in Effugium Aura, your sounds are placed around you on any headphones, so tell us how yours sound.

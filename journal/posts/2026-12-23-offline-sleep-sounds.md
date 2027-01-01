@@ -1,5 +1,5 @@
 ---
-title: "Offline sleep sounds: on a plane or camping (2026)"
+title: "Offline sleep sounds: on a plane or camping (2027)"
 description: No signal on a plane or at a campsite? Which sleep sounds and white noise apps play offline, how to test one in Airplane Mode, and how to bring your own.
 summary: Which sleep sounds keep playing with no signal, a five-minute test to run before you leave, and how to take your own sounds with you.
 date: 2026-12-23
@@ -77,7 +77,7 @@ We never receive your recordings. Make seamless and Loop Studio, which help a re
 
 Tried it on a plane, in a tent or somewhere else with no signal? We'd like to know whether anything asked for a connection.
 
-Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
+Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Already using it? Tell us how it went: in the app, open the ☰ menu, tap **Help and feedback**, then **Send feedback**.
 
 ## Questions people ask
 

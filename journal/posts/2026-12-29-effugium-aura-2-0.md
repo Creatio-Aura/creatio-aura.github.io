@@ -101,7 +101,7 @@ Usage counts, where they're on, now also say whether a listen was in 3D or in Sp
 
 Update Effugium Aura from the App Store or Google Play. New to it? Get Effugium Aura on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and iPad, or [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android: it's free to start. Pro Monthly can now start with a free week, once per account. When it starts, the app offers to remind you about a day before it ends, and if you cancel at least 24 hours before the week ends, you pay nothing. After the week, Pro is $8 a month. Or pay once for Lifetime: $60 until 31 January 2027, then $80.
 
-Already using it? Tell us how it went: in the app, open the ☰ menu and tap **Send feedback**.
+Already using it? Tell us how it went: in the app, open the ☰ menu, tap **Help and feedback**, then **Send feedback**.
 
 ## Questions people ask
 

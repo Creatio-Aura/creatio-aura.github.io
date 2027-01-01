@@ -67,6 +67,6 @@ Testers have had 0.7.0 since late November.
 
 ## Testing has ended
 
-Testing ended when 1.0 came out on December 7. Thank you to everyone who tried the test versions and sent us notes. Effugium Aura is on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. To tell us how it's going, open the ☰ menu in the app and tap **Send feedback**.
+Testing ended when 1.0 came out on December 7. Thank you to everyone who tried the test versions and sent us notes. Effugium Aura is on the [App Store](https://apps.apple.com/app/id6831839400) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.creatioaura.effugiumaura) for Android. To tell us how it's going, open the ☰ menu in the app, tap **Help and feedback**, then **Send feedback**.
 
 You can also message us on [Facebook](https://www.facebook.com/creatioaura) or email [contact@creatio-aura.com](mailto:contact@creatio-aura.com).

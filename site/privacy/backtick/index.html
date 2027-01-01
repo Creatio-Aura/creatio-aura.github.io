@@ -53,9 +53,10 @@
 
     <h2>How marks get their names</h2>
     <ul>
-      <li><strong>On the Mac,</strong> Apple's on-device model names each mark when you make it. It looks at the picture on screen at that moment and any words in it, the chapter and the video's title. For your own video files, the Mac's on-device speech recognition also listens to the 30 seconds before the mark. The picture is used once, then thrown away.</li>
-      <li><strong>In Chrome,</strong> Chrome's built-in model names it on your computer, from the video's title, its chapter and, if you have captions turned on, the captions shown just before the mark.</li>
-      <li><strong>When the extension is linked to the Mac app,</strong> it asks the Mac app to name the mark instead, and hands it those words and a picture of the video at that moment. That stays inside your Mac.</li>
+      <li><strong>YouTube videos</strong> are named from the chapter and the video's title only. BackTick never takes a picture of a YouTube video or reads its captions.</li>
+      <li><strong>On the Mac,</strong> Apple's on-device model names each mark when you make it. For your own video files, it also looks at the picture on screen at that moment and any words in it, and the Mac's on-device speech recognition listens to the 30 seconds before the mark. The picture is used once, then thrown away.</li>
+      <li><strong>In Chrome,</strong> Chrome's built-in model names it on your computer, from the video's title and its chapter.</li>
+      <li><strong>When the extension is linked to the Mac app,</strong> it asks the Mac app to name the mark instead, and hands it the title and the chapter. That stays inside your Mac.</li>
       <li>None of this is sent to us or to any AI service.</li>
     </ul>
 
@@ -63,7 +64,7 @@
     <ul>
       <li>The extension and the Mac app talk only through a small link on <strong>127.0.0.1</strong>, which means this Mac only. Nothing goes over the internet.</li>
       <li>The link works only after you allow it once in the Mac app. Settings › Browsers in the Mac app lists the browsers you've allowed, each with Remove.</li>
-      <li>In Chrome, the extension works on youtube.com pages and talks to the Mac app on 127.0.0.1. It reads a page only to do its job: the video's time, title and chapters, and captions you've turned on. Your mark names are kept out of the page's reach.</li>
+      <li>In Chrome, the extension works on youtube.com pages and talks to the Mac app on 127.0.0.1. It reads a page only to do its job: the video's time, title and chapters. Your mark names are kept out of the page's reach.</li>
     </ul>
 
     <h2 id="youtube">YouTube</h2>
@@ -71,8 +72,8 @@
       <li>BackTick uses <strong>YouTube API Services</strong>.</li>
       <li>YouTube videos play in <strong>YouTube's own player</strong>: in the Mac app, YouTube's embedded player; in Chrome and Safari, youtube.com itself. So YouTube and Google see what you watch, as they do on youtube.com. YouTube's player may show YouTube's ads, and may keep YouTube's own cookies on your Mac, as it does in a browser. BackTick shows no ads of its own and lets no one else show them.</li>
       <li><strong>Find on YouTube</strong> in the Mac app opens youtube.com in a BackTick window. To YouTube, it's a visit to youtube.com.</li>
-      <li>When you add a YouTube video, the Mac app asks YouTube for its title and picture, using the video's link.</li>
-      <li><strong>Chapter titles:</strong> if you add a Google key in the Mac app (Settings › Naming), BackTick asks the YouTube Data API for the video's description, to find its chapter titles. It sends only the video's id and that key. In Chrome and Safari, chapters come from the YouTube page you're on.</li>
+      <li>When you add a YouTube video, the Mac app asks YouTube for its title, channel and picture, using the video's link. YouTube's rules let an app keep these for 30 days, so the Mac app asks again when you open the video, and in the background for any that are older. If YouTube no longer has a video, its title and channel are removed; your marks and any name you gave it stay.</li>
+      <li><strong>Chapter titles:</strong> if you add a Google key in the Mac app (Settings › Naming), BackTick asks the YouTube Data API for the video's title, channel and description, to find its chapter titles. It sends only the video's id and that key. In Chrome and Safari, chapters come from the YouTube page you're on.</li>
       <li>BackTick keeps a video's title, channel, length and chapter titles with your marks, on your computer. Remove the video from BackTick and they go with it.</li>
       <li>BackTick never asks you to sign in to Google and never gets access to your Google account, so there's nothing to revoke. If you have given an app access to your Google account, you can see it and remove it on <a href="https://security.google.com/settings/security/permissions">Google's security settings page</a>.</li>
       <li>YouTube's <a href="https://www.youtube.com/t/terms">Terms of Service</a> and the <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a> cover what YouTube and Google do.</li>

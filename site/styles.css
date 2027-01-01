@@ -128,6 +128,10 @@ a.card:hover { border-color: #5b4d78; color: var(--text); }
 .project-name.effugium { color: var(--effugium); }
 .project-name.secessio { color: var(--secessio); }
 .project-name.familia { color: var(--familia); }
+/* BackTick's amber (the app's ribbon), with its icon beside its name on the home card (2026-12-31). */
+.project-name.backtick { color: #f7b955; }
+.with-icon { display: inline-flex; align-items: center; gap: 0.16em; }
+.with-icon .project-icon { width: 1.05em; height: 1.05em; flex: none; margin: -0.06em 0 -0.06em -0.1em; }
 /* A project page's title, in the project's own colour. */
 .project-hero h1.effugium { color: var(--effugium); }
 .project-hero h1.secessio { color: var(--secessio); }
@@ -405,11 +409,12 @@ fieldset legend { margin-bottom: 10px; }
 .home .hero .button.ghost { min-height: 72px; padding: 0 40px; font-size: 21px; }
 .home .section h2, .home .journal-strip-head, .home .band .wrap, .home .band p { text-align: center; margin-left: auto; margin-right: auto; }
 .home .journal-strip-head { flex-direction: column; align-items: center; justify-content: center; }
-.home .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+/* Four projects again with BackTick (2026-12-31): two across, a 2×2 as the .cards rule above says. */
+.home .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
 .home .card, .home .journal-card { align-items: center; text-align: center; }
 .home .card-top, .home .chips { justify-content: center; }
 .home .project-name { font-size: 46px; }
-.home .with-flame { justify-content: center; }
+.home .with-flame, .home .with-icon { justify-content: center; }
 
 /* The big card */
 .eff-feature { padding-bottom: 72px; }

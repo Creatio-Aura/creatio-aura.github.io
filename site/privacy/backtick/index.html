@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BackTick privacy · Creatio Aura</title>
+  <meta name="description" content="BackTick has no account, no analytics, no ads and no tracking. Your marks stay on your Mac and in your browser, and their names are made on your own computer.">
+  <link rel="canonical" href="https://creatio-aura.com/privacy/backtick/">
+  <meta name="theme-color" content="#120f1f">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- Link previews (Messages, WhatsApp, Slack, social) and the home-screen icon. -->
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Creatio Aura">
+  <meta property="og:title" content="BackTick privacy · Creatio Aura">
+  <meta property="og:description" content="BackTick has no account, no analytics, no ads and no tracking. Your marks stay on your Mac and in your browser, and their names are made on your own computer.">
+  <meta property="og:url" content="https://creatio-aura.com/privacy/backtick/">
+  <meta property="og:image" content="https://creatio-aura.com/backtick/media/share-backtick.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BackTick: mark the moments worth coming back to. For Mac, Chrome and Safari.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="wrap site-header">
+    <a class="brand" href="/">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="brand-world"><circle cx="20" cy="20" r="17"/></clipPath><linearGradient id="brand-night" x1="0" x2="1"><stop offset="45%" stop-color="#0d0b18" stop-opacity="0.85"/><stop offset="62%" stop-color="#0d0b18" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#brand-world)"><rect width="40" height="40" fill="#1f5c66"/><path d="M7 12c3-4 9-4 11 0s0 6-3 7-2 4-5 6-6 0-6-4-1-5 3-9zM22 8c5-1 11 2 12 7s-3 6-6 6-3 4-1 8-3 6-6 4-3-7-3-12 0-11 4-13zM12 27c4-1 7 2 7 5s-3 5-6 5-5-3-4-6 1-4 3-4z" fill="#ff8a3d"/><rect width="40" height="40" fill="url(#brand-night)"/></g><path d="M20 3a17 17 0 0 1 0 34" fill="none" stroke="#ffd59a" stroke-width="1.6"/></svg>
+      Creatio Aura
+    </a>
+  </header>
+
+  <main id="main" class="wrap page">
+    <!-- BackTick's privacy notes (2026-12-31), for the Mac app, the Safari extension inside it, the Chrome extension and
+         a license bought on this website. The YouTube section has what YouTube's API Services terms ask of an app that
+         uses them: that it does, links to YouTube's Terms of Service and Google's Privacy Policy, and how to revoke
+         access. Keep it in step with the app: docs/bridge.md, the Mac app's PrivacyInfo.xcprivacy and Extension/README.md
+         ("Privacy") in ~/Projects/SignumAura. -->
+    <h1>BackTick privacy</h1>
+    <p class="lede">BackTick works on the Mac and in Chrome and Safari. There's no account, no analytics, no ads and no tracking. Your marks, notes, folders and settings are kept on your Mac and in your browser, and we never receive them. Names for your marks are made on your own computer.</p>
+    <p class="small">Last updated: 1 January 2027.</p>
+
+    <h2>What we never receive</h2>
+    <ul>
+      <li>Your <strong>marks, notes, folders, courses, reminders and settings</strong> are kept by the Mac app on your Mac, and by the extension in your browser's own storage. We never receive them.</li>
+      <li>A <strong>backup</strong> you make with Export Library, and a <strong>checklist or spreadsheet</strong> you save, are files you keep wherever you save them. They're yours, and we never receive them.</li>
+      <li><strong>Reminders</strong> come from your Mac or from Chrome itself, never from us or any server.</li>
+      <li><strong>Your own video files</strong> stay where they are. BackTick plays them from your Mac and sends them nowhere.</li>
+    </ul>
+
+    <h2>How marks get their names</h2>
+    <ul>
+      <li><strong>On the Mac,</strong> Apple's on-device model names each mark when you make it. It looks at the picture on screen at that moment and any words in it, the chapter and the video's title. For your own video files, the Mac's on-device speech recognition also listens to the 30 seconds before the mark. The picture is used once, then thrown away.</li>
+      <li><strong>In Chrome,</strong> Chrome's built-in model names it on your computer, from the video's title, its chapter and, if you have captions turned on, the captions shown just before the mark.</li>
+      <li><strong>When the extension is linked to the Mac app,</strong> it asks the Mac app to name the mark instead, and hands it those words and a picture of the video at that moment. That stays inside your Mac.</li>
+      <li>None of this is sent to us or to any AI service.</li>
+    </ul>
+
+    <h2>The extension and the Mac app</h2>
+    <ul>
+      <li>The extension and the Mac app talk only through a small link on <strong>127.0.0.1</strong>, which means this Mac only. Nothing goes over the internet.</li>
+      <li>The link works only after you allow it once in the Mac app. Settings › Browsers in the Mac app lists the browsers you've allowed, each with Remove.</li>
+      <li>In Chrome, the extension works on youtube.com pages and talks to the Mac app on 127.0.0.1. It reads a page only to do its job: the video's time, title and chapters, and captions you've turned on. Your mark names are kept out of the page's reach.</li>
+    </ul>
+
+    <h2 id="youtube">YouTube</h2>
+    <ul>
+      <li>BackTick uses <strong>YouTube API Services</strong>.</li>
+      <li>YouTube videos play in <strong>YouTube's own player</strong>: in the Mac app, YouTube's embedded player; in Chrome and Safari, youtube.com itself. So YouTube and Google see what you watch, as they do on youtube.com. YouTube's player may show YouTube's ads, and may keep YouTube's own cookies on your Mac, as it does in a browser. BackTick shows no ads of its own and lets no one else show them.</li>
+      <li><strong>Find on YouTube</strong> in the Mac app opens youtube.com in a BackTick window. To YouTube, it's a visit to youtube.com.</li>
+      <li>When you add a YouTube video, the Mac app asks YouTube for its title and picture, using the video's link.</li>
+      <li><strong>Chapter titles:</strong> if you add a Google key in the Mac app (Settings › Naming), BackTick asks the YouTube Data API for the video's description, to find its chapter titles. It sends only the video's id and that key. In Chrome and Safari, chapters come from the YouTube page you're on.</li>
+      <li>BackTick keeps a video's title, channel, length and chapter titles with your marks, on your computer. Remove the video from BackTick and they go with it.</li>
+      <li>BackTick never asks you to sign in to Google and never gets access to your Google account, so there's nothing to revoke. If you have given an app access to your Google account, you can see it and remove it on <a href="https://security.google.com/settings/security/permissions">Google's security settings page</a>.</li>
+      <li>YouTube's <a href="https://www.youtube.com/t/terms">Terms of Service</a> and the <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a> cover what YouTube and Google do.</li>
+    </ul>
+
+    <h2>Buying the license</h2>
+    <ul>
+      <li><strong>In the Mac app,</strong> the license is bought through Apple's Mac App Store. We don't receive your name, your Apple Account or your payment details: the app asks Apple, on your Mac, what you own. Apple's privacy policy covers the purchase.</li>
+      <li><strong>In Chrome and Safari,</strong> the extension learns whether you have the license from the Mac app on the same Mac.</li>
+      <li><strong>On this website,</strong> for Chrome on its own, the license is sold through Polar, which takes the payment. We never see your card details. Polar tells us the email address you bought with and what you bought, so we can send you your license and help with a refund. Polar's privacy policy covers the payment.</li>
+    </ul>
+
+    <h2>No account, no analytics, no ads</h2>
+    <p>BackTick has no account to make. It sends us no analytics, usage counts or crash reports of its own, has no ads and no advertising code, and doesn't track you across other apps or websites. If you share analytics with app developers in your Mac's settings, Apple may share crash reports for BackTick with us, under Apple's privacy policy.</p>
+
+    <h2>Children</h2>
+    <p>BackTick collects nothing that identifies anyone, children included.</p>
+
+    <h2>Questions</h2>
+    <p>Email <a href="mailto:support@creatio-aura.com">support@creatio-aura.com</a>, or <a href="mailto:privacy@creatio-aura.com">privacy@creatio-aura.com</a> about your data. Our website is covered by <a href="/privacy/">our main privacy policy</a>.</p>
+
+    <h2>Changes</h2>
+    <p>If this changes in a way that matters, we'll update the date above and say so in the app's update notes.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Creatio Aura Ltd.</span>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/backtick/">BackTick</a><a href="/terms/backtick/">BackTick terms</a><a href="/support/#backtick">Support</a><a href="/journal/">Journal</a><a href="https://www.linkedin.com/company/creatio-aura/">LinkedIn</a><a href="https://www.facebook.com/creatioaura">Facebook</a><a href="https://www.instagram.com/creatioaura/">Instagram</a><a href="https://www.youtube.com/@CreatioAura">YouTube</a><a href="https://creatio-aura.com/ai/">How we use AI</a><a href="mailto:contact@creatio-aura.com">contact@creatio-aura.com</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

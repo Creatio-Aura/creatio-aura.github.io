@@ -153,6 +153,10 @@ a.card:hover { border-color: #5b4d78; color: var(--text); }
 .project-name.effugium { color: var(--effugium); }
 .project-name.secessio { color: var(--secessio); }
 .project-name.familia { color: var(--familia); }
+/* BackTick's amber (the app's ribbon), with its icon beside its name on the home card (2026-12-31). */
+.project-name.backtick { color: #f7b955; }
+.with-icon { display: inline-flex; align-items: center; gap: 0.16em; }
+.with-icon .project-icon { width: 1.05em; height: 1.05em; flex: none; margin: -0.06em 0 -0.06em -0.1em; }
 /* A project page's title, in the project's own colour. */
 .project-hero h1.effugium { color: var(--effugium); }
 .project-hero h1.secessio { color: var(--secessio); }
@@ -430,11 +434,12 @@ fieldset legend { margin-bottom: 10px; }
 .home .hero .button.ghost { min-height: 72px; padding: 0 40px; font-size: 21px; }
 .home .section h2, .home .journal-strip-head, .home .band .wrap, .home .band p { text-align: center; margin-left: auto; margin-right: auto; }
 .home .journal-strip-head { flex-direction: column; align-items: center; justify-content: center; }
-.home .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+/* Four projects again with BackTick (2026-12-31): two across, a 2×2 as the .cards rule above says. */
+.home .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
 .home .card, .home .journal-card { align-items: center; text-align: center; }
 .home .card-top, .home .chips { justify-content: center; }
 .home .project-name { font-size: 46px; }
-.home .with-flame { justify-content: center; }
+.home .with-flame, .home .with-icon { justify-content: center; }
 
 /* The big card */
 .eff-feature { padding-bottom: 72px; }
@@ -695,7 +700,7 @@ h1 .pro, h2 .pro, h2 .tag, h3 .pro, h3 .tag { font-size: 13px; vertical-align: 6
   <h3>The positions around you</h3>
   <p>Twelve positions ring the circle: <strong>Front</strong>, Front right, Right ahead, <strong>Right</strong>, Right behind, Back right, <strong>Behind</strong>, Back left, Left behind, <strong>Left</strong>, Left ahead and Front left. Two more sit <strong>Above</strong> and <strong>Below</strong> you, and <strong>Low tones</strong> is for deep sounds, like a rumble or brown noise.</p>
   <p>The names of the positions show while you're placing a sound, and always with <strong>Labels</strong>: tap <strong>Show</strong> under the circle for its switches, <strong>Names</strong>, <strong>Letters</strong> and <strong>Labels</strong>. Beside it, <strong>Current sounds</strong> lists every sound in your mix, in order round you: tap one to choose it and its controls open below. The bar under the circle changes its size: slide it up to make the circle smaller or close it, down to make it bigger, or tap it to close it and open it again. On the circle, only the sound you chose shows its name; <strong>Names</strong> shows them all, and <strong>Letters</strong> puts each sound's first letter on it.</p>
-  <p>Free uses Front, Behind, Left, Right and Low tones. <span class="pro">Pro</span> adds the eight in between, Above and Below.</p>
+  <p>Free uses Front, Behind, Left, Right and Low tones. <span class="pro">Pro</span> adds the eight in between, Above and Below. A sound on one of Pro's positions, in a mix made with Pro or sent to you, is quiet in Free until you move it to one of Free's (see <a href="#pro">Free and Pro</a>).</p>
   <h3>The shelf under the names</h3>
   <p>Right under the names is one shelf for your sounds. It shows the sound you chose: its volume, Mute and Remove, and in Gravity its orbit too. For a sound of your own, <strong>Edit</strong> and <strong>Share</strong> sit beside Remove. Tap <strong>+</strong> and it shows the sounds you can add instead, with Record and Import. Place one and the shelf switches to it; tap <strong>×</strong> to go back.</p>
   <h3>The top of the mixer</h3>
@@ -903,6 +908,8 @@ h1 .pro, h2 .pro, h2 .tag, h3 .pro, h3 .tag { font-size: 13px; vertical-align: 6
   <p>You can rename folders and change their colors too.</p>
   <h3>Delete a folder</h3>
   <p>Its sounds stay in your library, and in any other folders they're in. Effugium asks first.</p>
+  <h3>Put back a ready-made folder</h3>
+  <p>Deleted one of the ready-made folders? In Folders, below the list, tap <strong>Put back 1 ready-made folder</strong> (or however many you deleted). They come back with the sounds they came with, and your own folders stay as they are.</p>
   <h3>New recordings</h3>
   <p>When you save a recording, Effugium asks which folders it goes in: pick one or more (see <a href="#recorder">Field recorder</a>).</p>
 </div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#edit"><span>Back</span>Trim, cut and clean up</a><a class="next" href="#recorder"><span>Next</span>Field recorder</a></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section><section class="view" id="view-recorder" data-view="recorder" aria-label="Field recorder"><div class="wrap guide"><header class="guide-head"><p class="eyebrow">Your sounds</p><h2>Field recorder</h2></header>
@@ -1432,6 +1439,8 @@ h1 .pro, h2 .pro, h2 .tag, h3 .pro, h3 .tag { font-size: 13px; vertical-align: 6
   </table></div>
   <p>How smoothly Visualize runs depends on your phone. Some visualizers run best on recent models.</p>
   <p><strong>Why up to 10 minutes?</strong> Every sound in your mix plays at once, on your phone. Longer sounds take more room and memory, and a mix of several can make Effugium close on older phones. Ten minutes still loops well and keeps a full mix playing. Free keeps sounds up to 3 minutes; Pro keeps up to 10.</p>
+  <h3>When Pro ends</h3>
+  <p>Everything you made is kept, and a note says once that your Pro has ended. Your mixes play as Free does until Pro is back: sounds on Pro's positions stay in them, quiet, until you move them to Free's; orbits go flat, with two orbiting; shooting stars and the Kicker stay without playing, and you can remove them. If your mix is playing when Pro ends, it carries on as it was until you pause it.</p>
   <p>Throughout this guide, <span class="pro">Pro</span> marks the parts that need Pro.</p>
 </div><nav class="pager" aria-label="Previous and next topic"><a class="prev" href="#sideways"><span>Back</span>iPad and sideways</a><span></span></nav><aside class="note" aria-label="About this guide"><p><strong>For information only.</strong> This guide shows what you can do and set up in Effugium Aura. It isn't medical advice and it doesn't promise any result. Effugium Aura is not a medical device and makes no health claims. Apple, iPhone, AirPlay, AirPods, Apple Watch and StandBy are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android, Google Cast and Pixel are trademarks of Google LLC. Samsung and Smart View are trademarks of Samsung Electronics Co., Ltd.</p></aside></div></section></main>
 <footer class="site-footer"><div class="wrap"><span>© 2026 Creatio Aura Ltd.</span><nav aria-label="Footer"><a href="https://creatio-aura.com/effugium/">Effugium Aura</a><a href="https://creatio-aura.com/privacy/effugium/">Privacy</a><a href="https://creatio-aura.com/ai/">How we use AI</a><a href="mailto:contact@creatio-aura.com">contact@creatio-aura.com</a></nav></div></footer>
